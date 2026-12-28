@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch jeden Tag</title>
+<meta name="claude:search" content="A home page for preparing a German C1 exam. It opens on today's study plan in three sizes with tick boxes, and has tabs for the road to the exam (phases, milestones, grammar weeks, textbook chapters), the five exam parts with current score against pass mark and goal, progress (streak, calendar heat map, weekly minutes, manual log) and tools (trainer links, chunk of the day, series and book ideas). Like a study planner, habit tracker and exam dashboard in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1b1f);--ink:light-dark(#12262b,#e8f0f1);--mut:light-dark(#53666b,#9fb3b7);
+--pet:light-dark(#0b4f5c,#0e3d47);--pet2:light-dark(#e3eef0,#15313a);--line:light-dark(#d5e1e3,#24414a);
+--y:#f5c518;--y2:light-dark(#fff5cc,#3a3310);--card:light-dark(#f6f9fa,#122a31);
+--h0:light-dark(#e7eef0,#1a3038);--h1:#f7dc6f;--h2:#e0a800;--h3:#0b8a8f;--h4:light-dark(#0b4f5c,#5fd0d3);
+--bad:light-dark(#b3261e,#ff8f86);--ok:light-dark(#0b7a5c,#5fd3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+html{scroll-padding-top:72px}
+.in{max-width:1100px;margin:0 auto}
+.top{background:var(--pet);color:#fff;padding:18px 16px 16px}
+.top h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+.top .lead{margin:4px 0 0;color:#cfe3e6;font-size:16px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px}
+.kpi b{display:block;font:800 clamp(26px,4.4vw,36px)/1 Archivo,sans-serif;color:var(--y)}
+.kpi span{font-size:14px;color:#cfe3e6}
+.road{margin-top:16px}
+.rbar{position:relative;display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
+.rbar div{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .p1{background:var(--y);color:#1b1b1b}.rbar .p2{background:#5fb7bd;color:#06262b}.rbar .p3{background:#f08a5d;color:#2a0f03}
+.rnow{position:absolute;top:-6px;bottom:-6px;width:3px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px var(--pet)}
+.rlab{position:relative;height:20px;font-size:12px;color:#cfe3e6;margin-top:4px}
+.rlab span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.rlab span:first-child{transform:none}.rlab span:last-child{transform:translateX(-100%)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .in{display:flex;gap:4px;overflow-x:auto;padding:6px 12px}
+nav.tabs button{flex:0 0 auto;min-height:46px;padding:6px 11px;border:0;border-radius:10px;background:none;font-weight:600;font-size:16px;color:var(--mut)}
+nav.tabs button[aria-selected=true]{background:var(--pet);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+.panel{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.panel.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.wide{grid-column:1/-1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+section h2{font-size:22px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 12px}
+.note{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:46px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.msg{font-size:15px;margin-top:8px;min-height:1.4em}
+/* how-to strip */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.how div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.3}
+.how b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--y);color:#1b1b1b;font-size:13px;margin-right:6px}
+/* heute */
+.heute{border:2px solid var(--pet)}
+.heute h2{font-size:clamp(22px,3.4vw,28px)}
+.heute .why{font-size:16px;color:var(--mut);margin:6px 0 10px}
+.focus{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.focus span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--pet2)}
+.wkstrip{display:flex;gap:6px;overflow-x:auto;margin:6px 0 12px;padding-bottom:4px}
+.wkstrip button{flex:0 0 auto;min-height:44px;min-width:64px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;line-height:1.2;text-align:center}
+.wkstrip button[aria-pressed=true]{border-color:var(--pet);background:var(--pet);color:#fff}
+.wkstrip button.ok{box-shadow:inset 0 -4px 0 var(--h3)}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sizes button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;line-height:1.2}
+.sizes button small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.sizes button[aria-pressed=true]{border-color:var(--pet);background:var(--pet2)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.steps .ck{flex:0 0 auto;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.steps li.on .ck{background:var(--h3);border-color:var(--h3);color:#fff}
+.steps li.on .tx{text-decoration:line-through;color:var(--mut)}
+.steps .tx{flex:1;padding-top:2px}
+.steps .tx small{display:block;color:var(--mut);font-size:13px}
+.steps .tx a{font-weight:600}
+.prog{height:10px;background:var(--h0);border-radius:5px;overflow:hidden;margin:12px 0 0}
+.prog i{display:block;height:100%;background:var(--h3);width:0}
+.fun{background:var(--y2);border-radius:10px;padding:8px 12px;font-size:15px;margin-top:10px}
+.mini ul{margin:6px 0 0;padding-left:1.2em}.mini li{margin:3px 0}
+/* weg */
+.ms{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ms li{display:grid;grid-template-columns:6.2em 22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;position:relative}
+.ms .dt{font-weight:700;font-size:14px;text-align:right;padding-top:1px}
+.ms .dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--pet);background:var(--bg);margin-top:3px;position:relative;z-index:1}
+.ms li::before{content:"";position:absolute;left:calc(6.2em + 17px);top:0;bottom:0;width:2px;background:var(--line)}
+.ms li.past .dot{background:var(--pet)}
+.ms li.next .dot{background:var(--y);border-color:var(--y)}
+.ms li.next .t{font-weight:700}.ms li.next .t small{font-weight:400}
+.ms .t small{display:block;color:var(--mut);font-size:14px}
+.ms li.big .dot{width:20px;height:20px;border-color:#f08a5d;background:#f08a5d;margin-left:-2px}
+.phases{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ph{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:6px solid var(--c)}
+.ph h3{font-size:17px}.ph .pd{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.ph p{margin:0;font-size:15px}
+.ph.now{box-shadow:0 0 0 2px var(--pet)}
+.gw{display:grid;gap:8px}
+.gw div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.gw b{font-family:Archivo,sans-serif}
+.gw small{display:block;color:var(--mut);font-size:13px}
+.gw .now{border:2px solid var(--pet)}
+.gw .past{opacity:.6}
+.kx{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.kx div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.kx b{display:block;font-size:15px}
+.kx .now{border:2px solid var(--pet)}.kx .done{opacity:.6}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--y);color:#1b1b1b;margin-left:6px;font-weight:600;vertical-align:1px}
+/* prüfung */
+.parts{display:grid;gap:12px}
+.part{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.part h3{font-size:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.part h3 small{font:400 14px "Source Sans 3",sans-serif;color:var(--mut)}
+.part p{margin:4px 0 0;font-size:15px}
+.sbar{position:relative;height:22px;background:var(--h0);border-radius:6px;margin:10px 0 24px}
+.sbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--h3)}
+.sbar i.est{background:repeating-linear-gradient(45deg,var(--h3) 0 6px,var(--h4) 6px 9px)}
+.sbar i.none{display:none}
+.sbar .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.sbar .mk span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap;margin-top:2px}
+.sbar .val{position:absolute;right:6px;top:0;line-height:22px;font-size:13px;font-weight:700}
+.part .src{font-size:13px;color:var(--mut)}
+.bs{display:grid;gap:8px}
+.bs div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.bs .st{flex:0 0 auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:2px}
+.st.aktiv{background:#f08a5d;color:#2a0f03}.st.beobachten{background:var(--y);color:#1b1b1b}.st.gelöst{background:var(--ok);color:#fff}
+.bs small{display:block;color:var(--mut);font-size:13px}
+.ttab{width:100%;border-collapse:collapse;font-size:15px}
+.ttab th,.ttab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ttab th{font-size:13px;color:var(--mut);font-weight:600}
+/* fortschritt */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff;font-weight:600}
+.chip.min[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#1b1b1b}
+label.f{display:block;font-size:14px;color:var(--mut);margin:6px 0 4px}
+input[type=text]{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:18px repeat(7,auto);grid-auto-columns:minmax(18px,1fr);gap:4px;overflow-x:auto;padding:3px 3px 8px}
+.heat .m{font-size:12px;color:var(--mut);white-space:nowrap;height:16px}
+.d{width:100%;min-width:14px;aspect-ratio:1;border-radius:4px;border:0;padding:0;background:var(--h0)}
+.d.l1{background:var(--h1)}.d.l2{background:var(--h2)}.d.l3{background:var(--h3)}.d.l4{background:var(--h4)}
+.d.fut{background:transparent;border:1px dashed var(--line);cursor:default}
+.d.today{outline:2px solid var(--ink);outline-offset:1px}
+.d.sel{outline:3px solid var(--y);outline-offset:1px}
+.d.ex{background:repeating-linear-gradient(45deg,var(--bad) 0 3px,var(--h0) 3px 6px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.weeks{display:grid;gap:8px}
+.wk{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--h0);border-radius:7px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--h3);border-radius:7px}
+.bar.goal::after{content:"";position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:var(--g)}
+.wk .n{text-align:right;color:var(--mut)}
+.log{display:grid;gap:8px;margin-top:8px}
+.ent{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ent small{display:block;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pet2);margin-left:6px}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--mut);font-size:20px}
+select{min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px}
+/* werkzeuge */
+.tools{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tool{display:block;text-decoration:none;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+a.tool:hover{border-color:var(--pet)}
+.tool b{display:block;font-size:17px;font-family:Archivo,sans-serif}
+.tool span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.tool em{display:block;font-style:normal;font-size:13px;margin-top:6px;color:var(--pet)}
+:root[data-theme=dark] .tool em{color:#5fd0d3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tool em{color:#5fd0d3}}
+.chunk{background:var(--y2);border-color:var(--y)}
+.chunk .c{font:700 clamp(22px,3.4vw,28px)/1.2 Archivo,sans-serif;margin:6px 0}
+.chunk .ex{font-size:16px}.chunk .why{font-size:14px;color:var(--mut);margin-top:6px}
+.tips{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:8px}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tip h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tip .r{font:800 15px Archivo,sans-serif;background:var(--y);color:#1b1b1b;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tip p{margin:4px 0 0;font-size:15px}
+.tip small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.tip.best{border:2px solid var(--pet)}
+h3.grp{font-size:18px;margin:18px 0 0}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}.rbar div{font-size:12px;padding:0 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section id="embedlog" hidden><h2>Deutsch jeden Tag</h2><p id="embedmsg" role="status">Wird eingetragen …</p></section>
+
+<div id="app">
+<header class="top"><div class="in">
+  <h1>Deutsch jeden Tag</h1>
+  <p class="lead">Dein Weg zu telc Deutsch C1. Jeden Tag nur eins tun: die Karte „Heute“ abarbeiten.</p>
+  <div class="kpis">
+    <div class="kpi"><b id="kExam">–</b><span>Tage bis zur Prüfung</span></div>
+    <div class="kpi"><b id="kStreak">–</b><span>Tage in Folge</span></div>
+    <div class="kpi"><b id="kWeek">–</b><span>Minuten diese Woche</span></div>
+  </div>
+  <div class="road" aria-label="Dein Weg bis zur Prüfung">
+    <div class="rbar" id="rbar"></div>
+    <div class="rlab" id="rlab"></div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Bereiche"><div class="in" role="tablist" id="tabs">
+  <button type="button" role="tab" data-tab="heute" aria-selected="true">Heute</button>
+  <button type="button" role="tab" data-tab="weg" aria-selected="false">Mein Weg</button>
+  <button type="button" role="tab" data-tab="pruefung" aria-selected="false">Prüfung</button>
+  <button type="button" role="tab" data-tab="fortschritt" aria-selected="false">Fortschritt</button>
+  <button type="button" role="tab" data-tab="werkzeuge" aria-selected="false">Werkzeuge</button>
+</div></nav>
+
+<main>
+<!-- HEUTE -->
+<div class="panel" id="p-heute" role="tabpanel">
+  <section class="heute" id="heute">
+    <div class="how" aria-label="So geht's">
+      <div><b>1</b>Wähl, wie viel Zeit du hast</div>
+      <div><b>2</b>Mach die Schritte und hake sie ab</div>
+      <div><b>3</b>Tipp „Fertig“. Der Tag ist eingetragen</div>
+    </div>
+    <div class="focus" id="hFocus"></div>
+    <h2 id="hTitle">Heute dran</h2>
+    <p class="why" id="hWhy">Plan wird geladen …</p>
+    <div class="sizes" id="hSizes" role="group" aria-label="Wie viel Zeit hast du?"></div>
+    <ol class="steps" id="hSteps"></ol>
+    <div class="prog" aria-hidden="true"><i id="hProg"></i></div>
+    <div class="fun" id="hFun" hidden></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="hDone" type="button" disabled>Fertig: eintragen</button></div>
+    <div class="msg" id="hMsg" role="status" aria-live="polite"></div>
+    <h3 style="font-size:15px;margin-top:10px">Diese Woche</h3>
+    <div class="wkstrip" id="hWeek" role="group" aria-label="Tage dieser Woche"></div>
+  </section>
+  <section class="mini">
+    <h2 id="minTitle">Keine Lust heute? Ein Minimum zählt.</h2>
+    <p class="sub">Nie null, kein schlechtes Gewissen, kein Nachholberg. Such dir eins aus, 10–15 Minuten reichen:</p>
+    <ul>
+      <li>10 Karten im <a href="../index.html">Wortschatztrainer</a></li>
+      <li>Eine Folge einer deutschen Serie oder 20 Minuten Film</li>
+      <li>Ein Kapitel oder 10 Seiten in deinem Buch</li>
+      <li>Ein Nachrichten-Clip (tagesschau in 100 Sekunden)</li>
+      <li>Eine Sprachnachricht auf Deutsch</li>
+    </ul>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" type="button" data-go="fortschritt">Etwas anderes gemacht? Selbst eintragen</button></div>
+    
+  </section>
+</div>
+
+<!-- MEIN WEG -->
+<div class="panel" id="p-weg" role="tabpanel" hidden>
+  <section>
+    <h2>Die drei Phasen</h2>
+    <p class="sub">Erst ein starkes Fundament, dann dranbleiben, dann Endspurt.</p>
+    <div class="phases" id="phases"></div>
+  </section>
+  <section>
+    <h2>Meilensteine</h2>
+    <p class="sub">Probetests sind Checks, nicht die Methode: einer im Monat reicht.</p>
+    <ol class="ms" id="ms"></ol>
+  </section>
+  <section>
+    <h2>Grundlagen-Pass: als täglicher Grammatik-Snack</h2>
+    <p class="sub">15 Minuten pro Tag. Fertig ist ein Block, wenn im <a href="../fehler-fokus/index.html">Fehler-Fokus</a> 2 Tage lang keine Fehler mehr dazu kommen.</p>
+    <div class="gw" id="gw"></div>
+  </section>
+  <section>
+    <h2>Themen und Texte</h2>
+    <p class="sub">Die Themenfelder der Prüfung. Pro Kapitel: Texte lesen, Hören, die Wortliste in den Trainer.</p>
+    <div class="kx" id="kx"></div>
+  </section>
+</div>
+
+<!-- PRÜFUNG -->
+<div class="panel" id="p-pruefung" role="tabpanel" hidden>
+  <section>
+    <h2>Wo stehst du in jedem Teil?</h2>
+    <p class="sub">Balken = dein letzter Stand. Bestehen heißt 60 % schriftlich und 60 % mündlich. Dein Ziel: 90 % in jedem Teil (sehr gut). Gestreift = Schätzung.</p>
+    <div class="parts" id="parts"></div>
+    <p class="note" id="partsTs" style="margin-top:10px"></p>
+  </section>
+  <section>
+    <h2>Deine Baustellen</h2>
+    <p class="sub">Die Fehler, die immer wieder kommen. Daran arbeiten die Heute-Karten gezielt.</p>
+    <div class="bs" id="bs"></div>
+    <div class="row" style="margin-top:12px"><a class="btn" href="../fehler-fokus/index.html">Im Fehler-Fokus trainieren</a></div>
+  </section>
+  <section>
+    <h2>Die Prüfung auf einen Blick</h2>
+    <p class="sub">telc Deutsch C1, 214 Punkte. Hören läuft nur einmal.</p>
+    <table class="ttab">
+      <thead><tr><th>Teil</th><th>Zeit</th><th>Punkte</th></tr></thead>
+      <tbody>
+        <tr><td>Leseverstehen + Sprachbausteine</td><td>90 Min.</td><td>48 + 22</td></tr>
+        <tr><td>Hörverstehen</td><td>ca. 40 Min.</td><td>48</td></tr>
+        <tr><td>Schriftlicher Ausdruck</td><td>70 Min.</td><td>48</td></tr>
+        <tr><td>Mündlicher Ausdruck</td><td>ca. 16 Min. + 20 Vorbereitung</td><td>48</td></tr>
+      </tbody>
+    </table>
+    <div class="row" style="margin-top:12px">
+    </div>
+  </section>
+</div>
+
+<!-- FORTSCHRITT -->
+<div class="panel two" id="p-fortschritt" role="tabpanel" hidden>
+  <section id="logCard">
+    <h2 id="dayTitle">Heute</h2>
+    <p class="sub" id="daySub">Was hast du außerhalb der Heute-Karte gemacht? Antippen, Minuten wählen, speichern.</p>
+    <div class="chips" id="acts" role="group" aria-label="Aktivitäten"></div>
+    <label class="f">Wie lange?</label>
+    <div class="chips" id="mins" role="group" aria-label="Minuten"></div>
+    <label class="f" for="note">Notiz (optional): Folge, Kapitel, neue Chunks …</label>
+    <input type="text" id="note" maxlength="200" placeholder="z. B. Dark, Folge 3">
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="save" type="button">Eintragen</button>
+      <button class="btn ghost" id="toToday" type="button" hidden>Zurück zu heute</button>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="log" id="dayLog"></div>
+  </section>
+  <section>
+    <h2>Wochen</h2>
+    <p class="sub">Minuten pro Woche (Mo–So) und Lerntage. Der Strich ist dein Wochenziel.</p>
+    <div class="row" style="margin-bottom:12px">
+      <label class="f" for="goal" style="margin:0">Wochenziel</label>
+      <select id="goal">
+        <option value="150">150 Min. (Stress-Woche)</option>
+        <option value="300" selected>300 Min. (normale Woche)</option>
+        <option value="600">600 Min.</option>
+        <option value="900">900 Min. (intensiv)</option>
+        <option value="1200">1200 Min. (sehr intensiv)</option>
+      </select>
+    </div>
+    <div class="weeks" id="weeks"></div>
+    <p class="note" style="margin-top:12px"><b id="kDays">–</b> Lerntage seit dem Start.</p>
+  </section>
+  <section class="wide">
+    <h2>Dein Deutsch-Kalender</h2>
+    <p class="sub">Tippe auf einen Tag, um ihn anzusehen oder nachzutragen.</p>
+    <div class="heat" id="heat" aria-label="Kalender der Lerntage"></div>
+    <div class="legend">
+      <span><i style="background:var(--h0)"></i>nichts</span>
+      <span><i style="background:var(--h1)"></i>Minimum (10–29 Min.)</span>
+      <span><i style="background:var(--h2)"></i>30–59 Min.</span>
+      <span><i style="background:var(--h3)"></i>60–119 Min.</span>
+      <span><i style="background:var(--h4)"></i>2 Std. und mehr</span>
+      <span><i style="background:repeating-linear-gradient(45deg,var(--bad) 0 3px,var(--h0) 3px 6px)"></i>Prüfung</span>
+    </div>
+  </section>
+</div>
+
+<!-- WERKZEUGE -->
+<div class="panel" id="p-werkzeuge" role="tabpanel" hidden>
+  <section>
+    <h2>Deine Werkzeuge</h2>
+    <p class="sub">Die Heute-Karte verlinkt sie, wenn du sie brauchst. Hier findest du alles auf einen Blick.</p>
+    <div class="tools">
+      <a class="tool" href="../index.html"><b>Wortschatztrainer</b><span>Wörter und feste Wendungen, Wiederholung im richtigen Abstand.</span><em>1 Runde = 20 Karten</em></a>
+      <a class="tool" href="../fehler-fokus/index.html"><b>Fehler-Fokus</b><span>Grammatik und unregelmäßige Verben, eine Regel nach der anderen.</span><em>1 Runde = 10 Aufgaben</em></a>
+      <a class="tool" href="../redemittel/index.html"><b>Redemittel im Einsatz</b><span>Kurze Sprech- und Schreibaufgaben mit festen Wendungen.</span><em>2–4 Aufgaben pro Woche</em></a>
+    </div>
+  </section>
+  <section class="chunk">
+    <h2>Chunk des Tages</h2>
+    <p class="sub">Lerne Chunks, nicht einzelne Wörter: Artikel, Präposition, Kasus und Verb gehören zusammen.</p>
+    <div class="c" id="cText"></div>
+    <div class="ex" id="cEx"></div>
+    <div class="why" id="cWhy"></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="cNext" type="button">Nächster Chunk</button></div>
+  </section>
+  <section id="ideen">
+    <h2>Ideen: Was schauen, was lesen?</h2>
+    <p class="sub">Deutscher Ton + deutsche Untertitel. Nach jeder Folge: 3 Chunks notieren und 1 Minute erzählen (Sprachnachricht aufnehmen).</p>
+    <h3 class="grp">Serien</h3>
+    <div class="tips">
+      <div class="tip best"><h3>Deutschland 83 / 86 / 89 <span class="r">IMDb 8,0</span></h3><p>Kalter Krieg: Ein junger DDR-Soldat wird als Spion in den Westen geschickt. Spannend und klug. Top-Tipp.</p><small>Prime Video</small></div>
+      <div class="tip"><h3>Der Pass <span class="r">IMDb 8,0</span></h3><p>Ein Serienmörder an der deutsch-österreichischen Grenze in den Alpen. Düster, mit Dialekt.</p><small>WOW / Sky, RTL+</small></div>
+      <div class="tip"><h3>Bad Banks <span class="r">IMDb 7,8</span></h3><p>Eine junge Investmentbankerin in Frankfurt, Macht und Geld. Viel Wirtschaftswortschatz.</p><small>Zurzeit nur zum Kaufen (Amazon Video)</small></div>
+      <div class="tip"><h3>Das Boot (Serie, 2018) <span class="r">IMDb 7,6</span></h3><p>Zweiter Weltkrieg: ein U-Boot auf See und der Widerstand in La Rochelle.</p><small>WOW / Sky, RTL+</small></div>
+      <div class="tip"><h3>Doppelhaushälfte <span class="r">IMDb 7,6</span></h3><p>Leichte Comedy: Zwei Familien teilen sich ein Haus. Alltagsdeutsch, kurze Folgen.</p><small>ZDF Mediathek, kostenlos</small></div>
+      <div class="tip"><h3>Kleo <span class="r">IMDb 7,5</span></h3><p>Eine Ex-Stasi-Killerin auf Rachetour nach dem Mauerfall. Schwarzer Humor.</p><small>Netflix</small></div>
+      <div class="tip"><h3>Barbaren <span class="r">IMDb 7,2</span></h3><p>Germanen gegen Rom, die Varusschlacht. Kämpfe und Verrat, teils auf Latein.</p><small>Netflix</small></div>
+    </div>
+    <h3 class="grp">Bücher (kurze Kapitel)</h3>
+    <div class="tips">
+      <div class="tip"><h3>Schloss Gripsholm (Tucholsky)</h3><p>Leichte, lustige Sommerliebe. Klassiker.</p></div>
+      <div class="tip"><h3>Brief einer Unbekannten (Zweig)</h3><p>Kurze, packende Liebesgeschichte. Klassiker.</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">IMDb-Werte und Anbieter laut JustWatch, Stand Dezember 2026.</p>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+/* Browser storage in place of the Claude artifact database (public version). */
+(function(){if(window.claude&&window.claude.use)return;const P="gl:daily:",subs=[];
+const read=p=>{try{return JSON.parse(localStorage.getItem(P+p))}catch(e){return null}};
+const keys=c=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(P+c+"/"))o.push(k.slice(P.length))}return o.sort()};
+const snap=p=>{const v=read(p);return{id:p.split("/").pop(),exists:v!==null,data:()=>v,metadata:{fromCache:false}}};
+const csnap=c=>({docs:keys(c).map(snap),metadata:{fromCache:false}});
+const emit=()=>subs.forEach(f=>f());
+const put=(p,v)=>{localStorage.setItem(P+p,JSON.stringify(v));emit()};
+const listen=f=>{subs.push(f);setTimeout(f,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}};
+const db={doc:p=>({set:async v=>put(p,v),update:async v=>put(p,Object.assign({},read(p),v)),delete:async()=>{localStorage.removeItem(P+p);emit()},get:async()=>snap(p),onSnapshot:cb=>listen(()=>cb(snap(p)))}),
+collection:c=>({get:async()=>csnap(c),onSnapshot:cb=>listen(()=>cb(csnap(c)))})};
+window.addEventListener("storage",emit);
+window.claude={use:async n=>n==="db"?db:null};})();
+</script>
+<script>
+{
+const ACTS=[["chunks","Wortschatz-Chunks"],["praep","Präpositionen"],["lesen","Lesen"],["serie","Serie / Film"],["news","Nachrichten / Podcast"],["sprechen","Sprechen"],["schreiben","Schreiben"],["kurs","Kurs (VHS)"],["grammatik","Grammatik"],["pruefung","Prüfungstraining"]];
+const ANAME=Object.fromEntries(ACTS);
+const MINS=[10,15,20,30,45,60,90,120];
+/* Demo plan: starts on your first visit, exam date 150 days later */
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let START=null;try{START=localStorage.getItem("gl:start")}catch(e){}
+if(!START){START=iso(new Date());try{localStorage.setItem("gl:start",START)}catch(e){}}
+const plus=n=>{const [y,m,d]=START.split("-").map(Number);return iso(new Date(y,m-1,d+n))};
+const EXAM=plus(150), END=plus(179);
+const short=s=>{const [y,m,d]=s.split("-").map(Number);return new Intl.DateTimeFormat("de-DE",{day:"numeric",month:"short"}).format(new Date(y,m-1,d))};
+const CH=[
+["an einem Kurs teilnehmen","Ich nehme an zwei Kursen teil.","teilnehmen an + Dativ: an dem → am Kurs, an den Kursen."],
+["nach dem Kurs","Nach dem Kurs gehe ich direkt nach Hause.","nach ist immer Dativ: nach dem Kurs, nach der Arbeit."],
+["jemanden etwas fragen","Darf ich dich etwas fragen?","fragen + Akkusativ: Ich frage dich (nicht: dir)."],
+["…, weil ich keine Zeit habe","Ich komme nicht, weil ich heute keine Zeit habe.","Nach weil steht das Verb am Ende."],
+["das Programm, die Programme","Das Programm der Weiterbildung ist sehr intensiv.","das Programm: neutral, wie die meisten Wörter auf -gramm."],
+["eine Weiterbildung machen","Ab dem 22. Januar mache ich eine Weiterbildung.","Weiterbildung: weiter + Bildung, ein Wort."],
+["sich um eine Stelle bewerben","Ich bewerbe mich um eine Stelle als Projektleiterin.","um + Akk. (die Stelle), bei + Dat. (die Firma)."],
+["sich bei einer Firma bewerben","Sie hat sich bei drei Firmen in Berlin beworben.","bei + Dativ: bei der Firma, bei den Firmen."],
+["Wert legen auf (+ Akk.)","Ich lege großen Wert auf ein gutes Arbeitsklima.","auf + Akk.: auf den Inhalt, auf die Qualität."],
+["eine Entscheidung treffen","Bis Mitte Januar muss ich eine Entscheidung treffen.","Nicht: eine Entscheidung machen."],
+["etwas in Betracht ziehen","Ich ziehe einen späteren Prüfungstermin in Betracht.","= überlegen, als Möglichkeit sehen (C1-Register)."],
+["zur Verfügung stehen","Für Rückfragen stehe ich Ihnen gern zur Verfügung.","Typisch für Bewerbungen und formelle Briefe."],
+["einen Beitrag leisten zu (+ Dat.)","Mit meiner Erfahrung kann ich einen Beitrag zum Erfolg leisten.","zu + Dat.: zum Erfolg, zur Lösung."],
+["sich auseinandersetzen mit (+ Dat.)","In meinem Essay setze ich mich mit KI im Unterricht auseinander.","Für Erörterungen: ein Thema kritisch behandeln."],
+["eine Rolle spielen bei (+ Dat.)","Motivation spielt beim Sprachenlernen eine große Rolle.","bei + Dat.: bei dem → beim Lernen."],
+["Maßnahmen ergreifen","Die Regierung muss dringend Maßnahmen ergreifen.","Nicht: Maßnahmen machen."],
+["Bezug nehmen auf (+ Akk.)","Ich nehme Bezug auf Ihre Anzeige vom 10. März.","Typischer Satzanfang im formellen Brief."],
+["zum Ausdruck bringen","Der Autor bringt seine Skepsis deutlich zum Ausdruck.","Nominalstil: zeigen → zum Ausdruck bringen."],
+["Rücksicht nehmen auf (+ Akk.)","Wir sollten mehr Rücksicht auf ältere Kollegen nehmen.","auf + Akk."],
+["im Vordergrund stehen","Bei der Prüfung steht die Kommunikation im Vordergrund.","Gegenteil: in den Hintergrund treten."],
+["unter Druck stehen","Viele Bewerber stehen unter großem Zeitdruck.","unter + Dativ (Zustand): unter großem Druck."],
+["etwas in Kauf nehmen","Für den Job nehme ich einen längeren Arbeitsweg in Kauf.","= einen Nachteil akzeptieren."],
+["Verantwortung tragen für (+ Akk.)","Sie trägt die Verantwortung für das gesamte Team.","Auch: Verantwortung übernehmen."],
+["einen Antrag stellen","Ich habe beim Amt einen Antrag gestellt.","Nicht: einen Antrag machen."],
+["auf Ablehnung stoßen","Der Vorschlag stieß im Team auf Ablehnung.","Perfekt mit sein: ist auf Ablehnung gestoßen."],
+["Erfahrungen sammeln","Im Praktikum habe ich viele Erfahrungen gesammelt.","Nicht: Erfahrungen machen (geht auch, aber anders)."],
+["Fortschritte machen","Seit einem Monat mache ich jeden Tag kleine Fortschritte.","Fortschritt, Pl. Fortschritte."],
+["sich gewöhnen an (+ Akk.)","Ich habe mich an das frühe Aufstehen gewöhnt.","an + Akk. (Richtung): an den Rhythmus."],
+["in der letzten Runde","In der letzten Runde des Interviews war ich sehr nervös.","in + Dativ (wo?): in der Runde."],
+["im Hinblick auf (+ Akk.)","Im Hinblick auf die Prüfung übe ich jeden Tag.","= in Bezug auf; gut für Erörterungen."]
+];
+/* Weg: Phasen, Meilensteine, Grammatik-Wochen, Kontext-Kapitel */
+const PH=[
+ {id:"p1",from:START,to:plus(44),n:"Fundament",d:short(START)+" – "+short(plus(44)),c:"var(--y)",t:"Täglich 15–60 Minuten: Wortschatz, Grammatik nach eigenen Fehlern, Hören 3x pro Woche."},
+ {id:"p2",from:plus(45),to:plus(119),n:"Dranbleiben",d:short(plus(45))+" – "+short(plus(119)),c:"#5fb7bd",t:"4–6 Stunden pro Woche. Ein Aufsatz pro Woche."},
+ {id:"p3",from:plus(120),to:EXAM,n:"Endspurt",d:short(plus(120))+" – "+short(EXAM),c:"#f08a5d",t:"Prüfungstraining Teil für Teil, Probetest unter echten Bedingungen."}
+];
+const MS=[
+ [START,"Plan startet","Ausgangsstand mit einem Übungstest prüfen."],
+ [plus(60),"Probetest 1",""],
+ [plus(120),"Probetest 2",""],
+ [EXAM,"Prüfung (Beispieldatum)","",1]
+];
+const GW=[
+ [START,plus(13),"Block 1","Kasus","Wechselpräpositionen, Präpositionen mit Dativ/Akkusativ, Verben mit Dativ."],
+ [plus(14),plus(27),"Block 2","Genus + Adjektivendungen","Genusregeln, n-Deklination, Adjektive nach ein/kein."],
+ [plus(28),plus(44),"Block 3","Satzbau und Verben","Nebensatz, Position 2, reflexive Verben, Verben mit Präposition."],
+ [plus(45),EXAM,"Danach","C1-Grammatik","Konjunktiv II und I, Nomen-Verb-Verbindungen, Passiv-Ersatz, Relativsätze."]
+];
+const KX=[["K1","Miteinander leben","Soziale Netzwerke, Vertrauen, Wohnen, Streit schlichten"],["K2","Weitergedacht","Energie, Plastik, Nachhaltigkeit, Raumfahrt"],["K3","Job – Beruf – Berufung","Arbeitsleben, Bewerbung, Traumjob"],["K4","Geschmacksache","Kunst, Humor, Redewiedergabe"],["K5","Alles, was Recht ist","Arbeitsrecht, Kompromiss, Stellungnahme"],["K6","Mit Leib und Seele","Bewegung, Gesundheit, Motivation"]];
+/* Stand: Standardwerte, Claude überschreibt sie in settings/status */
+const DEF_STATUS={
+ kontext:"K1",
+ updated:"",
+ parts:["Leseverstehen","Sprachbausteine","Hörverstehen","Schriftlicher Ausdruck","Mündlicher Ausdruck"].map((n,i)=>({k:"p"+i,n,p:null,est:false,src:""})),
+ bs:[
+  {t:"Kasus nach Präpositionen",ex:"Beispiel: mit dem Zug · auf den Tisch",st:"aktiv"},
+  {t:"Genus und Artikel",ex:"Beispiel: das Thema",st:"aktiv"},
+  {t:"Verb am Ende im Nebensatz",ex:"Beispiel: …, weil ich keine Zeit habe.",st:"aktiv"}
+ ]
+};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const days=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const TODAY=ymd(new Date());
+const DE=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long"});
+const DS=new Intl.DateTimeFormat("de-DE",{day:"numeric",month:"short"});
+let LOGS=[], GOAL=300, sel=TODAY, acts=new Set(), mins=0, db=null, busy=false, STATUS=DEF_STATUS;
+
+/* Tabs */
+const TABS=["heute","weg","pruefung","fortschritt","werkzeuge"];
+function show(t){if(!TABS.includes(t))t="heute";
+  TABS.forEach(x=>{$("p-"+x).hidden=x!==t});
+  document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===t)));}
+function go(t){if(location.hash!=="#"+t){try{location.hash=t}catch(e){}}show(t);window.scrollTo({top:0})}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+function byDay(){const m={};LOGS.forEach(l=>{const d=l.data.date;if(!d)return;(m[d]=m[d]||[]).push(l)});return m}
+/* Trainer-Einträge (by:"trainer"). fin:false = Runde abgebrochen, zählt als Zeit, hakt aber nichts ab */
+/* Werkzeuge, die ihre Zeit selbst eintragen: by = Schlüssel, Eintrags-Id = p-<Zeitstempel> */
+const TOOLS={trainer:{p:"wt",n:"Wortschatztrainer",acts:["chunks","praep"],re:/^\.\.\/index\.html/},
+  fokus:{p:"ff",n:"Fehler-Fokus",acts:["grammatik"],re:/fehler-fokus\//},
+  redemittel:{p:"rm",n:"Redemittel im Einsatz",acts:["schreiben","sprechen"],re:/redemittel\//}};
+const ofTool=k=>l=>l.data.by===k&&l.id.startsWith(TOOLS[k].p+"-");
+const toolMin=(arr,k)=>(arr||[]).filter(ofTool(k)).reduce((s,l)=>s+(+l.data.minutes||0),0);
+/* tm = Minuten des Trainer-Schritts im Heute-Eintrag. Hat der Trainer selbst eingetragen, zählen sie nicht noch einmal */
+const effMin=(l,arr)=>Math.max(0,(+l.data.minutes||0)-(l.data.by==="plan"?Object.keys(TOOLS).reduce((s,k)=>s+Math.min(+(l.data.tms?l.data.tms[k]:k==="trainer"?l.data.tm:0)||0,toolMin(arr,k)),0):0));
+function dayMin(arr){return (arr||[]).reduce((s,l)=>s+effMin(l,arr),0)}
+function level(m){return m>=120?4:m>=60?3:m>=30?2:m>=10?1:0}
+
+function renderRoad(){
+  const tot=days(START,EXAM);
+  $("rbar").innerHTML=PH.map(p=>{const w=(days(p.from,p.to)+1)/tot*100;return '<div class="'+p.id+'" style="width:'+w+'%">'+esc(p.n)+'</div>'}).join("")+
+    '<span class="rnow" style="left:'+Math.min(100,Math.max(0,days(START,TODAY)/tot*100))+'%" title="Heute"></span>';
+  $("rlab").innerHTML=[[START,short(START)],[plus(45),short(plus(45))],[plus(120),short(plus(120))],[EXAM,"Prüfung"]].map(([d,l])=>'<span style="left:'+(days(START,d)/tot*100)+'%">'+esc(l)+'</span>').join("");
+}
+function renderKpis(){
+  const bd=byDay();let s=0,d=parse(TODAY);
+  if(dayMin(bd[TODAY])<10)d=addD(d,-1);
+  while(dayMin(bd[ymd(d)])>=10){s++;d=addD(d,-1)}
+  $("kStreak").textContent=s;
+  const mon=addD(parse(TODAY),-((parse(TODAY).getDay()+6)%7));let wm=0;
+  for(let i=0;i<7;i++)wm+=dayMin(bd[ymd(addD(mon,i))]);
+  $("kWeek").textContent=wm;
+  $("kDays").textContent=Object.keys(bd).filter(k=>k>=START&&dayMin(bd[k])>=10).length;
+  $("kExam").textContent=Math.max(0,days(TODAY,EXAM));
+  $("minTitle").textContent=dayMin(bd[TODAY])>=10?"Heute erledigt. Super!":"Keine Lust heute? Ein Minimum zählt.";
+}
+function curGW(){return GW.find(g=>TODAY>=g[0]&&TODAY<=g[1])}
+function renderWeg(){
+  $("phases").innerHTML=PH.map(p=>'<div class="ph'+(TODAY>=p.from&&TODAY<=p.to?' now':'')+'" style="--c:'+p.c+'"><h3>'+esc(p.n)+(TODAY>=p.from&&TODAY<=p.to?'<span class="badge">jetzt</span>':'')+'</h3><div class="pd">'+esc(p.d)+'</div><p>'+esc(p.t)+'</p></div>').join("");
+  const nx=MS.find(m=>m[0]>=TODAY);
+  $("ms").innerHTML=MS.map(m=>{const c=(m[0]<TODAY?"past":m===nx?"next":"")+(m[3]?" big":"");const dl=m[0]>=TODAY?days(TODAY,m[0]):null;
+    return '<li class="'+c+'"><span class="dt">'+esc(DS.format(parse(m[0])))+'</span><span class="dot"></span><span class="t">'+esc(m[1])+(m===nx&&dl!==null?'<span class="badge">'+(dl===0?"heute":"in "+dl+" Tagen")+'</span>':'')+'<small>'+esc(m[2])+'</small></span></li>'}).join("");
+  const g=curGW();
+  $("gw").innerHTML=GW.map(w=>'<div class="'+(w===g?'now':w[1]<TODAY?'past':'')+'"><b>'+esc(w[2])+'</b><span><b>'+esc(w[3])+'</b>'+(w===g?'<span class="badge">jetzt</span>':'')+'<small>'+esc(DS.format(parse(w[0])))+(w[2]==="Danach"?" an":" – "+esc(DS.format(parse(w[1]))))+' · '+esc(w[4])+'</small></span></div>').join("");
+  const ki=KX.findIndex(k=>k[0]===STATUS.kontext);
+  $("kx").innerHTML=KX.map((k,i)=>'<div class="'+(i===ki?'now':i<ki?'done':'')+'"><b>'+esc(k[0])+' '+esc(k[1])+(i===ki?'<span class="badge">jetzt</span>':i<ki?' ✓':'')+'</b>'+esc(k[2])+'</div>').join("");
+}
+function renderPruefung(){
+  const parts=Array.isArray(STATUS.parts)?STATUS.parts:DEF_STATUS.parts;
+  $("parts").innerHTML=parts.map(p=>{const v=Math.max(0,Math.min(100,+p.p||0));const has=p.p!=null&&p.p!=="";
+    return '<div class="part"><h3>'+esc(p.n)+'<small>'+(has?esc(Math.round(v))+' %'+(p.est?' (Schätzung)':''):'noch kein Wert')+'</small></h3>'+
+    '<div class="sbar"><i class="'+(has?(p.est?'est':''):'none')+'" style="width:'+v+'%"></i><span class="mk" style="left:60%"><span>60 % bestehen</span></span><span class="mk" style="left:90%"><span>90 % Ziel</span></span></div>'+
+    '<div class="src">'+esc(p.src||"")+'</div></div>'}).join("");
+  $("partsTs").textContent=STATUS.updated?"Stand: "+DE.format(parse(STATUS.updated))+".":"";
+  const bs=Array.isArray(STATUS.bs)?STATUS.bs:DEF_STATUS.bs;
+  const ST={aktiv:"aktiv",beobachten:"beobachten",gelöst:"gelöst"};
+  $("bs").innerHTML=bs.map(b=>{const s=ST[b.st]||"aktiv";return '<div><span class="st '+s+'">'+esc(s)+'</span><span>'+esc(b.t)+'<small>'+esc(b.ex||"")+'</small></span></div>'}).join("");
+}
+
+function renderHeat(){
+  const bd=byDay();let html="";
+  let d=parse(START);d=addD(d,-((d.getDay()+6)%7));
+  const end=parse(END);let lastM=-1;
+  while(d<=end){
+    const m=d.getMonth();const lab=m!==lastM?new Intl.DateTimeFormat("de-DE",{month:"short"}).format(d):"";lastM=m;
+    html+='<div class="m">'+esc(lab)+'</div>';
+    for(let i=0;i<7;i++){const x=addD(d,i),k=ymd(x),fut=k>TODAY,mn=dayMin(bd[k]);
+      const cls="d"+(fut?" fut":" l"+level(mn))+(k===TODAY?" today":"")+(k===sel?" sel":"")+(k===EXAM?" ex":"");
+      const t=DE.format(x)+": "+(k===EXAM?"Prüfung (geplant)":fut?"":mn+" Min.");
+      html+='<button type="button" class="'+cls+'" data-d="'+k+'" title="'+esc(t)+'" aria-label="'+esc(t)+'"'+(fut?' disabled':'')+'></button>';}
+    d=addD(d,7);
+  }
+  $("heat").innerHTML=html;
+}
+function renderWeeks(){
+  const bd=byDay();let mon=addD(parse(TODAY),-((parse(TODAY).getDay()+6)%7));const rows=[];
+  for(let w=0;w<8;w++){const s=addD(mon,-7*w);if(ymd(addD(s,6))<START)break;let m=0,dd=0;
+    for(let i=0;i<7;i++){const v=dayMin(bd[ymd(addD(s,i))]);m+=v;if(v>=10)dd++}
+    rows.push({lab:s.getDate()+"."+(s.getMonth()+1)+".",m,dd})}
+  const max=Math.max(GOAL*1.25,...rows.map(r=>r.m),1);
+  $("weeks").innerHTML=rows.map(r=>'<div class="wk"><span>ab '+esc(r.lab)+'</span><div class="bar goal" style="--g:'+(GOAL/max*100)+'%"><i style="width:'+(r.m/max*100)+'%"></i></div><span class="n">'+r.m+' · '+r.dd+'/7</span></div>').join("")||'<p class="note">Noch keine Woche.</p>';
+}
+function renderDay(){
+  const isT=sel===TODAY;
+  $("dayTitle").textContent=isT?"Selbst eintragen":"Nachtragen: "+DE.format(parse(sel));
+  $("daySub").textContent=isT?"Was hast du außerhalb der Heute-Karte gemacht? Antippen, Minuten wählen, speichern.":"Nachtragen für diesen Tag.";
+  $("toToday").hidden=isT;
+  const arr=(byDay()[sel]||[]).slice().sort((a,b)=>(a.data.ts||0)-(b.data.ts||0));
+  $("dayLog").innerHTML=(arr.length?'<p class="note" style="margin:6px 0 0">'+(isT?"Heute eingetragen":"An diesem Tag")+':</p>':'')+(arr.length?arr.map(l=>{const a=l.data;const names=(a.acts||[]).map(x=>ANAME[x]||x).join(", ");
+    return '<div class="ent"><div><b>'+effMin(l,arr)+' Min.</b> · '+esc(names||"Deutsch")+(a.by==="claude"?'<span class="tag">von Claude</span>':TOOLS[a.by]?'<span class="tag">'+TOOLS[a.by].n+'</span>':a.by==="plan"?'<span class="tag">Heute-Karte</span>':'')+(a.note?'<small>'+esc(a.note)+'</small>':'')+'</div><button class="x" type="button" data-del="'+esc(l.id)+'" aria-label="Eintrag löschen">×</button></div>'}).join("")
+    :'<p class="note">'+(isT?"Heute ist noch nichts eingetragen.":"An diesem Tag ist nichts eingetragen.")+'</p>');
+}
+function renderForm(){
+  $("acts").innerHTML=ACTS.map(([k,n])=>'<button type="button" class="chip" data-a="'+k+'" aria-pressed="'+acts.has(k)+'">'+esc(n)+'</button>').join("");
+  $("mins").innerHTML=MINS.map(m=>'<button type="button" class="chip'+(m<=15?' min':'')+'" data-m="'+m+'" aria-pressed="'+(mins===m)+'">'+(m>=120?"2 Std.+":m+" Min.")+'</button>').join("");
+  $("save").disabled=busy||!mins||!db;
+}
+function renderChunk(i){const c=CH[((i%CH.length)+CH.length)%CH.length];$("cText").textContent=c[0];$("cEx").textContent=c[1];$("cWhy").textContent=c[2];}
+let ci=Math.floor(parse(TODAY)/864e5);
+function all(){renderKpis();renderHeat();renderWeeks();renderDay();renderForm();try{renderHeute()}catch(e){}}
+
+$("acts").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const k=b.dataset.a;acts.has(k)?acts.delete(k):acts.add(k);renderForm()});
+$("mins").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mins=+b.dataset.m;renderForm()});
+$("heat").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b||b.disabled)return;if(b.dataset.d>TODAY)return;sel=b.dataset.d;renderHeat();renderDay();$("logCard").scrollIntoView({behavior:"smooth",block:"start"})});
+$("toToday").addEventListener("click",()=>{sel=TODAY;renderHeat();renderDay()});
+$("cNext").addEventListener("click",()=>{ci++;renderChunk(ci)});
+
+/* Heute-Karte: Claude schreibt plan/<datum> {title, why, fun, short, sizes:{min,normal,plus:{steps:[{t,m,act,link,hint}]}}}; Häkchen in done/<datum> */
+const SZ=[["min","Minimum","15 Min."],["normal","Normal","60 Min."],["plus","Plus","90 Min."]];
+let PLANS={}, DONE={}, hDay=TODAY, hSize=null, hBusy=false;
+const safeUrl=u=>/^(https:\/\/|\.\.\/)/.test(String(u||""))?String(u):"";
+function weekDays(){const t=parse(TODAY),mon=addD(t,-((t.getDay()+6)%7));return [...Array(7)].map((_,i)=>ymd(addD(mon,i)))}
+const WD=new Intl.DateTimeFormat("de-DE",{weekday:"short"});
+const stepTool=st=>Object.keys(TOOLS).find(k=>TOOLS[k].acts.includes(st.act)&&TOOLS[k].re.test(String(st.link||"")))||"";
+/* Minuten, die das Werkzeug dieses Schritts an dem Tag selbst eingetragen hat (0 = Schritt von Hand abhaken) */
+const autoMin=(st,day)=>{const k=stepTool(st);if(!k)return 0;const a=(byDay()[day]||[]).filter(ofTool(k)).filter(l=>k!=="redemittel"||(l.data.acts||[]).includes(st.act));return a.some(l=>l.data.fin!==false)?toolMin(a,k):0};
+function demoPlan(){const a={t:"Wortschatz wiederholen",m:15,act:"chunks",link:"../index.html"},
+  b={t:"Eine Runde Grammatik",m:10,act:"grammatik",link:"../fehler-fokus/index.html"},
+  c={t:"Eine Schreib- oder Sprechaufgabe",m:15,act:"schreiben",link:"../redemittel/index.html"},
+  h={t:"Eine Folge oder ein Podcast auf Deutsch",m:20,act:"news"};
+  return {title:"Deine Runde",short:"Runde",why:"Wortschatz, dann Grammatik, dann anwenden.",sizes:{min:{steps:[a]},normal:{steps:[a,b,c,h]},plus:{steps:[a,b,c,h,{t:"Ein Kapitel lesen",m:30,act:"lesen"}]}}}}
+function renderHeute(){
+  if(!PLANS[hDay]&&hDay===TODAY)PLANS[hDay]=demoPlan();
+  const p=PLANS[hDay], d=DONE[hDay]||{};
+  const wd=weekDays();if(!wd.includes(hDay))wd.push(hDay);
+  $("hWeek").innerHTML=wd.map(x=>{const pl=PLANS[x];const ok=(DONE[x]&&DONE[x].logged)||dayMin(byDay()[x])>=10;
+    return '<button type="button" data-hd="'+x+'" aria-pressed="'+(x===hDay)+'" class="'+(ok?'ok':'')+'"><b>'+esc(WD.format(parse(x)))+' '+parse(x).getDate()+'.</b><br>'+esc(pl?(pl.short||""):"–")+'</button>'}).join("");
+  const g=curGW();const k=KX.find(x=>x[0]===STATUS.kontext);
+  $("hFocus").innerHTML=(g&&g[2]!=="Danach"?'<span>Grammatik '+esc(g[2])+': '+esc(g[3])+'</span>':'')+(k?'<span>Kontext '+esc(k[0])+': '+esc(k[1])+'</span>':'')+'<span>Phase: '+esc((PH.find(x=>TODAY>=x.from&&TODAY<=x.to)||PH[2]).n)+'</span>';
+  const isT=hDay===TODAY;
+  if(!p){$("hTitle").textContent=isT?"Heute dran":"Plan für "+DE.format(parse(hDay));
+    $("hWhy").textContent="Für diesen Tag gibt es noch keinen Plan. Mach ein Minimum aus der Liste unten.";
+    $("hSizes").innerHTML="";$("hSteps").innerHTML="";$("hFun").hidden=true;$("hDone").disabled=true;$("hProg").style.width="0";return}
+  $("hTitle").textContent=(isT?"Heute: ":DE.format(parse(hDay))+": ")+(p.title||"");
+  $("hWhy").textContent=p.why||"";
+  const sizes=p.sizes||{};
+  if(!hSize||!sizes[hSize])hSize=d.size&&sizes[d.size]?d.size:(sizes.normal?"normal":Object.keys(sizes)[0]);
+  $("hSizes").innerHTML=SZ.filter(([k])=>sizes[k]).map(([k,n,m])=>{const tot=(sizes[k].steps||[]).reduce((a,x)=>a+(+x.m||0),0);
+    return '<button type="button" data-hs="'+k+'" aria-pressed="'+(k===hSize)+'">'+n+'<small>'+(tot||m)+' Min.</small></button>'}).join("");
+  const steps=(sizes[hSize]&&sizes[hSize].steps)||[];const on=new Set(d.size===hSize?(d.steps||[]):[]);
+  const auto=i=>autoMin(steps[i],hDay);steps.forEach((_,i)=>{if(auto(i))on.add(i)});
+  $("hSteps").innerHTML=steps.map((st,i)=>{const u=safeUrl(st.link);
+    return '<li class="'+(on.has(i)?'on':'')+'"><button type="button" class="ck" data-hk="'+i+'" aria-pressed="'+on.has(i)+'" aria-label="Erledigt">'+(on.has(i)?'✓':'')+'</button><div class="tx">'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(st.t)+' ↗</a>':esc(st.t))+' <small>'+(auto(i)?'<b style="display:inline-block">Erledigt: '+auto(i)+' Min. von „'+TOOLS[stepTool(st)].n+'“ eingetragen</b>':(+st.m||0)+' Min.'+(st.hint?' · '+esc(st.hint):''))+'</small></div></li>'}).join("");
+  $("hProg").style.width=(steps.length?on.size/steps.length*100:0)+"%";
+  $("hFun").hidden=!p.fun;$("hFun").textContent=p.fun?"✨ "+p.fun:"";
+  $("hDone").textContent=d.logged&&d.size===hSize?"Eingetragen ✓ (nochmal aktualisieren)":"Fertig: eintragen";
+  $("hDone").disabled=hBusy||!db||!on.size||hDay>TODAY;
+}
+async function saveDone(next){if(!db)return;hBusy=true;try{await db.doc("done/"+hDay).set(next);DONE[hDay]=next}catch(e){$("hMsg").textContent="Häkchen konnte nicht gespeichert werden."}hBusy=false;renderHeute()}
+$("hWeek").addEventListener("click",e=>{const b=e.target.closest("[data-hd]");if(!b)return;hDay=b.dataset.hd;hSize=null;$("hMsg").textContent="";renderHeute()});
+$("hSizes").addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(!b)return;hSize=b.dataset.hs;renderHeute()});
+$("hSteps").addEventListener("click",e=>{const b=e.target.closest("[data-hk]");if(!b||hBusy||hDay>TODAY)return;const i=+b.dataset.hk;
+  {const st=PLANS[hDay].sizes[hSize].steps[i];if(autoMin(st,hDay)){$("hMsg").textContent="Dieser Schritt kommt automatisch von „"+TOOLS[stepTool(st)].n+"“.";return}}
+  const d=DONE[hDay]||{};let st=d.size===hSize?[...(d.steps||[])]:[];st.includes(i)?st=st.filter(x=>x!==i):st.push(i);
+  saveDone({size:hSize,steps:st.sort((a,b)=>a-b),logged:!!(d.logged&&d.size===hSize),ts:Date.now()})});
+$("hDone").addEventListener("click",async()=>{const p=PLANS[hDay],d0=DONE[hDay]||{};if(!db||!p||hBusy)return;
+  const all_=((p.sizes[hSize]||{}).steps||[]),man=d0.size===hSize?(d0.steps||[]):[];
+  const idx=all_.map((_,i)=>i).filter(i=>man.includes(i)||autoMin(all_[i],hDay));if(!idx.length)return;
+  const d={size:hSize,steps:idx};
+  /* Schritte, die ein Werkzeug schon eingetragen hat, kommen nicht noch einmal in den Eintrag */
+  const steps=idx.map(i=>all_[i]).filter(s=>!autoMin(s,hDay));
+  const tr=[...new Set(idx.map(i=>stepTool(all_[i])).filter(k=>k&&idx.some(i=>stepTool(all_[i])===k&&autoMin(all_[i],hDay))))].reduce((s,k)=>s+toolMin(byDay()[hDay],k),0);
+  const tms={};steps.forEach(x=>{const k=stepTool(x);if(k)tms[k]=(tms[k]||0)+(+x.m||0)});
+  if(!steps.length){hBusy=true;renderHeute();
+    try{if(LOGS.some(l=>l.id===hDay+"-heute"))await db.doc("logs/"+hDay+"-heute").delete();
+      const nd={...d,logged:true,ts:Date.now()};await db.doc("done/"+hDay).set(nd);DONE[hDay]=nd;
+      $("hMsg").textContent="Fertig! Deine "+tr+" Min. haben deine Trainer schon eingetragen."}
+    catch(e){$("hMsg").textContent="Eintragen hat nicht geklappt. Bitte gleich noch einmal."}
+    hBusy=false;renderHeute();return}
+  const min=Math.min(240,Math.max(1,steps.reduce((a,x)=>a+(+x.m||0),0)));const ac=[...new Set(steps.map(x=>x.act).filter(a=>ANAME[a]))];
+  hBusy=true;renderHeute();
+  try{await db.doc("logs/"+hDay+"-heute").set({date:hDay,minutes:min,acts:ac.length?ac:["grammatik"],note:("Heute-Plan ("+(SZ.find(z=>z[0]===hSize)||["",""])[1]+"): "+(p.title||"")).slice(0,200),by:"plan",tms,ts:Date.now()});
+    const nd={...d,logged:true,ts:Date.now()};await db.doc("done/"+hDay).set(nd);DONE[hDay]=nd;
+    $("hMsg").textContent=tr>0?min+" Min. eingetragen, dazu "+tr+" Min. aus deinen Trainern. Stark!":min<=15?"Minimum geschafft. Der Tag zählt!":min+" Min. eingetragen. Stark!"}
+  catch(e){$("hMsg").textContent="Eintragen hat nicht geklappt. Bitte gleich noch einmal."}
+  hBusy=false;renderHeute()});
+
+let pendingDel=null;
+$("dayLog").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b||!db)return;
+  if(pendingDel!==b.dataset.del){pendingDel=b.dataset.del;b.textContent="Löschen?";b.style.fontSize="14px";b.style.color="var(--bad)";return}
+  try{await db.doc("logs/"+b.dataset.del).delete();$("msg").textContent="Eintrag gelöscht."}catch(err){$("msg").textContent="Löschen hat nicht geklappt."}pendingDel=null});
+
+$("save").addEventListener("click",async()=>{if(!db||!mins||busy)return;busy=true;renderForm();
+  const id=sel+"-"+Date.now().toString(36);
+  try{await db.doc("logs/"+id).set({date:sel,minutes:mins,acts:[...acts],note:$("note").value.trim().slice(0,200),by:"anna",ts:Date.now()});
+    $("msg").textContent=mins<=15?"Minimum-Tag geschafft. Das zählt!":"Eingetragen. Gut gemacht!";acts.clear();mins=0;$("note").value=""}
+  catch(err){$("msg").textContent="Speichern hat nicht geklappt. Bitte später noch einmal."}
+  busy=false;renderForm()});
+
+$("goal").addEventListener("change",async()=>{GOAL=+$("goal").value;renderWeeks();if(!db)return;try{await db.doc("settings/main").set({goal:GOAL})}catch(e){}});
+
+renderRoad();renderChunk(ci);renderWeg();renderPruefung();all();
+
+(async()=>{
+  const t=setTimeout(()=>{if(!db)$("hMsg").textContent="Verbindung lädt noch … gleich geht's los."},10000);
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  clearTimeout(t);
+  if(!db){$("hMsg").textContent="Dein Browser erlaubt kein Speichern.";$("hWhy").textContent="Plan kann ohne Anmeldung nicht geladen werden.";return}
+  $("hMsg").textContent="";renderForm();
+  db.collection("logs").onSnapshot(s=>{LOGS=s.docs.map(d=>({id:d.id,data:d.data()}));all()},()=>{$("msg").textContent="Einträge konnten nicht geladen werden."});
+  db.collection("plan").onSnapshot(s=>{PLANS={};s.docs.forEach(d=>PLANS[d.id]=d.data());renderHeute()},()=>{$("hWhy").textContent="Plan konnte nicht geladen werden."});
+  db.collection("done").onSnapshot(s=>{DONE={};s.docs.forEach(d=>DONE[d.id]=d.data());renderHeute()},()=>{});
+  db.doc("settings/main").onSnapshot(s=>{if(s.exists&&s.data().goal){GOAL=+s.data().goal;$("goal").value=String(GOAL);renderWeeks()}},()=>{});
+  db.doc("settings/status").onSnapshot(s=>{if(s.exists){const x=s.data()||{};STATUS={...DEF_STATUS,...x};renderWeg();renderPruefung();renderHeute()}},()=>{});
+})();
+
+/* Eintrag aus einem Trainer: er bettet #embedlog ein und schickt {log:{id,date,minutes,acts,note}} oder {logs:[…]}; Antwort {ok:[ids]}.
+   Ohne Einbettung: Link …#log-<rm|ff>-<Zeitstempel>-<Minuten>-<act> */
+const LOGID=/^(wt|rm|ff)-\d{10,14}$/;
+const logOk=l=>l&&LOGID.test(String(l.id||""))&&/^\d{4}-\d{2}-\d{2}$/.test(String(l.date||""))&&+l.minutes>=1&&+l.minutes<=240&&Array.isArray(l.acts)&&l.acts.some(a=>ANAME[a]);
+async function putLog(l){const id=String(l.id),by=Object.keys(TOOLS).find(k=>TOOLS[k].p===id.slice(0,2));
+  await db.doc("logs/"+id).set({date:l.date,minutes:Math.round(+l.minutes),acts:l.acts.filter(a=>ANAME[a]),note:String(l.note||"").slice(0,200),by,fin:l.fin!==false,ts:Date.now()})}
+const waitDb=async()=>{for(let i=0;i<60&&!db;i++)await new Promise(r=>setTimeout(r,250));return db};
+async function hashLog(){const m=/^#log-(rm|ff)-(\d{13})-(\d{1,3})-([a-z]+)$/.exec(location.hash);if(!m)return;
+  const l={id:m[1]+"-"+m[2],date:ymd(new Date(+m[2])),minutes:+m[3],acts:[m[4]],note:TOOLS[m[1]==="rm"?"redemittel":"fokus"].n};
+  if(!logOk(l)||l.date>TODAY){$("hMsg").textContent="Dieser Eintrag sieht ungültig aus und wurde nicht gespeichert.";return}
+  let t;if(!await waitDb())t="Nicht eingetragen: Dein Browser erlaubt kein Speichern.";
+  else try{await putLog(l);t="✓ "+l.minutes+" Min. von „"+l.note+"“ eingetragen."}catch(e){t="Eintragen hat nicht geklappt. Bitte trag es unter Fortschritt selbst ein."}
+  $("hMsg").textContent=t;$("hMsg").scrollIntoView({block:"center"})}
+hashLog();addEventListener("hashchange",hashLog);
+(async()=>{
+  let embed=null;try{embed=await window.claude?.use?.("embed")}catch(e){}
+  if(!embed||typeof embed.input!=="function")return;
+  const box=$("embedlog"),msg=$("embedmsg");
+  const handle=async inp=>{
+    const L=(inp&&(Array.isArray(inp.logs)?inp.logs:inp.log?[inp.log]:[])||[]).slice(0,10);if(!L.length)return;box.hidden=false;
+    const good=L.filter(logOk),ok=[];if(!good.length){msg.textContent="Dieser Eintrag sieht ungültig aus und wurde nicht gespeichert.";return}
+    if(!await waitDb()){msg.textContent="Nicht eingetragen: Dein Browser erlaubt kein Speichern.";return}
+    for(const l of good)try{await putLog(l);ok.push(l)}catch(e){}
+    if(ok.length){let all=LOGS;try{all=(await db.collection("logs").get()).docs.map(d=>({id:d.id,data:d.data()}))}catch(e){}
+      const day=ok[ok.length-1].date,tot=dayMin(all.filter(x=>x.data.date===day));
+      msg.textContent="✓ "+ok.reduce((a,l)=>a+Math.round(+l.minutes),0)+" Min. eingetragen. "+(day===TODAY?"Heute":"An diesem Tag")+" insgesamt: "+tot+" Min."+(tot>=10?" Der Tag zählt.":" Ab 10 Min. zählt der Tag.");
+      try{embed.emit&&embed.emit({ok:ok.map(l=>l.id)})}catch(e){}}
+    else msg.textContent="Eintragen hat nicht geklappt. Öffne Deutsch jeden Tag und trag es selbst ein.";
+    try{embed.fit&&embed.fit(true)}catch(e){}
+  };
+  handle(embed.input());if(typeof embed.onInput==="function")embed.onInput(handle);
+})();
+addEventListener("claude:export",e=>e.detail.setRows("#dayLog",LOGS.map(l=>({Datum:l.data.date,Minuten:l.data.minutes,Aktivitäten:(l.data.acts||[]).map(x=>ANAME[x]||x).join(", "),Notiz:l.data.note||"",Von:l.data.by||""}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

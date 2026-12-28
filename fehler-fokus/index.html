@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fehler-Fokus</title>
+<meta name="claude:search" content="A German grammar trainer built from a learner's own recurring mistakes: cases after prepositions, adjective endings, gender, word order, reflexive verbs, commas and more. German cases are trained one rule at a time (two-way prepositions, fixed prepositions, verbs with prepositions, dative and accusative verbs), and mixed rounds open once single rules are solid. Each pattern has a memory tip, a visual rule, real examples and exercises (choose, type, find the error, build the sentence, set the comma) in rounds of ten. Petrol and yellow, like a grammar drill app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1b1f);--ink:light-dark(#12262b,#e8f0f1);--mut:light-dark(#53666b,#9fb3b7);
+--pet:light-dark(#0b4f5c,#0e3d47);--pet2:light-dark(#e3eef0,#15313a);--line:light-dark(#d5e1e3,#24414a);
+--y:#f5c518;--y2:light-dark(#fff5cc,#3a3310);--card:light-dark(#f6f9fa,#122a31);
+--bad:light-dark(#b3261e,#ff8f86);--ok:light-dark(#0b7a5c,#5fd3a8);--bad2:light-dark(#fdeceb,#3b1c1b);--ok2:light-dark(#e3f5ee,#12362b);
+--der:light-dark(#1d5fc2,#8bb8ff);--die:light-dark(#c0262d,#ff9a94);--das:light-dark(#1d7a3a,#7fd998);--pl:light-dark(#8a6400,#f3cf5b);
+--akk:#c2410c;--dat:#7c3aed;--gen:#0f766e;--nom:#475569}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.in{max-width:1000px;margin:0 auto}
+.top{background:var(--pet);color:#fff;padding:18px 16px 22px}
+.top h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+.top .lead{color:#cfe3e6;font-size:16px;margin-top:4px;max-width:60ch}
+.paper{margin-top:16px;background:#fff;color:#12262b;border-radius:14px;padding:18px 18px 16px}
+.paper small{display:block;color:#53666b;font-size:14px}
+.paper .big{font:800 clamp(26px,4.8vw,40px)/1.12 Archivo,sans-serif;margin:4px 0 8px}
+.paper .note s{color:#b3261e;text-decoration-thickness:3px}
+.paper .note b{color:#0b7a5c;background:linear-gradient(transparent 62%,#ffe27a 62%)}
+.paper .note{font-size:20px;margin:6px 0 14px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:48px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.y{background:var(--y);border-color:var(--y);color:#1b1b1b}
+.btn.p{background:var(--pet);border-color:var(--pet);color:#fff}
+.btn.l{background:transparent;color:#12262b;border-color:#b9cace}
+.btn[disabled]{opacity:.45;cursor:default}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 48px}
+.sub{color:var(--mut);font-size:16px;margin:4px 0 12px;max-width:66ch}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-bottom:26px}
+.t{display:grid;gap:6px;align-content:start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
+.t:hover{border-color:var(--pet)}
+.t h3{font-size:19px}
+.t .ex{font-size:15px;color:var(--mut);overflow-wrap:anywhere}
+.w{color:var(--bad);text-decoration:line-through}.r{color:var(--ok);font-weight:700}
+.st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--mut)}
+.pill{font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:#f08a5d;color:#2a0f03}
+.pill.w2{background:var(--y);color:#1b1b1b}.pill.ok{background:var(--ok);color:light-dark(#fff,#06231a)}
+section{margin-bottom:22px}section>h2{font-size:22px;margin-bottom:8px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rule>*+*{margin-top:12px}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.box{border-radius:12px;padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-top:7px solid var(--c,var(--pet))}
+.box b.h{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:2px}
+.box p{font-size:16px}
+.k{display:inline-block;padding:0 8px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:var(--nom);line-height:1.6}
+.k.A{background:var(--akk)}.k.D{background:var(--dat)}.k.G{background:var(--gen)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--bg)}
+th,td{text-align:left;padding:7px 8px;border:1px solid var(--line)}
+th{font-size:14px}caption{text-align:left;font-weight:700;padding-bottom:4px}
+.m{color:var(--der)}.f{color:var(--die)}.n{color:var(--das)}.pl{color:var(--pl)}
+td mark{background:var(--y);color:#1b1b1b;border-radius:4px;padding:0 3px;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:5px;font-size:16px}
+.bar span{padding:7px 11px;border-radius:8px;background:var(--pet2)}
+.bar .v{background:var(--y);color:#1b1b1b;font-weight:700}.bar .c{background:var(--pet);color:#fff}
+.tip{background:var(--y2);border-radius:10px;padding:9px 13px;font-size:16px}
+.mine{display:grid;gap:6px;padding:0;margin:0;list-style:none}
+.mine li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px}
+.mine small{display:block;color:var(--mut);font-size:14px}
+/* Runde */
+.rt{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;color:var(--mut)}
+.task{max-width:752px}
+.kind{font-size:16px;color:var(--mut)}
+.q{font:600 clamp(21px,3.6vw,27px)/1.45 "Source Sans 3",sans-serif;margin:8px 0 18px}
+.gap{display:inline-block;min-width:3em;border-bottom:3px solid var(--y);text-align:center;color:var(--mut)}
+.q input,.fixin input{width:9em;max-width:100%;min-height:48px;font-size:21px;font-weight:600;padding:2px 10px;border:2px solid var(--pet);border-radius:10px;background:var(--bg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opts button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:18px;font-weight:600;padding:8px 14px}
+.opts.long button{text-align:left;font-weight:400}
+.opts .good{border-color:var(--ok);background:var(--ok2)}.opts .wrong{border-color:var(--bad);background:var(--bad2)}
+#act{margin-top:16px}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.toks button{min-height:46px;padding:5px 11px;font-size:20px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.toks button.sel{border-color:var(--pet);background:var(--pet);color:#fff}
+.toks button em{font-style:normal;font-weight:800;color:#1b1b1b;background:var(--y);border-radius:4px;padding:0 6px;margin-left:3px}
+.toks.line{min-height:64px;padding:8px;border-radius:12px;border:2px dashed var(--line);align-items:center}
+.toks.line button{background:var(--pet2)}
+.vf{display:grid;gap:10px;max-width:420px}.vf label{display:grid;gap:3px;font-size:16px;color:var(--mut)}.vf input{width:100%;min-height:48px;font-size:20px;font-weight:600;color:var(--ink);padding:2px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}.vf input:focus{border-color:var(--pet)}.vf input.good{border-color:var(--ok);background:var(--ok2)}.vf input.wrong{border-color:var(--bad);background:var(--bad2)}
+.why{font-size:15px;color:var(--ink)}.rk{font:800 15px Archivo,sans-serif;color:var(--mut)}.pill.back{background:var(--bad);color:light-dark(#fff,#2a0f03)}.pill.lt{background:var(--pet2);color:var(--ink)}
+.fixin{margin-bottom:14px}.fixin label{display:block;font-size:16px;margin-bottom:4px}
+.fb{margin-top:20px;border-radius:16px;padding:18px 20px 20px;background:var(--ok2);display:grid;gap:14px}.fb.no{background:var(--bad2)}
+.fb .h{display:flex;align-items:center;gap:10px;font:800 22px/1.1 Archivo,sans-serif;color:var(--ok)}.fb.no .h{color:var(--bad)}
+.fb svg{width:30px;height:30px;flex:none}.fb svg circle{fill:currentColor}.fb svg path{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lz{display:grid;gap:2px}.lz small{font-size:14px;color:var(--mut)}.fb .ls{font-size:21px;font-weight:600;line-height:1.4;color:var(--ink)}.fb .lz .w{font-size:18px}
+.ls mark{background:var(--y);color:#1b1b1b;border-radius:5px;padding:1px 6px}
+.fb .status:empty{display:none}.fb .btn{min-width:130px}
+.rb{background:var(--pet);color:#fff;padding:12px 16px 14px}.rb .in{max-width:720px}.rb .rt{color:#fff;font-size:17px}.rb .rt b{font-family:Archivo,sans-serif}.rb .row{flex:none;flex-wrap:nowrap;gap:6px}.rt b,.dh h2,.tx b,.t h3,.paper .big{hyphens:auto}.rb p{font-size:15px;color:#cfe3e6}
+.btn.d{background:transparent;border-color:#7fa9b1;color:#fff}.rb .btn,.dh .btn{flex:none}.rb .btn{min-height:44px;padding:6px 14px}
+.segs{display:flex;gap:5px;margin:12px 0 8px}.segs i{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.22)}.segs .ok{background:#5fd3a8}.segs .no{background:#ff9f7f}
+.hint{display:inline-block;margin-left:10px;padding:2px 12px;border-radius:999px;font-size:17px;font-weight:700;background:var(--card);border:1.5px solid currentColor;color:var(--mut);vertical-align:2px;white-space:nowrap}.hint.m{color:var(--der)}.hint.f{color:var(--die)}.hint.n{color:var(--das)}.hint.pl{color:var(--pl)}
+dialog{width:min(760px,calc(100vw - 24px));max-height:86vh;overflow:auto;border:0;border-radius:18px;padding:18px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(4,20,24,.65)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.dh h2{font-size:21px}@media(max-width:480px){.dh h2{font-size:18px}.rb .btn{padding:6px 11px;font-size:16px}}
+.sz{margin:0;border-radius:12px;padding:12px 16px 14px;background:var(--bg);border:2px solid var(--c)}.sz svg{display:block;width:100%;max-height:130px;color:var(--mut)}.sz figcaption{font-size:16px}.sz small{color:var(--mut);font-size:14px}
+.track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px;color:var(--mut)}.tk{display:grid;gap:4px}.sg{display:flex;gap:4px}.sg i{flex:1;height:8px;border-radius:4px;background:var(--line)}.a .on{background:var(--y)}.b .on{background:var(--ok)}
+.paper .track{color:#53666b;margin-top:16px;max-width:360px}.paper .sg i{background:#d5e1e3}.paper .a .on{background:#e0ab00}.paper .b .on{background:#0b7a5c}
+.pfad{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pfad li>*{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,300px);gap:6px 14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.pfad a:hover{border-color:var(--pet)}.pfad .now>*{border:2.5px solid var(--y)}.pfad .zu>*{border-style:dashed;background:transparent;color:var(--mut)}
+.nr{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pet);color:#fff;font:800 18px Archivo,sans-serif}.fin .nr{background:var(--ok);color:light-dark(#fff,#06231a)}.zu .nr{background:var(--pet2);color:var(--mut)}
+.tx{display:grid;gap:3px}.tx b{font:700 18px/1.25 Archivo,sans-serif}.tx .ex{font-size:15px;color:var(--mut)}
+.mh{--tA:light-dark(#c2410c,#ff9d6b);--tD:light-dark(#7c3aed,#c0a3ff);display:grid;gap:10px;margin:0 0 22px;padding:16px 18px;border-radius:16px;background:var(--y2);border:2px solid var(--y)}.mh h2{display:flex;align-items:center;gap:8px;font-size:20px}.mh h2 svg{width:26px;height:26px}.mh>svg{width:100%;max-width:420px;height:auto}.mh .tA{color:var(--tA)}.mh .tD{color:var(--tD)}.mh .tu{border-top:1.5px dashed var(--y);padding-top:10px}
+.mk{background:var(--y2);border-radius:10px;padding:9px 13px;font-size:16px}
+.weg{list-style:none;margin:0;padding:0;display:grid;gap:10px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.weg li{display:grid;gap:2px;align-content:start;border-top:8px solid var(--y);padding-top:8px}.weg li:nth-child(2){border-color:#8bb8ff}.weg li:nth-child(3){border-color:var(--ok)}.weg li:nth-child(4){border-color:var(--bad)}.weg b{font-family:Archivo,sans-serif;font-size:17px}.weg span{font-size:15px;color:var(--mut)}
+.stand{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stand .track{max-width:420px}.stand .btn{justify-self:start}.pill.see{background:#8bb8ff;color:#0b1f3d}
+@media(max-width:620px){.pfad li>*{grid-template-columns:40px minmax(0,1fr)}.pfad .track,.pfad .btn{grid-column:1/-1}.fb .btn{flex:1}#act .btn{flex:1}.hint{margin:8px 0 0;display:table}}
+.score{font:800 clamp(44px,9vw,72px)/1 Archivo,sans-serif}
+.status{font-size:15px;color:var(--mut);min-height:1.4em}
+@media(max-width:480px){th,td{padding:6px 5px;font-size:15px}}
+#eingang{padding:14px 16px}#eingang h2{margin:0 0 4px;font-size:19px}
+</style>
+</head>
+<body>
+<section id="eingang" hidden><h2>Fehler-Fokus</h2><p id="einmsg" role="status">Wird eingetragen …</p></section>
+<div id="app"><header class="top"><div class="in"><h1>Fehler-Fokus</h1><p class="lead">Deine wiederkehrenden Fehler: Regel, Beispiele und Training.</p></div></header></div>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script>
+/* Browser storage in place of the Claude artifact database (public version). */
+(function(){if(window.claude&&window.claude.use)return;const P="gl:fehler:",subs=[];
+const read=p=>{try{return JSON.parse(localStorage.getItem(P+p))}catch(e){return null}};
+const keys=c=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(P+c+"/"))o.push(k.slice(P.length))}return o.sort()};
+const snap=p=>{const v=read(p);return{id:p.split("/").pop(),exists:v!==null,data:()=>v,metadata:{fromCache:false}}};
+const csnap=c=>({docs:keys(c).map(snap),metadata:{fromCache:false}});
+const emit=()=>subs.forEach(f=>f());
+const put=(p,v)=>{localStorage.setItem(P+p,JSON.stringify(v));emit()};
+const listen=f=>{subs.push(f);setTimeout(f,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}};
+const db={doc:p=>({set:async v=>put(p,v),update:async v=>put(p,Object.assign({},read(p),v)),delete:async()=>{localStorage.removeItem(P+p);emit()},get:async()=>snap(p),onSnapshot:cb=>listen(()=>cb(snap(p)))}),
+collection:c=>({get:async()=>csnap(c),onSnapshot:cb=>listen(()=>cb(csnap(c)))})};
+window.addEventListener("storage",emit);
+window.claude={use:async n=>n==="db"?db:null};})();
+</script>
+<script>
+{
+const WT="../index.html",TR="../tagesplan/index.html",RM="../redemittel/index.html#ueben";
+const K=(c,t)=>`<span class="k ${c}">${t}</span>`;
+const AKK=K("A","Akk"),DAT=K("D","Dat"),GEN=K("G","Gen"),NOM=K("","Nom");
+const GH=`<tr><th></th><th class="m">der</th><th class="f">die</th><th class="n">das</th><th class="pl">Plural</th></tr>`;
+const tab=(cap,rows)=>`<div class="scroll"><table>${cap?`<caption>${cap}</caption>`:""}${GH}${rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map((c,i)=>`<td class="${["m","f","n","pl"][i]}">${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const box=(c,h,t)=>`<div class="box" style="--c:${c}"><b class="h">${h}</b><p>${t}</p></div>`;
+const bar=a=>`<div class="bar">${a.map(x=>{const v=x[0]==="!",c=x[0]==="#";return `<span class="${v?"v":c?"c":""}">${v||c?x.slice(1):x}</span>`}).join("")}</div>`;
+const tip=t=>`<p class="tip">${t}</p>`;
+
+/* Aufgaben:
+ mc: Lücke/Frage, Optionen, Index der Lösung, Warum
+ tp: Satz mit ___, Lösung(en), Warum
+ fx: Satz mit einem falschen Wort, falsches Wort, richtiges Wort, Warum
+ or: Satzteile in richtiger Reihenfolge, Warum, weitere richtige Reihenfolgen (optional)
+ co: Satz mit richtigen Kommas, Warum */
+const T=[
+{id:"adjektive",n:"Adjektivendungen",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<p><b>Das Kasus-Signal steht nur einmal.</b> Zeigt es schon der Artikel, bleibt das Adjektiv einfach. Fehlt es dort, muss das Adjektiv es zeigen.</p>
+ <div class="cols">${box("var(--dat)","Signal am Artikel → -en","mit ein<b>em</b> alt<b>en</b> Freund<br>auf d<b>er</b> ander<b>en</b> Seite<br>Nur -e: der neue Chef, die neue Chefin, das neue Team")}${box("var(--akk)","Kein Signal → Adjektiv zeigt es","ein groß<b>es</b> Problem (da<b>s</b>)<br>ein neu<b>er</b> Kunde (de<b>r</b>)<br>mit groß<b>em</b> Engagement (de<b>m</b>)")}</div>
+ ${tab("Nach der, die, das (auch: dieser, jeder, alle)",[[NOM,"-e","-e","-e","-en"],[AKK,"-en","-e","-e","-en"],[DAT,"-en","-en","-en","-en"],[GEN,"-en","-en","-en","-en"]])}
+ ${tab("Nach ein, kein, mein (gelb = Adjektiv zeigt das Signal)",[[NOM,"<mark>-er</mark>","-e","<mark>-es</mark>","-en"],[AKK,"-en","-e","<mark>-es</mark>","-en"],[DAT,"-en","-en","-en","-en"],[GEN,"-en","-en","-en","-en"]])}
+ ${tab("Ohne Artikel (auch: viele, einige)",[[NOM,"<mark>-er</mark>","<mark>-e</mark>","<mark>-es</mark>","<mark>-e</mark>"],[AKK,"<mark>-en</mark>","<mark>-e</mark>","<mark>-es</mark>","<mark>-e</mark>"],[DAT,"<mark>-em</mark>","<mark>-er</mark>","<mark>-em</mark>","<mark>-en</mark>"],[GEN,"-en","<mark>-er</mark>","-en","<mark>-er</mark>"]])}
+ ${tip("Merksatz: Dativ mit Artikel ist immer ‑en. Deshalb nie „einem altem“, sondern „einem alten“.")}`,
+ it:[
+ ["tp","Ich war gestern mit einem ___ Freund essen. (alt)",["alten"],"einem zeigt den Dativ schon. Das Adjektiv bekommt nur noch -en: mit einem alten Freund."],
+ ["mc","Das führt zu ___ Konsequenzen.",["negative","negativen","negativer"],1,"zu + Dativ, Plural ohne Artikel: zu negativen Konsequenzen."],
+ ["mc","Auf der ___ Seite gibt es auch Vorteile.",["andere","anderen","anderer"],1,"der zeigt den Dativ (die Seite → auf der Seite). Das Adjektiv bekommt -en."],
+ ["tp","Wir haben ein ___ Problem. (groß)",["großes"],"ein zeigt kein Signal. Das Adjektiv übernimmt es von das: ein großes Problem."],
+ ["tp","Das ist ein ___ Kunde. (wichtig)",["wichtiger"],"ein zeigt kein Signal. Das Adjektiv übernimmt es von der: ein wichtiger Kunde."],
+ ["tp","Sie hat eine ___ Kampagne geplant. (erfolgreich)",["erfolgreiche"],"die Kampagne, Akkusativ: eine erfolgreiche Kampagne."],
+ ["tp","Ich suche einen ___ Arbeitsplatz. (sicher)",["sicheren"],"einen zeigt den Akkusativ schon: einen sicheren Arbeitsplatz."],
+ ["mc","Mit ___ Engagement hat sie das Projekt geleitet.",["großen","großem","großes"],1,"Kein Artikel, also zeigt das Adjektiv den Dativ: mit großem Engagement."],
+ ["mc","Trotz des ___ Wetters sind wir spazieren gegangen.",["schlechtes","schlechten","schlechter"],1,"des zeigt den Genitiv schon: trotz des schlechten Wetters."],
+ ["tp","Die ___ Kollegen haben mir sehr geholfen. (neu)",["neuen"],"Plural nach die: immer -en: die neuen Kollegen."],
+ ["tp","___ Kunden erwarten schnelle Antworten. (jung)",["Junge"],"Plural ohne Artikel, Nominativ: junge Kunden (wie die → -e)."],
+ ["mc","Er arbeitet bei einer ___ Firma.",["internationale","internationalen","internationaler"],1,"einer zeigt den Dativ schon: bei einer internationalen Firma."],
+ ["fx","Sie wohnt in einer kleiner Wohnung.","kleiner","kleinen","einer zeigt den Dativ schon. Das Signal steht nur einmal: in einer kleinen Wohnung."],
+ ["fx","Ich danke Ihnen für das nettes Gespräch.","nettes","nette","das zeigt das Signal schon: für das nette Gespräch."],
+ ["fx","Das ist ein interessante Angebot.","interessante","interessantes","das Angebot. ein zeigt kein Signal, also: ein interessantes Angebot."],
+ ["fx","Mit meinem neuem Team arbeite ich gern zusammen.","neuem","neuen","meinem zeigt den Dativ schon: mit meinem neuen Team."],
+ ["tp","Bei ___ Wetter gehen wir spazieren. (schön)",["schönem"],"Kein Artikel, also zeigt das Adjektiv den Dativ: bei schönem Wetter."],
+ ["tp","Er hat keine ___ Erfahrung mit KI. (praktisch)",["praktische"],"die Erfahrung, Akkusativ Singular: keine praktische Erfahrung."],
+ ["tp","Wir haben leider keine ___ Daten. (aktuell)",["aktuellen"],"Plural nach keine: immer -en: keine aktuellen Daten."],
+ ["mc","Viele ___ Unternehmen nutzen KI.",["kleine","kleinen","kleiner"],0,"Nach viele dekliniert man wie ohne Artikel: viele kleine Unternehmen."],
+ ["mc","Alle ___ Mitarbeiter bekommen eine Schulung.",["neue","neuen","neuer"],1,"Nach alle dekliniert man wie nach die (Plural): alle neuen Mitarbeiter."],
+ ["fx","Ich habe mit einer guter Freundin telefoniert.","guter","guten","einer zeigt den Dativ schon: mit einer guten Freundin."]
+ ]},
+{id:"genus",n:"Genus: der, die oder das?",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<p>Die Endung verrät oft den Artikel:</p><div class="cols">${box("var(--die)",'<span class="f">die</span>',"-ung, -heit, -keit, -schaft, -tion, -tät, -enz, -ik<br><b>die Weiterbildung, die Qualität</b>")}${box("var(--das)",'<span class="n">das</span>',"-chen, -ment, -um, -gramm, -ma (Thema, Klima)<br>Verb als Nomen: das Lernen<br><b>das Programm, das Thema</b>")}${box("var(--der)",'<span class="m">der</span>',"-ismus, -ling, -or, -er (Personen)<br>Nomen aus Verben ohne Endung: der Anfang, der Beginn<br><b>der Optimismus, der Motor</b>")}</div>${tip("Zusammengesetzte Wörter: Das letzte Wort entscheidet. die Arbeit + der Markt = der Arbeitsmarkt. Achtung bei Ausnahmen: die Firma, der Konsum.")}`,
+ it:[
+ ["mc","___ Programm der Weiterbildung ist sehr intensiv.",["Der","Die","Das"],2,"Wörter auf -gramm sind neutral: das Programm."],
+ ["mc","Sie hat ___ politische Mandat angenommen.",["den","die","das"],2,"das Mandat: neutral."],
+ ["mc","Das ist ___ Thema für viele Familien.",["eine große","ein großes","einen großen"],1,"das Thema (Endung -ma aus dem Griechischen): ein großes Thema."],
+ ["mc","___ Digitalisierung verändert unsere Arbeit.",["Der","Die","Das"],1,"-ung ist immer feminin: die Digitalisierung."],
+ ["mc","___ Wachstum der Firma ist beeindruckend.",["Der","Die","Das"],2,"das Wachstum: neutral, wie viele Wörter auf -um."],
+ ["mc","___ Kapitalismus steht in der Kritik.",["Der","Die","Das"],0,"-ismus ist immer maskulin: der Kapitalismus."],
+ ["mc","___ Arbeitsmarkt hat sich stark verändert.",["Der","Die","Das"],0,"Das letzte Wort entscheidet: der Markt → der Arbeitsmarkt."],
+ ["mc","___ Bewerbungsgespräch dauerte eine Stunde.",["Der","Die","Das"],2,"Das letzte Wort entscheidet: das Gespräch → das Bewerbungsgespräch."],
+ ["mc","___ Verhalten der Kunden ist schwer vorherzusagen.",["Der","Die","Das"],2,"Ein Verb als Nomen ist immer neutral: das Verhalten."],
+ ["mc","___ Gesellschaft wird immer älter.",["Der","Die","Das"],1,"-schaft ist immer feminin: die Gesellschaft."],
+ ["mc","___ Engagement der Freiwilligen ist groß.",["Der","Die","Das"],2,"-ment ist meistens neutral: das Engagement."],
+ ["mc","___ Vorteil liegt auf der Hand.",["Der","Die","Das"],0,"der Teil und der Vorteil sind maskulin. Achtung: das Gegenteil."],
+ ["mc","___ Ergebnis hat uns überrascht.",["Der","Die","Das"],2,"-nis ist oft neutral: das Ergebnis, das Verhältnis."],
+ ["mc","___ Universität hat ein neues Institut gegründet.",["Der","Die","Das"],1,"-tät ist immer feminin: die Universität."],
+ ["fx","Die Problem ist seit Jahren bekannt.","Die","Das","das Problem (Endung -em aus dem Griechischen, wie das System)."],
+ ["fx","Der Unternehmen wächst schnell.","Der","Das","das Unternehmen: aus dem Verb unternehmen, also neutral."],
+ ["fx","Ich habe die neue Programm installiert.","die","das","Wörter auf -gramm sind neutral: das neue Programm."],
+ ["fx","Der Entwicklung geht sehr schnell.","Der","Die","-ung ist immer feminin: die Entwicklung."],
+ ["mc","Wir müssen noch ___ Datum festlegen.",["den","die","das"],2,"das Datum: neutral, wie viele Wörter auf -um."]
+ ]},
+{id:"nebensatz",n:"Verb am Ende im Nebensatz",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<p>Nach <b>weil, dass, ob, wenn, obwohl, damit</b>, nach W-Wörtern (warum, wie) und Relativpronomen geht das konjugierte Verb ans Ende.</p>${bar(["Ich bleibe zu Hause,","#weil","ich krank","!bin."])}${bar(["Es ist unklar,","#ob","sie ins Büro kommen","!sollten."])}<p>Steht der Nebensatz vorn, kommt nach dem Komma sofort das Verb des Hauptsatzes:</p>${bar(["#Wenn","ich Zeit","!habe,","!lese","ich ein Buch."])}${tip("Zwei Verben am Ende? Das konjugierte steht ganz hinten: gearbeitet habe, machen möchte, verändern wird. Nach denn, und, aber bleibt die normale Reihenfolge.")}`,
+ it:[
+ ["or",["Ich komme nicht,","weil","ich","heute keine Zeit","habe."],"Nach weil steht das Verb am Ende: … weil ich heute keine Zeit habe."],
+ ["or",["Es ist unklar,","ob","die Beschäftigten","ins Büro","kommen","sollten."],"Zwei Verben am Ende: Das konjugierte (sollten) steht ganz hinten."],
+ ["or",["Viele meinen,","dass","man","im Homeoffice","viel Zeit","verschwendet."],"Nach dass steht das Verb am Ende.",[[0,1,2,4,3,5]]],
+ ["or",["Obwohl","er","viel Erfahrung","hat,","bekommt","er","keine Stelle."],"Der Nebensatz steht vorn. Nach dem Komma kommt sofort das Verb: …, bekommt er …"],
+ ["or",["Wenn","ich","die Prüfung","bestehe,","feiern","wir."],"Nach dem Nebensatz kommt sofort das Verb des Hauptsatzes: …, feiern wir."],
+ ["or",["Ich frage mich,","warum","der Kunde","noch nicht","geantwortet","hat."],"Indirekte Frage: Das konjugierte Verb (hat) steht ganz hinten."],
+ ["or",["Sie lernt jeden Tag,","damit","sie","die Prüfung","im Mai","schafft."],"Nach damit steht das Verb am Ende.",[[0,1,2,4,3,5]]],
+ ["or",["Weil","ich","eine Weiterbildung","machen","möchte,","spare","ich","Geld."],"Am Ende des Nebensatzes: machen möchte. Danach sofort das Verb: spare ich."],
+ ["mc","Welcher Satz ist richtig?",["Ich glaube, dass KI wird viele Berufe verändern.","Ich glaube, dass KI viele Berufe verändern wird.","Ich glaube, dass KI viele Berufe wird verändern."],1,"Das konjugierte Verb (wird) steht ganz am Ende."],
+ ["mc","Welcher Satz ist richtig?",["Das ist der Grund, warum ich mich beworben habe.","Das ist der Grund, warum ich habe mich beworben.","Das ist der Grund, warum habe ich mich beworben."],0,"Indirekte Frage: konjugiertes Verb ans Ende."],
+ ["mc","Welcher Satz ist richtig?",["Das ist ein Kurs, der gefällt mir sehr gut.","Das ist ein Kurs, der mir gefällt sehr gut.","Das ist ein Kurs, der mir sehr gut gefällt."],2,"Auch im Relativsatz steht das Verb am Ende."],
+ ["mc","Ich bleibe heute zu Hause, ___",["denn ich krank bin.","weil ich bin krank.","denn ich bin krank."],2,"denn verbindet zwei Hauptsätze: normale Reihenfolge. Nur weil schickt das Verb ans Ende."],
+ ["mc","Nachdem ich den Text gelesen hatte, ___",["ich schrieb eine Zusammenfassung.","schrieb ich eine Zusammenfassung.","eine Zusammenfassung ich schrieb."],1,"Nach dem Nebensatz kommt sofort das Verb des Hauptsatzes."],
+ ["mc","Welcher Satz ist richtig?",["Man weiß nicht, ob sich das lohnt.","Man weiß nicht, ob das lohnt sich.","Man weiß nicht, ob lohnt sich das."],0,"Nach ob steht das Verb am Ende: ob sich das lohnt."]
+ ]},
+{id:"verbform",n:"Richtige Verbform: Infinitiv, Partizip oder konjugiert?",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<p><b>Das Verb kennst du schon. Frag vor der Lücke: Welches andere Verb steht im Satz?</b></p><div class="cols">${box("var(--dat)","Modalverb, werden (Zukunft) oder zu → Infinitiv","Man <b>sollte</b> Vertrauen schenk<b>en</b>.<br>Es <b>wird</b> sich ändern. Ich versuche, es <b>zu</b> lösen.")}${box("var(--akk)","haben, sein oder werden (Passiv) → Partizip II","Du <b>hast</b> es missbrauch<b>t</b>.<br>Was <b>ist</b> gescheh<b>en</b>? Es <b>wurde</b> bezahl<b>t</b>.")}${box("var(--y)","Kein anderes Verb → passend zum Subjekt","…, zu dem <b>ich</b> Vertrauen hab<b>e</b>.<br><b>So etwas</b> geschieh<b>t</b> oft.")}</div>
+ <p><b>Partizip II: mit oder ohne ge-?</b></p><div class="cols">${box("var(--pet)","Mit ge-","kaufen → <b>ge</b>kauft<br>Trennbar, ge in der Mitte: aufbauen → auf<b>ge</b>baut")}${box("var(--bad)","Ohne ge-","be-, emp-, ent-, er-, ge-, miss-, ver-, zer- und -ieren<br>missbrauchen → <b>missbraucht</b><br>telefonieren → <b>telefoniert</b>")}</div>${tip("Im Nebensatz steht das Subjekt oft weit weg vom Verb. Such es zuerst: zu dem ich volles Vertrauen … → ich habe.")}`,
+ it:[
+ ["tp","Ich habe eine Kollegin, zu der ich volles Vertrauen ___. (haben, Präsens)",["habe"],"Kein anderes Verb im Nebensatz. Das Subjekt ist ich: ich habe."],
+ ["tp","Fremden Menschen sollte man nicht sofort alles ___. (erzählen)",["erzählen"],"sollte ist ein Modalverb, also Infinitiv: erzählen."],
+ ["tp","Er hat mein Vertrauen ___. (missbrauchen)",["missbraucht"],"hat + Partizip II. Nach miss- steht kein ge-: missbraucht."],
+ ["tp","So ein Unfall ___ zum Glück nicht jeden Tag. (geschehen, Präsens)",["geschieht"],"Kein anderes Verb, Subjekt Singular: geschieht (e wird zu ie)."],
+ ["tp","Das Angebot ___ auch zwei Schulungen. (beinhalten, Präsens)",["beinhaltet"],"Subjekt: das Angebot. Der Stamm endet auf -t, also -et: beinhaltet."],
+ ["tp","Was ist gestern im Büro ___? (geschehen)",["geschehen"],"ist + Partizip II. geschehen beginnt schon mit ge-: ist geschehen."],
+ ["mc","Wer die Frist verpasst, kann aus dem Programm ___.",["gefallen","fallen","fällt"],1,"kann ist ein Modalverb, also Infinitiv: fallen."],
+ ["mc","Vertrauen muss langsam ___.",["gewachsen","wächst","wachsen"],2,"muss ist ein Modalverb, also Infinitiv: wachsen."],
+ ["mc","Sie ist eine Chefin, der alle Mitarbeiter ___.",["vertrauen","vertraut","vertraue"],0,"Subjekt ist alle Mitarbeiter (Plural), nicht die Chefin: vertrauen."],
+ ["mc","Wir haben die neue Software schon ___.",["gebestellt","bestellen","bestellt"],2,"haben + Partizip II. Nach be- steht kein ge-: bestellt."],
+ ["mc","Meine Kollegen haben mich immer ___.",["unterstützt","geunterstützt","unterstützen"],0,"unterstützen ist untrennbar, also ohne ge-: unterstützt."],
+ ["mc","Sie hat das Team in einem Jahr ___.",["geaufbaut","aufgebaut","aufbauen"],1,"aufbauen ist trennbar. ge steht in der Mitte: aufgebaut."],
+ ["mc","Ich habe heute lange mit einem Kunden ___.",["getelefoniert","telefonieren","telefoniert"],2,"Verben auf -ieren bilden das Partizip ohne ge-: telefoniert."],
+ ["tp","Das Projekt wird erst im März ___. (beginnen)",["beginnen"],"wird + Infinitiv = Zukunft: wird beginnen."],
+ ["tp","Die Rechnung wurde gestern ___. (bezahlen)",["bezahlt"],"wurde + Partizip II = Passiv. Nach be- steht kein ge-: bezahlt."],
+ ["fx","Man sollte dem Team mehr Vertrauen schenkt.","schenkt","schenken","sollte ist ein Modalverb, also Infinitiv: schenken."],
+ ["fx","Du hast mich wirklich enttäuschen.","enttäuschen","enttäuscht","hast + Partizip II. Nach ent- steht kein ge-: enttäuscht."],
+ ["fx","Das ist ein Freund, auf den ich mich immer verlassen.","verlassen","verlasse","Kein anderes Verb im Nebensatz. Subjekt ist ich: ich verlasse mich."],
+ ["fx","Sie hat mir die Regel gut geerklärt.","geerklärt","erklärt","Nach er- steht kein ge-: erklärt."],
+ ["mc","Weißt du, was hier gerade ___?",["geschehen","geschieht","geschehe"],1,"Kein anderes Verb im Nebensatz. was ist Singular: geschieht."],
+ ["mc","Er hat versucht, das Problem allein zu ___.",["löst","gelöst","lösen"],2,"Nach zu steht der Infinitiv: zu lösen."]
+ ]},
+{id:"position2",n:"Verb auf Position 2: deshalb, dann, trotzdem",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<p>Im Hauptsatz steht das Verb immer auf Position 2. Wenn <b>deshalb, deswegen, dann, trotzdem, außerdem</b> vorn stehen, rutscht das Subjekt hinter das Verb.</p>${bar(["#Deshalb","!ist","Weiterbildung","so wichtig."])}${bar(["#Dann","!habe","ich","eine Bewerbung geschrieben."])}${bar(["#Meiner Meinung nach","!sollte","man","jeden Tag lesen."])}${tip("Pro Hauptsatz nur ein konjugiertes Verb. Beim Sprechen: nach deshalb kurz denken: „Jetzt kommt das Verb.“ Ausnahme: und, aber, denn, oder, sondern zählen nicht als Position 1.")}`,
+ it:[
+ ["or",["Deshalb","ist","Weiterbildung","so wichtig."],"deshalb steht auf Position 1, das Verb auf Position 2."],
+ ["or",["Deswegen","müssen","Unternehmen","schneller","reagieren."],"deswegen + Verb + Subjekt. Der Infinitiv steht am Ende."],
+ ["or",["Dann","habe","ich","eine Bewerbung","geschrieben."],"dann + Verb + Subjekt: Dann habe ich …"],
+ ["or",["Trotzdem","möchte","ich","die Stelle","annehmen."],"trotzdem + Verb + Subjekt: Trotzdem möchte ich …"],
+ ["or",["In der nahen Zukunft","werden","viele Berufe","verschwinden."],"Auch eine lange Zeitangabe ist nur eine Position. Danach kommt das Verb."],
+ ["or",["Meiner Meinung nach","sollte","man","jeden Tag","lesen."],"Meiner Meinung nach = Position 1. Danach das Verb: sollte man."],
+ ["or",["Außerdem","spart","die Firma","viel Geld."],"außerdem + Verb + Subjekt."],
+ ["or",["Zum Schluss","möchte","ich","die Argumente","zusammenfassen."],"Zum Schluss = Position 1, dann das Verb. Gut für das Fazit im Vortrag."],
+ ["mc","Welcher Satz ist richtig?",["Deshalb es ist wichtig, Neues zu lernen.","Deshalb ist es wichtig, Neues zu lernen.","Deshalb wichtig ist es, Neues zu lernen."],1,"deshalb, dann sofort das Verb: Deshalb ist es …"],
+ ["mc","Welcher Satz ist richtig?",["Ein großes Problem ist die hohe Miete ist.","Ein großes Problem die hohe Miete ist.","Ein großes Problem ist die hohe Miete."],2,"Nur ein konjugiertes Verb pro Hauptsatz, auf Position 2."],
+ ["mc","Ich war müde, ___",["aber habe ich weitergelernt.","aber ich habe weitergelernt.","aber ich weitergelernt habe."],1,"aber zählt nicht als Position 1: aber + Subjekt + Verb."],
+ ["mc","Der Kurs war teuer, ___",["trotzdem er hat sich gelohnt.","trotzdem hat er sich gelohnt.","trotzdem er sich gelohnt hat."],1,"trotzdem steht auf Position 1, dann kommt das Verb."],
+ ["mc","Zuerst lese ich den Text, ___",["dann ich beantworte die Fragen.","dann die Fragen beantworte ich.","dann beantworte ich die Fragen."],2,"dann steht auf Position 1, dann kommt das Verb."]
+ ]},
+{id:"reflexiv",n:"Reflexive Verben",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<div class="cols">${box("var(--akk)","Normalfall: mich, dich, sich","Ich freue <b>mich</b>. Du erholst <b>dich</b>. Die Lage verschlechtert <b>sich</b>. Wir kümmern <b>uns</b> darum.")}${box("var(--dat)","Mit Akkusativ-Objekt: mir, dir, sich","Ich merke <b>mir</b> <u>den Namen</u>. Stell <b>dir</b> <u>das</u> vor! Ich mache <b>mir</b> <u>Sorgen</u>.")}</div>${tip("Veränderungen von selbst brauchen oft sich: Die Lage verschlechtert sich, die Preise erhöhen sich, die Arbeit verändert sich. Das Perfekt bildet man mit haben.")}`,
+ it:[
+ ["tp","Die Situation hat ___ verschlechtert.",["sich"],"sich verschlechtern: Die Situation wird von selbst schlechter."],
+ ["tp","Im Urlaub habe ich ___ gut erholt.",["mich"],"sich erholen: ich → mich."],
+ ["tp","Wer kümmert ___ um die neuen Kunden?",["sich"],"sich kümmern um + Akk.: wer → sich."],
+ ["tp","Ich kümmere ___ um die Anmeldung.",["mich"],"sich kümmern um: ich → mich."],
+ ["mc","Ich kann ___ den Namen nicht merken.",["mich","mir","sich"],1,"Es gibt schon ein Akkusativ-Objekt (den Namen), also mir."],
+ ["mc","Ich interessiere ___ für künstliche Intelligenz.",["mich","mir","sich"],0,"sich interessieren für: ich → mich."],
+ ["mc","Wir müssen ___ an den neuen Ablauf gewöhnen.",["sich","uns","euch"],1,"wir → uns."],
+ ["mc","Ich mache ___ Sorgen um die Zukunft.",["mich","mir","sich"],1,"Sorgen ist das Akkusativ-Objekt, also mir."],
+ ["tp","Er hat ___ um eine Stelle beworben.",["sich"],"sich bewerben um + Akk.: er → sich."],
+ ["mc","Hast du ___ schon zum Kurs angemeldet?",["dich","dir","sich"],0,"sich anmelden zu: du → dich."],
+ ["mc","Kannst du ___ das vorstellen?",["dich","dir","sich"],1,"das ist das Akkusativ-Objekt, also dir."],
+ ["fx","Ich habe mir um die Stelle beworben.","mir","mich","sich bewerben: ich → mich."],
+ ["fx","Wir haben sich lange nicht gesehen.","sich","uns","wir → uns."],
+ ["mc","Welcher Satz ist richtig?",["Die Lage hat verschlechtert.","Die Lage hat sich verschlechtert.","Die Lage ist sich verschlechtert."],1,"sich verschlechtern braucht sich und bildet das Perfekt mit haben."],
+ ["mc","Welcher Satz ist richtig?",["Der Umsatz hat sich erhöht.","Der Umsatz hat erhöht.","Der Umsatz ist sich erhöht."],0,"sich erhöhen braucht sich, Perfekt mit haben."],
+ ["mc","Ich habe ___ einen neuen Laptop gekauft.",["mich","mir","sich"],1,"einen Laptop ist das Akkusativ-Objekt, also mir."]
+ ]},
+{id:"verben",n:"Verben mit Dativ oder Akkusativ",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<div class="cols">${box("var(--dat)","Dativ-Verben: wem?","helfen, danken, antworten, gefallen, gehören, folgen, zustimmen, vertrauen<br><b>Ich helfe dir.</b>")}${box("var(--akk)","Akkusativ: wen? was?","fragen, anrufen, bitten, treffen, unterstützen, informieren<br><b>Ich frage dich.</b>")}${box("var(--y)","Beide: wem was?","geben, schicken, schenken, zeigen, erklären<br><b>Ich schenke meinem Mann einen Schal.</b>")}</div>${tip("Relativsatz: Das Verb entscheidet über den Kasus. Ich helfe dem Mann → der Mann, dem ich helfe. Ich frage den Mann → der Mann, den ich frage.")}`,
+ it:[
+ ["mc","Darf ich ___ etwas fragen?",["dich","dir","sich"],0,"fragen + Akkusativ: Ich frage dich."],
+ ["tp","Der Mann, ___ ich geholfen habe, war sehr nett.",["dem"],"helfen + Dativ: der Mann, dem ich geholfen habe."],
+ ["mc","Die Kollegin, ___ ich gedankt habe, hat sich gefreut.",["die","der","den"],1,"danken + Dativ, feminin: die Kollegin, der ich gedankt habe."],
+ ["mc","Der Kurs gefällt ___ sehr.",["mich","mir","ich"],1,"gefallen + Dativ: Er gefällt mir."],
+ ["mc","Ich habe ___ gestern angerufen.",["ihm","er","ihn"],2,"anrufen + Akkusativ: Ich rufe ihn an."],
+ ["mc","Das Auto gehört ___ Chef.",["den","dem","der"],1,"gehören + Dativ: Es gehört dem Chef."],
+ ["tp","Ich frage ___ Lehrer. (der Lehrer)",["den"],"fragen + Akkusativ: den Lehrer."],
+ ["tp","Können Sie ___ Kunden bitte antworten? (der Kunde)",["dem"],"antworten + Dativ: dem Kunden."],
+ ["mc","Kannst du ___ bitte helfen?",["mich","mir","ich"],1,"helfen + Dativ: Hilf mir!"],
+ ["fx","Ich rufe dir morgen an.","dir","dich","anrufen + Akkusativ: Ich rufe dich an."],
+ ["fx","Ich habe ihm nach dem Weg gefragt.","ihm","ihn","fragen + Akkusativ: Ich habe ihn gefragt."],
+ ["fx","Die Stadt gefällt mich.","mich","mir","gefallen + Dativ: Sie gefällt mir."],
+ ["tp","Die Kunden, ___ wir den Newsletter schicken, lesen ihn selten.",["denen"],"schicken: wem? Dativ Plural im Relativsatz: denen."],
+ ["mc","Ich schenke ___ Mann einen Schal.",["meinen","meinem","mein"],1,"Wem? Dativ: meinem Mann. Was? Akkusativ: einen Schal."],
+ ["mc","Der Film, ___ ich gestern gesehen habe, war toll.",["der","den","dem"],1,"sehen + Akkusativ: der Film, den ich gesehen habe."],
+ ["mc","Ich stimme ___ Argument zu.",["das","dem","den"],1,"zustimmen + Dativ: dem Argument."]
+ ]},
+{id:"komma",n:"zu + Infinitiv und Komma",st:"aktiv",seen:"",
+ mine:[],
+ rule:`${bar(["Es ist wichtig","!,","jeden Tag Deutsch","#zu sprechen."])}${bar(["Sie lernt viel","!,","#um","die Prüfung","#zu bestehen."])}<div class="cols">${box("var(--pet)","Komma setzen","vor einer Gruppe mit zu + Infinitiv, vor um / ohne / statt … zu und zwischen Haupt- und Nebensatz")}${box("var(--y)","Kein Komma","nach brauchen und scheinen (Du brauchst nicht zu kommen) und nach einer Angabe am Satzanfang (Vor dem Frühstück lese ich.)")}</div>${tip("Kein zu nach Modalverben: Ich kann kommen. Bei trennbaren Verben steht zu in der Mitte: aufzustehen, anzumelden.")}`,
+ it:[
+ ["co","Es ist wichtig, den Mitarbeitern Weiterbildung zu bieten.","Komma vor der Gruppe mit zu + Infinitiv."],
+ ["co","Ich versuche, jeden Tag Deutsch zu sprechen.","Komma vor der Gruppe mit zu + Infinitiv."],
+ ["co","Sie lernt viel, um die Prüfung zu bestehen.","Vor um … zu steht immer ein Komma."],
+ ["co","Er ging nach Hause, ohne sich zu verabschieden.","Vor ohne … zu steht immer ein Komma."],
+ ["co","Wir haben beschlossen, nach Berlin zu ziehen.","Komma vor der Gruppe mit zu + Infinitiv."],
+ ["co","Er scheint heute keine Zeit zu haben.","scheinen + zu ist wie ein Modalverb: kein Komma."],
+ ["co","Du brauchst morgen nicht zu kommen.","brauchen + zu ist wie ein Modalverb: kein Komma."],
+ ["co","Ich habe keine Lust, am Wochenende zu arbeiten.","Die Gruppe hängt vom Nomen Lust ab: Komma."],
+ ["co","Statt Geld zu sparen, hat er ein Auto gekauft.","Die statt-zu-Gruppe steht vorn und endet mit einem Komma."],
+ ["co","Ich glaube, dass der Kurs mir hilft.","Komma vor dem Nebensatz mit dass."],
+ ["co","Der Kollege, der neben mir sitzt, kommt aus Köln.","Der Relativsatz steht in der Mitte: Komma davor und danach."],
+ ["co","Wenn ich Zeit habe, lese ich ein Buch.","Der Nebensatz steht vorn: Komma vor dem Hauptsatz."],
+ ["co","Vor dem Frühstück lese ich die Nachrichten.","Keine Trennung: Vor dem Frühstück ist nur eine Zeitangabe. Im Englischen steht hier oft ein Komma, im Deutschen nicht."],
+ ["tp","Ich versuche, morgen früher ___. (aufstehen)",["aufzustehen"],"Trennbares Verb: zu steht in der Mitte."],
+ ["tp","Vergiss nicht, dich für den Kurs ___. (anmelden)",["anzumelden"],"Trennbares Verb: zu steht in der Mitte."],
+ ["mc","Ich kann heute leider nicht ___.",["zu kommen","kommen","zum kommen"],1,"Nach Modalverben steht der Infinitiv ohne zu."],
+ ["mc","Es ist nicht leicht, eine Wohnung ___.",["finden","zu finden","zum Finden"],1,"Nach Es ist leicht / schwer / wichtig: zu + Infinitiv."]
+ ]},
+{id:"kongruenz",n:"Subjekt und Verb passen zusammen",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<p>Such zuerst das Subjekt: Einzahl oder Mehrzahl?</p>${bar(["#Die Mitarbeiter","!werden","geschult."])}${bar(["#Das Unternehmen","!bietet","Kurse an."])}${bar(["#Viele Unternehmen","!bieten","Kurse an."])}${tip("Achtung: Diese Wörter meinen viele Personen, sind aber Singular: die Polizei, das Team, die Familie, das Publikum. Immer Plural: die Leute, die Kosten, die Daten.")}`,
+ it:[
+ ["mc","Die Mitarbeiter ___ regelmäßig geschult.",["wird","werden","werdet"],1,"die Mitarbeiter = Plural: werden."],
+ ["mc","Viele Unternehmen ___ Homeoffice an.",["bietet","biete","bieten"],2,"viele Unternehmen = Plural: bieten."],
+ ["mc","Das Unternehmen ___ neue Leute ein.",["stellt","stellen","stelle"],0,"das Unternehmen = Singular: stellt."],
+ ["mc","Die Zahl der Nutzer ___ jedes Jahr.",["steigen","steigt","steigst"],1,"Subjekt ist die Zahl (Singular), nicht die Nutzer."],
+ ["mc","Jeder der Kollegen ___ einen Laptop.",["haben","hat","habt"],1,"Subjekt ist jeder (Singular): hat."],
+ ["mc","Die Daten ___ sicher gespeichert.",["wird","werden","werdet"],1,"die Daten = Plural: werden."],
+ ["mc","Die Polizei ___ den Fall.",["untersuchen","untersucht","untersuche"],1,"die Polizei ist im Deutschen Singular."],
+ ["mc","Es ___ viele Möglichkeiten.",["geben","gibt","gebt"],1,"es gibt bleibt immer im Singular."],
+ ["fx","Die Leute ist unzufrieden.","ist","sind","die Leute = Plural: sind."],
+ ["fx","Immer mehr Firmen setzt auf KI.","setzt","setzen","immer mehr Firmen = Plural: setzen."],
+ ["tp","Die Kosten ___ jedes Jahr. (steigen, Präsens)",["steigen"],"die Kosten gibt es nur im Plural: steigen."],
+ ["tp","Das Publikum ___ gestern begeistert. (sein, Präteritum)",["war"],"das Publikum = Singular: war."]
+ ]},
+{id:"wortpaare",n:"Verwechselte Wortpaare",st:"aktiv",seen:"",
+ mine:[],
+ rule:`<div class="cols">${box("var(--das)","das Unternehmen / der Unternehmer","Das <b>Unternehmen</b> ist die Firma. Der <b>Unternehmer</b> ist die Person, der sie gehört.")}${box("var(--pet)","Von selbst","steigen, sinken, liegen, stehen<br><b>Die Preise steigen.</b> Sie sind gestiegen.")}${box("var(--akk)","Jemand macht es (+ Akk.)","steigern, senken, legen, stellen<br><b>Wir steigern den Umsatz.</b> Wir haben ihn gesteigert.")}</div>${tip("Frage: Gibt es ein Akkusativ-Objekt? Ja → steigern, senken, legen, stellen. Nein → steigen, sinken, liegen, stehen.")}`,
+ it:[
+ ["mc","Das ___ hat 200 Mitarbeiter.",["Unternehmer","Unternehmen","Unternehmung"],1,"Die Firma = das Unternehmen."],
+ ["mc","Der ___ hat seine Firma 1999 gegründet.",["Unternehmen","Unternehmung","Unternehmer"],2,"Die Person = der Unternehmer."],
+ ["mc","Die Preise ___ seit Monaten.",["steigen","steigern","erhöhen"],0,"Kein Objekt: Die Preise steigen."],
+ ["mc","Wir wollen den Umsatz ___.",["steigen","steigern","ansteigen"],1,"den Umsatz ist das Objekt: etwas steigern."],
+ ["mc","Die Nachfrage ist stark ___.",["gesteigert","gestiegen","gesteigt"],1,"steigen, stieg, ist gestiegen."],
+ ["mc","Die neue Kampagne hat den Umsatz ___.",["gesteigert","gestiegen","gesteigt"],0,"steigern, steigerte, hat gesteigert."],
+ ["mc","Die Zahl der Kündigungen ist ___.",["gesenkt","gesunken","gesinkt"],1,"sinken, sank, ist gesunken (kein Objekt)."],
+ ["mc","Der Laden hat die Preise ___.",["gesunken","gesinkt","gesenkt"],2,"senken, senkte, hat gesenkt (mit Objekt)."],
+ ["mc","Ich habe das Buch auf den Tisch ___.",["gelegt","gelegen","geliegt"],0,"legen (Wohin?): hat gelegt."],
+ ["mc","Das Buch hat den ganzen Tag auf dem Tisch ___.",["gelegt","gelegen","geliegt"],1,"liegen (Wo?): hat gelegen."],
+ ["tp","Ab Januar mache ich eine ___. (weiter + die Bildung)",["Weiterbildung"],"Ein Wort, großgeschrieben: die Weiterbildung."],
+ ["fx","Die Kosten steigern jedes Jahr.","steigern","steigen","Kein Objekt: Die Kosten steigen."]
+ ]},
+{id:"genitiv",n:"Genitiv nach wegen, trotz, während",st:"aktiv",seen:"",mine:[],
+ rule:`<p><b>wegen, trotz, während, aufgrund, infolge, angesichts, innerhalb</b> + ${GEN}</p>${tab("",[[GEN,"des … -s/-es","der","des … -s/-es","der"]])}${tip("Maskulin und neutral: zwei Signale, des und -s: des Kurses, des Wetters. In der Umgangssprache hörst du auch wegen dem Wetter. In der Prüfung schreibst du den Genitiv.")}`,
+ it:[
+ ["tp","Wegen ___ Wetters bleiben wir zu Hause. (das Wetter)",["des"],"wegen + Genitiv: des Wetters."],
+ ["mc","Trotz ___ Kritik hält sie an ihrem Plan fest.",["die","der","den"],1,"trotz + Genitiv, feminin: der Kritik."],
+ ["mc","Während ___ Kurses darf man nicht telefonieren.",["dem","des","den"],1,"während + Genitiv: des Kurses."],
+ ["mc","Aufgrund ___ Nachfrage stellen wir Leute ein.",["die hohe","der hohen","den hohen"],1,"aufgrund + Genitiv, feminin: der hohen Nachfrage."],
+ ["mc","Angesichts ___ Kosten müssen wir sparen.",["die steigenden","den steigenden","der steigenden"],2,"angesichts + Genitiv Plural: der steigenden Kosten."],
+ ["tp","Infolge ___ Krise wurden Stellen abgebaut. (die Krise)",["der"],"infolge + Genitiv, feminin: der Krise."],
+ ["fx","Trotz des schlechten Ergebnis waren wir zufrieden.","Ergebnis","Ergebnisses","Neutral im Genitiv braucht -s/-es: des Ergebnisses."],
+ ["fx","Aufgrund des Fachkräftemangel suchen wir lange.","Fachkräftemangel","Fachkräftemangels","Maskulin im Genitiv braucht -s: des Fachkräftemangels."],
+ ["mc","Innerhalb ___ Monats bekommen Sie eine Antwort.",["einem","eines","einen"],1,"innerhalb + Genitiv: eines Monats."],
+ ["mc","Das Programm ___ Weiterbildung ist intensiv.",["die","der","den"],1,"Genitiv, feminin: das Programm der Weiterbildung."]
+ ]},
+{id:"als-wenn",n:"als, wenn oder wann?",st:"aktiv",seen:"",mine:[],
+ rule:`<div class="cols">${box("var(--akk)","als","einmal in der Vergangenheit<br><b>Als ich nach Berlin kam, …</b>")}${box("var(--dat)","wenn","jedes Mal, Gegenwart, Zukunft, Bedingung<br><b>Immer wenn ich Zeit hatte, …</b>")}${box("var(--pet)","wann","Frage nach der Zeit, auch indirekt<br><b>Ich weiß nicht, wann er kommt.</b>")}</div>${tip("Vergleich: größer als (Unterschied), so groß wie (gleich).")}`,
+ it:[
+ ["mc","___ ich nach Berlin kam, sprach ich wenig Deutsch.",["Als","Wenn","Wann"],0,"Einmal in der Vergangenheit: als."],
+ ["mc","Immer ___ ich früher Zeit hatte, habe ich gelesen.",["als","wenn","wann"],1,"Wiederholt (immer): wenn, auch in der Vergangenheit."],
+ ["mc","Ich weiß nicht, ___ der Kurs beginnt.",["als","wenn","wann"],2,"Indirekte Frage nach der Zeit: wann."],
+ ["mc","___ ich die Prüfung bestehe, feiern wir.",["Als","Wenn","Wann"],1,"Zukunft oder Bedingung: wenn."],
+ ["mc","___ die Mauer fiel, lebte er in Leipzig.",["Als","Wenn","Wann"],0,"Einmal in der Vergangenheit: als."],
+ ["mc","Jedes Mal, ___ das Telefon klingelte, erschrak er.",["als","wenn","wann"],1,"jedes Mal = wiederholt: wenn."],
+ ["mc","Damals, ___ es noch kein Internet gab, schrieb man Briefe.",["als","wenn","wann"],0,"Ein Zeitraum in der Vergangenheit: als."],
+ ["mc","Seit ___ lernst du Deutsch?",["als","wenn","wann"],2,"Frage nach der Zeit: seit wann."],
+ ["mc","Die neue Wohnung ist größer ___ die alte.",["wie","als","wenn"],1,"Komparativ (größer) + als."],
+ ["mc","Der Kurs ist so teuer ___ der andere.",["als","wie","wenn"],1,"so … wie: Beides ist gleich."]
+ ]},
+{id:"irrverben",n:"Unregelmäßige Verben",st:"aktiv",seen:"",mine:[],
+ rule:`<p>Lern die Verben in Gruppen. Verben mit demselben Muster klingen gleich:</p><div class="scroll"><table><tr><th>Muster</th><th>Beispiel</th></tr>${[["ei – ie – ie","bleiben, blieb, ist geblieben"],["ei – i – i","greifen, griff, hat gegriffen"],["ie – o – o","ziehen, zog, hat gezogen"],["i – a – u","finden, fand, hat gefunden"],["e – i – a – o","helfen, hilft, half, hat geholfen"],["e – a – e","geben, gibt, gab, hat gegeben"],["a – ie – a","fallen, fällt, fiel, ist gefallen"],["a – u – a","fahren, fährt, fuhr, ist gefahren"],["Mischverben","bringen, brachte, hat gebracht"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div>${tip("Perfekt mit sein: Bewegung von A nach B (ist gerannt), Veränderung (ist gestiegen, ist aufgewachsen) und bleiben, sein, werden, geschehen. Fast alles andere mit haben.")}`,
+ it:[["vf", "bleiben", [["Präteritum", "blieb"], ["Perfekt", "ist geblieben"]], "Muster ei – ie – ie: blieb · ist geblieben"], ["vf", "beschreiben", [["Präteritum", "beschrieb"], ["Perfekt", "hat beschrieben"]], "Muster ei – ie – ie: beschrieb · hat beschrieben"], ["vf", "beweisen", [["Präteritum", "bewies"], ["Perfekt", "hat bewiesen"]], "Muster ei – ie – ie: bewies · hat bewiesen"], ["vf", "hinweisen", [["Präteritum", "wies hin"], ["Perfekt", "hat hingewiesen"]], "Muster ei – ie – ie: wies hin · hat hingewiesen"], ["vf", "erscheinen", [["Präteritum", "erschien"], ["Perfekt", "ist erschienen"]], "Muster ei – ie – ie: erschien · ist erschienen"], ["vf", "unterschreiben", [["Präteritum", "unterschrieb"], ["Perfekt", "hat unterschrieben"]], "Muster ei – ie – ie: unterschrieb · hat unterschrieben"], ["vf", "verschweigen", [["Präteritum", "verschwieg"], ["Perfekt", "hat verschwiegen"]], "Muster ei – ie – ie: verschwieg · hat verschwiegen"], ["vf", "übertreiben", [["Präteritum", "übertrieb"], ["Perfekt", "hat übertrieben"]], "Muster ei – ie – ie: übertrieb · hat übertrieben"], ["vf", "vermeiden", [["Präteritum", "vermied"], ["Perfekt", "hat vermieden"]], "Muster ei – ie – ie: vermied · hat vermieden"], ["vf", "abweisen", [["Präteritum", "wies ab"], ["Perfekt", "hat abgewiesen"]], "Muster ei – ie – ie: wies ab · hat abgewiesen"], ["vf", "scheinen", [["Präteritum", "schien"], ["Perfekt", "hat geschienen"]], "Muster ei – ie – ie: schien · hat geschienen"], ["vf", "sich einschreiben", [["Präteritum", "schrieb sich ein"], ["Perfekt", "hat sich eingeschrieben"]], "Muster ei – ie – ie: schrieb sich ein · hat sich eingeschrieben"], ["vf", "begreifen", [["Präteritum", "begriff"], ["Perfekt", "hat begriffen"]], "Muster ei – i – i: begriff · hat begriffen"], ["vf", "ergreifen", [["Präteritum", "ergriff"], ["Perfekt", "hat ergriffen"]], "Muster ei – i – i: ergriff · hat ergriffen"], ["vf", "vergleichen", [["Präteritum", "verglich"], ["Perfekt", "hat verglichen"]], "Muster ei – i – i: verglich · hat verglichen"], ["vf", "leiden", [["Präteritum", "litt"], ["Perfekt", "hat gelitten"]], "Muster ei – i – i: litt · hat gelitten"], ["vf", "schneiden", [["Präteritum", "schnitt"], ["Perfekt", "hat geschnitten"]], "Muster ei – i – i: schnitt · hat geschnitten"], ["vf", "einreißen", [["Präteritum", "riss ein"], ["Perfekt", "hat eingerissen"]], "Muster ei – i – i: riss ein · hat eingerissen"], ["vf", "ausgleichen", [["Präteritum", "glich aus"], ["Perfekt", "hat ausgeglichen"]], "Muster ei – i – i: glich aus · hat ausgeglichen"], ["vf", "begleichen", [["Präteritum", "beglich"], ["Perfekt", "hat beglichen"]], "Muster ei – i – i: beglich · hat beglichen"], ["vf", "verstreichen", [["Präteritum", "verstrich"], ["Perfekt", "ist verstrichen"]], "Muster ei – i – i: verstrich · ist verstrichen"], ["vf", "aufgreifen", [["Präteritum", "griff auf"], ["Perfekt", "hat aufgegriffen"]], "Muster ei – i – i: griff auf · hat aufgegriffen"], ["vf", "sich zusammenreißen", [["Präteritum", "riss sich zusammen"], ["Perfekt", "hat sich zusammengerissen"]], "Muster ei – i – i: riss sich zusammen · hat sich zusammengerissen"], ["vf", "sich vergreifen", [["Präteritum", "vergriff sich"], ["Perfekt", "hat sich vergriffen"]], "Muster ei – i – i: vergriff sich · hat sich vergriffen"], ["vf", "ziehen", [["Präteritum", "zog"], ["Perfekt", "hat gezogen"]], "Muster ie – o – o: zog · hat gezogen"], ["vf", "fliehen", [["Präteritum", "floh"], ["Perfekt", "ist geflohen"]], "Muster ie – o – o: floh · ist geflohen"], ["vf", "verlieren", [["Präteritum", "verlor"], ["Perfekt", "hat verloren"]], "Muster ie – o – o: verlor · hat verloren"], ["vf", "bieten", [["Präteritum", "bot"], ["Perfekt", "hat geboten"]], "Muster ie – o – o: bot · hat geboten"], ["vf", "genießen", [["Präteritum", "genoss"], ["Perfekt", "hat genossen"]], "Muster ie – o – o: genoss · hat genossen"], ["vf", "schließen", [["Präteritum", "schloss"], ["Perfekt", "hat geschlossen"]], "Muster ie – o – o: schloss · hat geschlossen"], ["vf", "beschließen", [["Präteritum", "beschloss"], ["Perfekt", "hat beschlossen"]], "Muster ie – o – o: beschloss · hat beschlossen"], ["vf", "schießen", [["Präteritum", "schoss"], ["Perfekt", "hat geschossen"]], "Muster ie – o – o: schoss · hat geschossen"], ["vf", "anbieten", [["Präteritum", "bot an"], ["Perfekt", "hat angeboten"]], "Muster ie – o – o: bot an · hat angeboten"], ["vf", "verbieten", [["Präteritum", "verbot"], ["Perfekt", "hat verboten"]], "Muster ie – o – o: verbot · hat verboten"], ["vf", "beziehen", [["Präteritum", "bezog"], ["Perfekt", "hat bezogen"]], "Muster ie – o – o: bezog · hat bezogen"], ["vf", "erfrieren", [["Präteritum", "erfror"], ["Perfekt", "ist erfroren"]], "Muster ie – o – o: erfror · ist erfroren"], ["vf", "entziehen", [["Präteritum", "entzog"], ["Perfekt", "hat entzogen"]], "Muster ie – o – o: entzog · hat entzogen"], ["vf", "finden", [["Präteritum", "fand"], ["Perfekt", "hat gefunden"]], "Muster i – a – u: fand · hat gefunden"], ["vf", "empfinden", [["Präteritum", "empfand"], ["Perfekt", "hat empfunden"]], "Muster i – a – u: empfand · hat empfunden"], ["vf", "herausfinden", [["Präteritum", "fand heraus"], ["Perfekt", "hat herausgefunden"]], "Muster i – a – u: fand heraus · hat herausgefunden"], ["vf", "gelingen", [["Präteritum", "gelang"], ["Perfekt", "ist gelungen"]], "Muster i – a – u: gelang · ist gelungen"], ["vf", "misslingen", [["Präteritum", "misslang"], ["Perfekt", "ist misslungen"]], "Muster i – a – u: misslang · ist misslungen"], ["vf", "sinken", [["Präteritum", "sank"], ["Perfekt", "ist gesunken"]], "Muster i – a – u: sank · ist gesunken"], ["vf", "versinken", [["Präteritum", "versank"], ["Perfekt", "ist versunken"]], "Muster i – a – u: versank · ist versunken"], ["vf", "verbinden", [["Präteritum", "verband"], ["Perfekt", "hat verbunden"]], "Muster i – a – u: verband · hat verbunden"], ["vf", "stattfinden", [["Präteritum", "fand statt"], ["Perfekt", "hat stattgefunden"]], "Muster i – a – u: fand statt · hat stattgefunden"], ["vf", "sich zurechtfinden", [["Präteritum", "fand sich zurecht"], ["Perfekt", "hat sich zurechtgefunden"]], "Muster i – a – u: fand sich zurecht · hat sich zurechtgefunden"], ["vf", "erzwingen", [["Präteritum", "erzwang"], ["Perfekt", "hat erzwungen"]], "Muster i – a – u: erzwang · hat erzwungen"], ["vf", "erfinden", [["Präteritum", "erfand"], ["Perfekt", "hat erfunden"]], "Muster i – a – u: erfand · hat erfunden"], ["vf", "helfen", [["Präsens", "hilft"], ["Präteritum", "half"], ["Perfekt", "hat geholfen"]], "Muster e – i – a – o: hilft · half · hat geholfen"], ["vf", "verhelfen", [["Präsens", "verhilft"], ["Präteritum", "verhalf"], ["Perfekt", "hat verholfen"]], "Muster e – i – a – o: verhilft · verhalf · hat verholfen"], ["vf", "sterben", [["Präsens", "stirbt"], ["Präteritum", "starb"], ["Perfekt", "ist gestorben"]], "Muster e – i – a – o: stirbt · starb · ist gestorben"], ["vf", "werben", [["Präsens", "wirbt"], ["Präteritum", "warb"], ["Perfekt", "hat geworben"]], "Muster e – i – a – o: wirbt · warb · hat geworben"], ["vf", "sich bewerben", [["Präsens", "bewirbt sich"], ["Präteritum", "bewarb sich"], ["Perfekt", "hat sich beworben"]], "Muster e – i – a – o: bewirbt sich · bewarb sich · hat sich beworben"], ["vf", "werfen", [["Präsens", "wirft"], ["Präteritum", "warf"], ["Perfekt", "hat geworfen"]], "Muster e – i – a – o: wirft · warf · hat geworfen"], ["vf", "entwerfen", [["Präsens", "entwirft"], ["Präteritum", "entwarf"], ["Perfekt", "hat entworfen"]], "Muster e – i – a – o: entwirft · entwarf · hat entworfen"], ["vf", "erwerben", [["Präsens", "erwirbt"], ["Präteritum", "erwarb"], ["Perfekt", "hat erworben"]], "Muster e – i – a – o: erwirbt · erwarb · hat erworben"], ["vf", "gelten", [["Präsens", "gilt"], ["Präteritum", "galt"], ["Perfekt", "hat gegolten"]], "Muster e – i – a – o: gilt · galt · hat gegolten"], ["vf", "verbergen", [["Präsens", "verbirgt"], ["Präteritum", "verbarg"], ["Perfekt", "hat verborgen"]], "Muster e – i – a – o: verbirgt · verbarg · hat verborgen"], ["vf", "stehlen", [["Präsens", "stiehlt"], ["Präteritum", "stahl"], ["Perfekt", "hat gestohlen"]], "Muster e – i – a – o: stiehlt · stahl · hat gestohlen"], ["vf", "empfehlen", [["Präsens", "empfiehlt"], ["Präteritum", "empfahl"], ["Perfekt", "hat empfohlen"]], "Muster e – i – a – o: empfiehlt · empfahl · hat empfohlen"], ["vf", "weiterempfehlen", [["Präsens", "empfiehlt weiter"], ["Präteritum", "empfahl weiter"], ["Perfekt", "hat weiterempfohlen"]], "Muster e – i – a – o: empfiehlt weiter · empfahl weiter · hat weiterempfohlen"], ["vf", "sprechen", [["Präsens", "spricht"], ["Präteritum", "sprach"], ["Perfekt", "hat gesprochen"]], "Muster e/i – a – o: spricht · sprach · hat gesprochen"], ["vf", "versprechen", [["Präsens", "verspricht"], ["Präteritum", "versprach"], ["Perfekt", "hat versprochen"]], "Muster e/i – a – o: verspricht · versprach · hat versprochen"], ["vf", "widersprechen", [["Präsens", "widerspricht"], ["Präteritum", "widersprach"], ["Perfekt", "hat widersprochen"]], "Muster e/i – a – o: widerspricht · widersprach · hat widersprochen"], ["vf", "brechen", [["Präsens", "bricht"], ["Präteritum", "brach"], ["Perfekt", "hat gebrochen"]], "Muster e/i – a – o: bricht · brach · hat gebrochen"], ["vf", "ausbrechen", [["Präsens", "bricht aus"], ["Präteritum", "brach aus"], ["Perfekt", "ist ausgebrochen"]], "Muster e/i – a – o: bricht aus · brach aus · ist ausgebrochen"], ["vf", "unterbrechen", [["Präsens", "unterbricht"], ["Präteritum", "unterbrach"], ["Perfekt", "hat unterbrochen"]], "Muster e/i – a – o: unterbricht · unterbrach · hat unterbrochen"], ["vf", "treffen", [["Präsens", "trifft"], ["Präteritum", "traf"], ["Perfekt", "hat getroffen"]], "Muster e/i – a – o: trifft · traf · hat getroffen"], ["vf", "betreffen", [["Präsens", "betrifft"], ["Präteritum", "betraf"], ["Perfekt", "hat betroffen"]], "Muster e/i – a – o: betrifft · betraf · hat betroffen"], ["vf", "nehmen", [["Präsens", "nimmt"], ["Präteritum", "nahm"], ["Perfekt", "hat genommen"]], "Muster e/i – a – o: nimmt · nahm · hat genommen"], ["vf", "übernehmen", [["Präsens", "übernimmt"], ["Präteritum", "übernahm"], ["Perfekt", "hat übernommen"]], "Muster e/i – a – o: übernimmt · übernahm · hat übernommen"], ["vf", "wahrnehmen", [["Präsens", "nimmt wahr"], ["Präteritum", "nahm wahr"], ["Perfekt", "hat wahrgenommen"]], "Muster e/i – a – o: nimmt wahr · nahm wahr · hat wahrgenommen"], ["vf", "beginnen", [["Präteritum", "begann"], ["Perfekt", "hat begonnen"]], "Muster e/i – a – o: begann · hat begonnen"], ["vf", "gewinnen", [["Präteritum", "gewann"], ["Perfekt", "hat gewonnen"]], "Muster e/i – a – o: gewann · hat gewonnen"], ["vf", "geben", [["Präsens", "gibt"], ["Präteritum", "gab"], ["Perfekt", "hat gegeben"]], "Muster e – a – e: gibt · gab · hat gegeben"], ["vf", "ergeben", [["Präsens", "ergibt"], ["Präteritum", "ergab"], ["Perfekt", "hat ergeben"]], "Muster e – a – e: ergibt · ergab · hat ergeben"], ["vf", "nachgeben", [["Präsens", "gibt nach"], ["Präteritum", "gab nach"], ["Perfekt", "hat nachgegeben"]], "Muster e – a – e: gibt nach · gab nach · hat nachgegeben"], ["vf", "lesen", [["Präsens", "liest"], ["Präteritum", "las"], ["Perfekt", "hat gelesen"]], "Muster e – a – e: liest · las · hat gelesen"], ["vf", "sehen", [["Präsens", "sieht"], ["Präteritum", "sah"], ["Perfekt", "hat gesehen"]], "Muster e – a – e: sieht · sah · hat gesehen"], ["vf", "absehen", [["Präsens", "sieht ab"], ["Präteritum", "sah ab"], ["Perfekt", "hat abgesehen"]], "Muster e – a – e: sieht ab · sah ab · hat abgesehen"], ["vf", "vorsehen", [["Präsens", "sieht vor"], ["Präteritum", "sah vor"], ["Perfekt", "hat vorgesehen"]], "Muster e – a – e: sieht vor · sah vor · hat vorgesehen"], ["vf", "übersehen", [["Präsens", "übersieht"], ["Präteritum", "übersah"], ["Perfekt", "hat übersehen"]], "Muster e – a – e: übersieht · übersah · hat übersehen"], ["vf", "essen", [["Präsens", "isst"], ["Präteritum", "aß"], ["Perfekt", "hat gegessen"]], "Muster e – a – e: isst · aß · hat gegessen"], ["vf", "messen", [["Präsens", "misst"], ["Präteritum", "maß"], ["Perfekt", "hat gemessen"]], "Muster e – a – e: misst · maß · hat gemessen"], ["vf", "vergessen", [["Präsens", "vergisst"], ["Präteritum", "vergaß"], ["Perfekt", "hat vergessen"]], "Muster e – a – e: vergisst · vergaß · hat vergessen"], ["vf", "geschehen", [["Präsens", "geschieht"], ["Präteritum", "geschah"], ["Perfekt", "ist geschehen"]], "Muster e – a – e: geschieht · geschah · ist geschehen"], ["vf", "treten", [["Präsens", "tritt"], ["Präteritum", "trat"], ["Perfekt", "hat getreten"]], "Muster e – a – e: tritt · trat · hat getreten"], ["vf", "vertreten", [["Präsens", "vertritt"], ["Präteritum", "vertrat"], ["Perfekt", "hat vertreten"]], "Muster e – a – e: vertritt · vertrat · hat vertreten"], ["vf", "auftreten", [["Präsens", "tritt auf"], ["Präteritum", "trat auf"], ["Perfekt", "ist aufgetreten"]], "Muster e – a – e: tritt auf · trat auf · ist aufgetreten"], ["vf", "fallen", [["Präsens", "fällt"], ["Präteritum", "fiel"], ["Perfekt", "ist gefallen"]], "Muster a – ie – a: fällt · fiel · ist gefallen"], ["vf", "auffallen", [["Präsens", "fällt auf"], ["Präteritum", "fiel auf"], ["Perfekt", "ist aufgefallen"]], "Muster a – ie – a: fällt auf · fiel auf · ist aufgefallen"], ["vf", "gefallen", [["Präsens", "gefällt"], ["Präteritum", "gefiel"], ["Perfekt", "hat gefallen"]], "Muster a – ie – a: gefällt · gefiel · hat gefallen"], ["vf", "halten", [["Präsens", "hält"], ["Präteritum", "hielt"], ["Perfekt", "hat gehalten"]], "Muster a – ie – a: hält · hielt · hat gehalten"], ["vf", "behalten", [["Präsens", "behält"], ["Präteritum", "behielt"], ["Perfekt", "hat behalten"]], "Muster a – ie – a: behält · behielt · hat behalten"], ["vf", "sich verhalten", [["Präsens", "verhält sich"], ["Präteritum", "verhielt sich"], ["Perfekt", "hat sich verhalten"]], "Muster a – ie – a: verhält sich · verhielt sich · hat sich verhalten"], ["vf", "lassen", [["Präsens", "lässt"], ["Präteritum", "ließ"], ["Perfekt", "hat gelassen"]], "Muster a – ie – a: lässt · ließ · hat gelassen"], ["vf", "entlassen", [["Präsens", "entlässt"], ["Präteritum", "entließ"], ["Perfekt", "hat entlassen"]], "Muster a – ie – a: entlässt · entließ · hat entlassen"], ["vf", "unterlassen", [["Präsens", "unterlässt"], ["Präteritum", "unterließ"], ["Perfekt", "hat unterlassen"]], "Muster a – ie – a: unterlässt · unterließ · hat unterlassen"], ["vf", "raten", [["Präsens", "rät"], ["Präteritum", "riet"], ["Perfekt", "hat geraten"]], "Muster a – ie – a: rät · riet · hat geraten"], ["vf", "beraten", [["Präsens", "berät"], ["Präteritum", "beriet"], ["Perfekt", "hat beraten"]], "Muster a – ie – a: berät · beriet · hat beraten"], ["vf", "schlafen", [["Präsens", "schläft"], ["Präteritum", "schlief"], ["Perfekt", "hat geschlafen"]], "Muster a – ie – a: schläft · schlief · hat geschlafen"], ["vf", "anfangen", [["Präsens", "fängt an"], ["Präteritum", "fing an"], ["Perfekt", "hat angefangen"]], "Muster a – ie – a: fängt an · fing an · hat angefangen"], ["vf", "laufen", [["Präsens", "läuft"], ["Präteritum", "lief"], ["Perfekt", "ist gelaufen"]], "Muster a – ie – a: läuft · lief · ist gelaufen"], ["vf", "sich verlaufen", [["Präsens", "verläuft sich"], ["Präteritum", "verlief sich"], ["Perfekt", "hat sich verlaufen"]], "Muster a – ie – a: verläuft sich · verlief sich · hat sich verlaufen"], ["vf", "rufen", [["Präteritum", "rief"], ["Perfekt", "hat gerufen"]], "Muster a – ie – a: rief · hat gerufen"], ["vf", "hervorrufen", [["Präteritum", "rief hervor"], ["Perfekt", "hat hervorgerufen"]], "Muster a – ie – a: rief hervor · hat hervorgerufen"], ["vf", "stoßen", [["Präsens", "stößt"], ["Präteritum", "stieß"], ["Perfekt", "hat gestoßen"]], "Muster a – ie – a: stößt · stieß · hat gestoßen"], ["vf", "erfahren", [["Präsens", "erfährt"], ["Präteritum", "erfuhr"], ["Perfekt", "hat erfahren"]], "Muster a – u – a: erfährt · erfuhr · hat erfahren"], ["vf", "ertragen", [["Präsens", "erträgt"], ["Präteritum", "ertrug"], ["Perfekt", "hat ertragen"]], "Muster a – u – a: erträgt · ertrug · hat ertragen"], ["vf", "beitragen", [["Präsens", "trägt bei"], ["Präteritum", "trug bei"], ["Perfekt", "hat beigetragen"]], "Muster a – u – a: trägt bei · trug bei · hat beigetragen"], ["vf", "vertragen", [["Präsens", "verträgt"], ["Präteritum", "vertrug"], ["Perfekt", "hat vertragen"]], "Muster a – u – a: verträgt · vertrug · hat vertragen"], ["vf", "wachsen", [["Präsens", "wächst"], ["Präteritum", "wuchs"], ["Perfekt", "ist gewachsen"]], "Muster a – u – a: wächst · wuchs · ist gewachsen"], ["vf", "aufwachsen", [["Präsens", "wächst auf"], ["Präteritum", "wuchs auf"], ["Perfekt", "ist aufgewachsen"]], "Muster a – u – a: wächst auf · wuchs auf · ist aufgewachsen"], ["vf", "vorschlagen", [["Präsens", "schlägt vor"], ["Präteritum", "schlug vor"], ["Perfekt", "hat vorgeschlagen"]], "Muster a – u – a: schlägt vor · schlug vor · hat vorgeschlagen"], ["vf", "fehlschlagen", [["Präsens", "schlägt fehl"], ["Präteritum", "schlug fehl"], ["Perfekt", "ist fehlgeschlagen"]], "Muster a – u – a: schlägt fehl · schlug fehl · ist fehlgeschlagen"], ["vf", "graben", [["Präsens", "gräbt"], ["Präteritum", "grub"], ["Perfekt", "hat gegraben"]], "Muster a – u – a: gräbt · grub · hat gegraben"], ["vf", "ausgraben", [["Präsens", "gräbt aus"], ["Präteritum", "grub aus"], ["Perfekt", "hat ausgegraben"]], "Muster a – u – a: gräbt aus · grub aus · hat ausgegraben"], ["vf", "umfahren", [["Präsens", "fährt um"], ["Präteritum", "fuhr um"], ["Perfekt", "hat umgefahren"]], "Muster a – u – a: fährt um · fuhr um · hat umgefahren"], ["vf", "umfahren", [["Präsens", "umfährt"], ["Präteritum", "umfuhr"], ["Perfekt", "hat umfahren"]], "Muster a – u – a: umfährt · umfuhr · hat umfahren"], ["vf", "bringen", [["Präteritum", "brachte"], ["Perfekt", "hat gebracht"]], "Muster Mischverben: brachte · hat gebracht"], ["vf", "verbringen", [["Präteritum", "verbrachte"], ["Perfekt", "hat verbracht"]], "Muster Mischverben: verbrachte · hat verbracht"], ["vf", "mitbringen", [["Präteritum", "brachte mit"], ["Perfekt", "hat mitgebracht"]], "Muster Mischverben: brachte mit · hat mitgebracht"], ["vf", "denken", [["Präteritum", "dachte"], ["Perfekt", "hat gedacht"]], "Muster Mischverben: dachte · hat gedacht"], ["vf", "nachdenken", [["Präteritum", "dachte nach"], ["Perfekt", "hat nachgedacht"]], "Muster Mischverben: dachte nach · hat nachgedacht"], ["vf", "kennen", [["Präteritum", "kannte"], ["Perfekt", "hat gekannt"]], "Muster Mischverben: kannte · hat gekannt"], ["vf", "erkennen", [["Präteritum", "erkannte"], ["Perfekt", "hat erkannt"]], "Muster Mischverben: erkannte · hat erkannt"], ["vf", "sich auskennen", [["Präteritum", "kannte sich aus"], ["Perfekt", "hat sich ausgekannt"]], "Muster Mischverben: kannte sich aus · hat sich ausgekannt"], ["vf", "nennen", [["Präteritum", "nannte"], ["Perfekt", "hat genannt"]], "Muster Mischverben: nannte · hat genannt"], ["vf", "rennen", [["Präteritum", "rannte"], ["Perfekt", "ist gerannt"]], "Muster Mischverben: rannte · ist gerannt"], ["vf", "verbrennen", [["Präteritum", "verbrannte"], ["Perfekt", "ist verbrannt|hat verbrannt"]], "Muster Mischverben: verbrannte · ist verbrannt"], ["vf", "wissen", [["Präsens", "weiß"], ["Präteritum", "wusste"], ["Perfekt", "hat gewusst"]], "Muster Mischverben: weiß · wusste · hat gewusst"], ["vf", "entgehen", [["Präteritum", "entging"], ["Perfekt", "ist entgangen"]], "Muster Sonderfälle: entging · ist entgangen"], ["vf", "bestehen", [["Präteritum", "bestand"], ["Perfekt", "hat bestanden"]], "Muster Sonderfälle: bestand · hat bestanden"], ["vf", "verstehen", [["Präteritum", "verstand"], ["Perfekt", "hat verstanden"]], "Muster Sonderfälle: verstand · hat verstanden"], ["vf", "entstehen", [["Präteritum", "entstand"], ["Perfekt", "ist entstanden"]], "Muster Sonderfälle: entstand · ist entstanden"], ["vf", "vorkommen", [["Präteritum", "kam vor"], ["Perfekt", "ist vorgekommen"]], "Muster Sonderfälle: kam vor · ist vorgekommen"], ["vf", "sein", [["Präsens", "ist"], ["Präteritum", "war"], ["Perfekt", "ist gewesen"]], "Muster Sonderfälle: ist · war · ist gewesen"], ["vf", "werden", [["Präsens", "wird"], ["Präteritum", "wurde"], ["Perfekt", "ist geworden"]], "Muster Sonderfälle: wird · wurde · ist geworden"], ["vf", "liegen", [["Präteritum", "lag"], ["Perfekt", "hat gelegen"]], "Muster Sonderfälle: lag · hat gelegen"], ["vf", "vorliegen", [["Präteritum", "lag vor"], ["Perfekt", "hat vorgelegen"]], "Muster Sonderfälle: lag vor · hat vorgelegen"], ["vf", "besitzen", [["Präteritum", "besaß"], ["Perfekt", "hat besessen"]], "Muster Sonderfälle: besaß · hat besessen"], ["vf", "erheben", [["Präteritum", "erhob"], ["Perfekt", "hat erhoben"]], "Muster Sonderfälle: erhob · hat erhoben"], ["vf", "hervorheben", [["Präteritum", "hob hervor"], ["Perfekt", "hat hervorgehoben"]], "Muster Sonderfälle: hob hervor · hat hervorgehoben"], ["vf", "schmelzen", [["Präsens", "schmilzt"], ["Präteritum", "schmolz"], ["Perfekt", "ist geschmolzen|hat geschmolzen"]], "Muster Sonderfälle: schmilzt · schmolz · ist geschmolzen"], ["vf", "winken", [["Präteritum", "winkte"], ["Perfekt", "hat gewinkt"]], "Muster Sonderfälle: winkte · hat gewinkt"], ["mc", "Die Kosten ___ im letzten Jahr stark gestiegen.", ["haben", "sind"], 1, "steigen = Bewegung/Veränderung → sein."], ["mc", "Mir ___ sofort aufgefallen, dass etwas nicht stimmt.", ["hat", "ist"], 1, "auffallen → ist aufgefallen."], ["mc", "Das Projekt ___ leider fehlgeschlagen.", ["hat", "ist"], 1, "fehlschlagen → ist fehlgeschlagen (Zustandsänderung)."], ["mc", "Er ___ mit dem neuen Chef gut klargekommen.", ["hat", "ist"], 1, "klarkommen → ist klargekommen (wie kommen)."], ["mc", "Wir ___ lange über das Angebot nachgedacht.", ["haben", "sind"], 0, "nachdenken → hat nachgedacht."], ["mc", "Die Frist ___ gestern abgelaufen.", ["hat", "ist"], 1, "ablaufen (Frist) → ist abgelaufen."], ["mc", "Sie ___ in einer kleinen Stadt aufgewachsen.", ["hat", "ist"], 1, "aufwachsen → ist aufgewachsen (Veränderung)."], ["mc", "Ich ___ meinen Kollegen um Hilfe gebeten.", ["habe", "bin"], 0, "bitten → hat gebeten."], ["mc", "Das Treffen ___ online stattgefunden.", ["hat", "ist"], 0, "stattfinden → hat stattgefunden."], ["mc", "Das Eis ___ in der Sonne geschmolzen.", ["hat", "ist"], 1, "schmelzen → ist geschmolzen (Zustandsänderung)."], ["mc", "Der Unterricht ___ um neun Uhr begonnen.", ["hat", "ist"], 0, "beginnen → hat begonnen."], ["mc", "Die Firma ___ in finanzielle Probleme geraten.", ["hat", "ist"], 1, "geraten → ist geraten."], ["mc", "Wir ___ zum Bahnhof gerannt.", ["haben", "sind"], 1, "rennen = Bewegung → ist gerannt."], ["mc", "Er ___ den ganzen Tag im Büro geblieben.", ["hat", "ist"], 1, "bleiben → ist geblieben (Ausnahme: keine Bewegung, trotzdem sein)."], ["mc", "Sie ___ die Prüfung mit Bravour bestanden.", ["hat", "ist"], 0, "bestehen → hat bestanden."], ["mc", "Was ___ eigentlich gestern geschehen?", ["hat", "ist"], 1, "geschehen → ist geschehen."]]},
+{id:"konnektoren",n:"Konnektoren: Wo steht das Verb?",st:"spaeter",seen:"Wichtig für Sprachbausteine und Schreiben",mine:[],
+ rule:`<div class="cols">${box("var(--pet)","Position 0: normaler Satz","und, aber, oder, denn, sondern<br><b>…, denn ich habe Zeit.</b>")}${box("var(--y)","Position 1: dann sofort das Verb","deshalb, trotzdem, dennoch, folglich, zudem, andererseits<br><b>Dennoch kam ich pünktlich.</b>")}${box("var(--dat)","Nebensatz: Verb am Ende","obwohl, da, sodass, indem, während, sofern, falls<br><b>…, sodass das Spiel ausfiel.</b>")}</div>${bar(["#Je","früher man","!anfängt,","#desto leichter","!fällt","es."])}${tip("trotz + Nomen im Genitiv (trotz des Regens), obwohl + Satz (obwohl es regnet), trotzdem + Verb (trotzdem gehe ich). Genauso: wegen, weil, deshalb.")}`,
+ it:[
+ ["or",["Je","früher","man","anfängt,","desto leichter","fällt","es."],"je + Komparativ, Verb am Ende. desto + Komparativ, dann sofort das Verb."],
+ ["or",["Je mehr","ich","lese,","desto größer","wird","mein Wortschatz."],"je …, Verb am Ende. desto größer, dann das Verb: wird."],
+ ["or",["Die Nachfrage","war","derart groß,","dass","die Tickets","sofort ausverkauft","waren."],"derart …, dass: Verb am Ende."],
+ ["or",["Da","die Mieten","steigen,","ziehen","viele Familien","aufs Land."],"da = weil. Verb am Ende, danach sofort das Verb des Hauptsatzes."],
+ ["or",["Während","er","arbeitet,","lernt","sie","für die Prüfung."],"während + Nebensatz, danach sofort das Verb: lernt sie.",[[0,4,2,3,1,5]]],
+ ["mc","Das Thema ist zu wichtig, ___",["als dass man es ignorieren könnte.","als dass man könnte es ignorieren.","dass man es ignoriert."],0,"zu …, als dass + Konjunktiv II, Verb am Ende."],
+ ["mc","Der Zug hatte Verspätung, ___",["dennoch kam ich pünktlich an.","dennoch ich kam pünktlich an.","dennoch ich pünktlich ankam."],0,"dennoch steht auf Position 1, dann kommt das Verb."],
+ ["mc","Es regnete stark, ___",["sodass das Spiel abgebrochen wurde.","sodass das Spiel wurde abgebrochen.","sodass wurde das Spiel abgebrochen."],0,"Nach sodass steht das konjugierte Verb am Ende."],
+ ["mc","Man spart Energie, ___",["indem man die Heizung herunterdreht.","indem man dreht die Heizung herunter.","indem dreht man die Heizung herunter."],0,"indem + Nebensatz. Das trennbare Verb steht zusammen am Ende."],
+ ["mc","Wir fahren morgen los, ___",["es sei denn, es regnet.","es sei denn, regnet es.","es sei denn, es regnet nicht."],0,"es sei denn = außer wenn. Danach ein normaler Hauptsatz: Bei Regen fahren wir nicht."],
+ ["mc","Einerseits ___, andererseits kostet es viel Zeit.",["spart man Geld","man spart Geld","man Geld spart"],0,"einerseits steht auf Position 1, dann kommt das Verb."],
+ ["mc","Ich nehme die Stelle an, ___",["sofern das Gehalt stimmt.","sofern stimmt das Gehalt.","sofern stimmt es das Gehalt."],0,"sofern = wenn. Verb am Ende."],
+ ["mc","___ des Regens gingen wir spazieren.",["Obwohl","Trotz","Trotzdem"],1,"trotz + Genitiv: trotz des Regens."],
+ ["mc","Es regnete. ___ gingen wir spazieren.",["Obwohl","Trotz","Trotzdem"],2,"trotzdem steht auf Position 1, dann kommt das Verb."],
+ ["mc","___ es regnete, gingen wir spazieren.",["Obwohl","Trotz","Trotzdem"],0,"obwohl leitet einen Nebensatz ein, Verb am Ende: regnete."],
+ ["mc","___ er krank war, blieb er zu Hause.",["Weil","Wegen","Deshalb"],0,"weil + Nebensatz. wegen braucht ein Nomen: wegen der Krankheit."],
+ ["tp","Die Idee ist zwar gut, ___ kaum umsetzbar.",["aber","jedoch","doch"],"zwar …, aber …"],
+ ["tp","Er hatte weder Zeit ___ Lust.",["noch"],"weder … noch …"],
+ ["tp","Sport ist nicht nur gesund, ___ macht auch glücklich.",["sondern"],"nicht nur …, sondern … auch"],
+ ["tp","Das betrifft ___ Kinder als auch Erwachsene.",["sowohl"],"sowohl … als auch …"],
+ ["fx","Trotz es regnete, gingen wir spazieren.","Trotz","Obwohl","Vor einem ganzen Satz steht obwohl. trotz braucht ein Nomen: trotz des Regens."]
+ ]},
+{id:"passiv",n:"Passiv und Ersatzformen",st:"spaeter",seen:"Wichtig für Sprachbausteine und einen formellen Stil",mine:[],
+ rule:`<p>Vier Wege, dasselbe zu sagen:</p><div class="cols">${box("var(--pet)","Passiv","Das Problem <b>kann gelöst werden</b>.")}${box("var(--dat)","sich lassen + Infinitiv = können","Das Problem <b>lässt sich lösen</b>.")}${box("var(--akk)","sein + zu + Infinitiv = können oder müssen","Das Problem <b>ist zu lösen</b>.<br>Trennbar: ist ein<b>zu</b>reichen")}${box("var(--y)","-bar = können","Das Problem ist <b>lösbar</b>.")}</div>${tip("Passiv im Perfekt: worden ohne ge-: Das Haus ist gebaut worden. geworden heißt nur: Er ist Arzt geworden.")}`,
+ it:[
+ ["tp","Das Problem kann leicht gelöst werden. = Das Problem ___ sich leicht lösen. (lassen)",["lässt"],"sich lassen + Infinitiv = kann … werden. Singular: lässt."],
+ ["tp","Die Fehler können korrigiert werden. = Die Fehler ___ sich korrigieren. (lassen)",["lassen"],"Plural: Die Fehler lassen sich korrigieren."],
+ ["tp","Die Unterlagen müssen bis Montag eingereicht werden. = Die Unterlagen sind bis Montag ___. (einreichen)",["einzureichen"],"sein + zu + Infinitiv. Trennbares Verb: zu in der Mitte."],
+ ["tp","Das Formular muss ausgefüllt werden. = Das Formular ist ___. (ausfüllen)",["auszufüllen"],"Trennbares Verb: zu in der Mitte: auszufüllen."],
+ ["tp","Die Regeln müssen beachtet werden. = Die Regeln sind ___. (beachten, 2 Wörter)",["zu beachten"],"Untrennbares Verb: zu steht davor."],
+ ["tp","Der Plan kann umgesetzt werden. = Der Plan ist ___. (Adjektiv mit -bar)",["umsetzbar"],"-bar = kann … werden."],
+ ["tp","Die Schrift kann gut gelesen werden. = Die Schrift ist gut ___. (Adjektiv mit -bar)",["lesbar"],"-bar = kann … werden: lesbar."],
+ ["mc","Die Frage ___ nicht leicht zu beantworten.",["ist","wird","hat"],0,"sein + zu + Infinitiv = kann nicht leicht beantwortet werden."],
+ ["mc","Das Paket ___ gestern geliefert.",["hat","wurde","war worden"],1,"Passiv im Präteritum: wurde + Partizip II."],
+ ["mc","Die Rechnung muss noch ___.",["bezahlt werden","bezahlen werden","bezahlt worden"],0,"Modalverb + Partizip II + werden."],
+ ["mc","Das Haus ist 1920 ___.",["gebaut geworden","gebaut worden","gebaut werden"],1,"Passiv im Perfekt: ist + Partizip II + worden."],
+ ["mc","Dieser Fehler ___ sich nicht vermeiden.",["lässt","ist","wird"],0,"sich lassen + Infinitiv: lässt sich nicht vermeiden."],
+ ["tp","Hier wird viel ___. (arbeiten)",["gearbeitet"],"werden + Partizip II, auch ohne Subjekt."],
+ ["fx","Das Gebäude ist letztes Jahr renoviert geworden.","geworden","worden","Im Passiv heißt es worden, ohne ge-."],
+ ["fx","Das Problem lasst sich schnell lösen.","lasst","lässt","lassen: er/sie/es lässt."]
+ ]},
+{id:"modal",n:"soll, will, dürfte: Gerücht oder Vermutung",st:"spaeter",seen:"Typisch für C1-Texte (Kontext Kap. 3)",mine:[],
+ rule:`<div class="cols">${box("var(--akk)","soll = andere sagen es","Er <b>soll</b> reich sein.<br>(Man sagt, dass er reich ist.)")}${box("var(--dat)","will = die Person behauptet es selbst","Er <b>will</b> nichts gesehen haben.<br>(Er behauptet das. Ich zweifle.)")}${box("var(--y)","Vermutung: Wie sicher bist du?","<b>muss</b>: fast sicher<br><b>dürfte</b>: wahrscheinlich<br><b>könnte</b>: vielleicht")}</div>${tip("Vergangenheit: Partizip II + haben oder sein am Ende: Er soll davon gewusst haben. Sie soll umgezogen sein.")}`,
+ it:[
+ ["mc","Ich habe gehört, dass der Film sehr gut ist. = Der Film ___ sehr gut sein.",["soll","will","muss"],0,"Andere sagen es: soll."],
+ ["mc","Man sagt, der Minister wusste davon. = Der Minister ___ davon gewusst haben.",["will","soll","darf"],1,"Ein Gerücht: soll."],
+ ["mc","Der Zeuge behauptet, er habe den Täter gesehen. = Der Zeuge ___ den Täter gesehen haben.",["soll","will","muss"],1,"Er behauptet es selbst: will."],
+ ["mc","Sie sagt von sich, dass sie fünf Sprachen spricht. = Sie ___ fünf Sprachen sprechen.",["soll","dürfte","will"],2,"Sie behauptet es selbst: will."],
+ ["mc","Das ist wahrscheinlich richtig. = Das ___ richtig sein.",["dürfte","will","soll"],0,"wahrscheinlich = dürfte."],
+ ["mc","Bei ihm brennt Licht. Ich bin fast sicher: Er ___ zu Hause sein.",["will","soll","muss"],2,"fast sicher = muss."],
+ ["mc","Vielleicht stimmt das. = Das ___ stimmen.",["könnte","will","muss"],0,"vielleicht = könnte."],
+ ["mc","Laut Zeitung wird das Gesetz geändert. = Das Gesetz ___ geändert werden.",["will","soll","kann"],1,"Die Zeitung sagt es: soll."],
+ ["tp","Angeblich hat die Firma Verluste gemacht. = Die Firma soll Verluste gemacht ___.",["haben"],"Vergangenheit: Partizip II + haben."],
+ ["tp","Angeblich ist er nach Wien gezogen. = Er soll nach Wien gezogen ___.",["sein"],"ziehen (umziehen) bildet das Perfekt mit sein: gezogen sein."],
+ ["fx","Der Chef soll gestern krank gewesen haben.","haben","sein","sein bildet das Perfekt mit sein: gewesen sein."],
+ ["fx","Sie will die Mail nie bekommen sein.","sein","haben","bekommen bildet das Perfekt mit haben: bekommen haben."]
+ ]},
+{id:"trennbar",n:"Trennbar oder untrennbar?",st:"spaeter",seen:"Aus der Kontext-Liste der Verben",mine:[],
+ rule:`<p>Bei <b>um, über, durch, unter</b> gibt es oft zwei Verben. Die Betonung entscheidet:</p><div class="cols">${box("var(--pet)","Betonung vorn: trennbar","<b>UM</b>fahren (umstoßen)<br>Er hat das Schild um<b>ge</b>fahren.")}${box("var(--bad)","Betonung hinten: untrennbar, kein ge-","um<b>FAH</b>ren (außen herum)<br>Er hat den Stau <b>umfahren</b>.")}</div>${tip("Konkrete Bedeutung ist oft trennbar, übertragene Bedeutung oft untrennbar: eine Jacke übergezogen, das Konto überzogen.")}`,
+ it:[["tp", "Der Fahrer hat das Verkehrsschild ___. (umfahren)", ["umgefahren"], "um|fahren (betont: UM) = umstoßen → trennbar, ge- in der Mitte."], ["tp", "Wir haben den Stau großräumig ___. (umfahren)", ["umfahren"], "umFAHren = um etwas herumfahren → untrennbar, kein ge-."], ["tp", "Er hat das Verbot geschickt ___. (umgehen)", ["umgangen"], "umGEhen = vermeiden → untrennbar: hat umgangen."], ["tp", "Sie ist mit der Kritik gut ___. (umgehen)", ["umgegangen"], "UM|gehen mit = behandeln → trennbar: ist umgegangen."], ["tp", "Die Demonstranten haben die Absperrung ___. (durchbrechen)", ["durchbrochen"], "durchBREchen = durch etwas hindurch → untrennbar: hat durchbrochen."], ["tp", "Der Ast ist unter dem Schnee ___. (durchbrechen)", ["durchgebrochen"], "DURCH|brechen = in zwei Teile → trennbar: ist durchgebrochen."], ["tp", "Ich habe mein Konto um 300 Euro ___. (überziehen)", ["überzogen"], "überZIEhen (Konto) = mehr ausgeben → untrennbar: hat überzogen."], ["tp", "Bei Kälte hat sie sich eine Jacke ___. (überziehen)", ["übergezogen"], "ÜBER|ziehen (Kleidung) → trennbar: hat übergezogen."], ["tp", "Er hat das Gesetz ___. (übertreten)", ["übertreten"], "überTREten = verletzen → untrennbar: hat übertreten."], ["tp", "Der Abgeordnete ist zu einer anderen Partei ___. (übertreten)", ["übergetreten"], "ÜBER|treten = wechseln → trennbar: ist übergetreten."], ["tp", "Sie hat den schwierigen Begriff geschickt ___. (umschreiben)", ["umschrieben"], "umSCHREIben = mit anderen Worten sagen → untrennbar."], ["tp", "Ich habe meinen Text dreimal ___. (umschreiben)", ["umgeschrieben"], "UM|schreiben = neu schreiben → trennbar."], ["tp", "Er hat sich einer Operation ___. (unterziehen)", ["unterzogen"], "sich unterZIEhen = sich einer Sache aussetzen → untrennbar."], ["tp", "Mein Chef hat meine Frage einfach ___. (übergehen)", ["übergangen"], "überGEhen = ignorieren → untrennbar: hat übergangen."], ["tp", "Wir sind dann zum nächsten Punkt ___. (übergehen)", ["übergegangen"], "ÜBER|gehen zu = wechseln → trennbar: ist übergegangen."], ["tp", "Sie hat alle Stationen der Ausbildung ___. (durchlaufen)", ["durchlaufen"], "durchLAUfen = absolvieren → untrennbar: hat durchlaufen."]]}
+];
+/* Kasus, eine Regel pro Thema. Neue Aufgaben kommen in dieser Reihenfolge: Signal erkennen, Form wählen, selbst schreiben, Fehler finden. */
+const M=(q,r,w1,w2,y)=>["mc",q,w2?[r,w1,w2]:[r,w1],0,y];
+const WO="Wo? → Dativ",WH="Wohin? → Akkusativ",ID="immer Dativ",IA="immer Akkusativ",WM="Wem? → Dativ",WN="Wen? → Akkusativ";
+const FRAGE=(s,r,w,y)=>M(`„${s}“ Welche Frage passt?`,r,w,"",y);
+const NACH=(p,r,y)=>M(`Welcher Kasus steht nach „${p}“?`,r,r===ID?IA:ID,"",y);
+const VERB=(v,r,y)=>M(`Welche Frage passt zu „${v}“?`,r,r===WM?WN:WM,"",y);
+const SZ=(c,l,x)=>`<figure class="sz" style="--c:${c}"><svg viewBox="0 0 220 120" role="img" aria-label="${l}"><path d="M40 78h140v9H40zM54 87h9v28h-9zM157 87h9v28h-9z" fill="currentColor" opacity=".55"/>${x}</svg><figcaption>`;
+T.unshift(
+{id:"wechsel",n:"Wechselpräpositionen: wo oder wohin?",st:"aktiv",seen:"",ord:1,
+ mine:[],
+ rule:`<p><b>an, auf, in, über, unter, vor, hinter, neben, zwischen</b>: Bei diesen neun Präpositionen entscheidet die Frage.</p><div class="cols">${SZ("var(--akk)","Ein Buch bewegt sich auf den Tisch",'<rect x="92" y="14" width="52" height="15" rx="2" fill="var(--c)"/><path d="M118 36v30m-9-10 9 11 9-11" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')}<b>Wohin?</b> ${AKK}<br>Ich <b>lege</b> das Buch auf <b>den</b> Tisch.<br><small>legen, stellen, setzen, hängen, gehen, fahren, ziehen</small></figcaption></figure>${SZ("var(--dat)","Ein Buch liegt auf dem Tisch",'<rect x="92" y="62" width="52" height="15" rx="2" fill="var(--c)"/>')}<b>Wo?</b> ${DAT}<br>Das Buch <b>liegt</b> auf <b>dem</b> Tisch.<br><small>liegen, stehen, sitzen, hängen, sein, wohnen, arbeiten</small></figcaption></figure></div>${tab("So ändert sich der Artikel",[[NOM,"der","die","das","die"],[AKK,"<mark>den</mark>","die","das","die"],[DAT,"<mark>dem</mark>","<mark>der</mark>","<mark>dem</mark>","<mark>den</mark> + -n"]])}${tip("<b>Wann?</b> ist mit an, in, vor und zwischen immer Dativ: im Januar, in der letzten Runde, vor dem Kurs.")}${tip("Bewegung allein reicht nicht: Ich laufe <b>im</b> Park (ich bin schon dort, wo?). Ich laufe <b>in den</b> Park (ich komme von außen, wohin?).")}`,
+ it:[
+ FRAGE("Sie stellt die Tassen in den Schrank.",WH,WO,"stellen: Die Tassen kommen an einen neuen Ort. Wohin? → Akkusativ: in den Schrank."),
+ FRAGE("Die Tassen stehen im Schrank.",WO,WH,"stehen: Die Tassen sind schon dort. Wo? → Dativ: im (in dem) Schrank."),
+ FRAGE("Wir setzen uns an den Tisch.",WH,WO,"sich setzen: Wir kommen an einen neuen Platz. Wohin? → Akkusativ: an den Tisch."),
+ FRAGE("Wir sitzen am Tisch.",WO,WH,"sitzen: Wir sind schon dort. Wo? → Dativ: am (an dem) Tisch."),
+ FRAGE("Der Hund läuft in den Park.",WH,WO,"Er kommt von außen in den Park. Wohin? → Akkusativ."),
+ FRAGE("Der Hund läuft im Park herum.",WO,WH,"Er bewegt sich, aber er ist schon im Park. Wo? → Dativ."),
+ FRAGE("Vor dem Meeting trinke ich einen Kaffee.","Wann? → Dativ",WH,"Zeit mit an, in, vor, zwischen: immer Dativ. vor dem Meeting."),
+ M("Ich stelle den Laptop auf ___ Schreibtisch. (der Schreibtisch)","den","dem","der","Wohin stelle ich ihn? → Akkusativ: auf den Schreibtisch."),
+ M("Der Laptop steht auf ___ Schreibtisch. (der Schreibtisch)","dem","den","der","Wo steht er? → Dativ: auf dem Schreibtisch."),
+ M("Wir hängen das Plakat an ___ Wand. (die Wand)","die","der","den","Wohin hängen wir es? → Akkusativ: an die Wand."),
+ M("Das Plakat hängt an ___ Wand. (die Wand)","der","die","dem","Wo hängt es? → Dativ: an der Wand."),
+ M("Sie setzt sich neben ___ Kollegin. (die Kollegin)","die","der","den","Wohin setzt sie sich? → Akkusativ: neben die Kollegin."),
+ M("Sie sitzt neben ___ Kollegin. (die Kollegin)","der","die","dem","Wo sitzt sie? → Dativ: neben der Kollegin."),
+ ["mc","Ich habe die Unterlagen auf ___ Tisch gelegt.",["dem","den","das"],1,"legen = Bewegung. Wohin? → Akkusativ: auf den Tisch."],
+ M("Die Unterlagen liegen seit gestern auf ___ Tisch. (der Tisch)","dem","den","der","liegen = Position. Wo? → Dativ: auf dem Tisch."),
+ M("Heute Abend gehen wir in ___ Kino. (das Kino)","das","dem","den","Wohin gehen wir? → Akkusativ: in das Kino, kurz: ins Kino."),
+ M("Wir treffen uns vor ___ Kino. (das Kino)","dem","das","den","Wo treffen wir uns? → Dativ: vor dem Kino."),
+ M("Die Katze springt auf ___ Bett. (das Bett)","das","dem","den","Wohin springt sie? → Akkusativ: auf das Bett."),
+ M("Die Katze schläft unter ___ Bett. (das Bett)","dem","das","den","Wo schläft sie? → Dativ: unter dem Bett."),
+ M("Am Wochenende fahren wir in ___ Berge. (Plural: die Berge)","die","den","der","Wohin fahren wir? → Akkusativ Plural: in die Berge."),
+ M("Wir machen jedes Jahr Urlaub in ___ Bergen. (Plural: die Berge)","den","die","der","Wo machen wir Urlaub? → Dativ Plural: in den Bergen."),
+ M("In ___ letzten Runde des Interviews war ich nervös. (die Runde)","der","die","den","Wann? → in + Dativ: in der letzten Runde."),
+ M("Vor ___ Besprechung lese ich die Unterlagen. (die Besprechung)","der","die","dem","Wann? → vor + Dativ: vor der Besprechung."),
+ ["mc","Zwischen ___ beiden Angeboten gibt es große Unterschiede.",["die","den","der"],1,"Wo gibt es Unterschiede? → Dativ Plural: zwischen den beiden Angeboten."],
+ ["tp","Leg den Vertrag bitte auf ___ Stapel. (der Stapel)",["den"],"Wohin soll ich ihn legen? → Akkusativ: auf den Stapel."],
+ ["tp","Der Vertrag liegt unter ___ Stapel. (der Stapel)",["dem"],"Wo liegt er? → Dativ: unter dem Stapel."],
+ ["tp","Häng deine Jacke bitte in ___ Schrank. (der Schrank)",["den"],"Wohin soll ich sie hängen? → Akkusativ: in den Schrank."],
+ ["tp","Unser Büro ist über ___ Supermarkt. (der Supermarkt)",["dem"],"Wo ist das Büro? → Dativ: über dem Supermarkt."],
+ ["tp","Ich habe die Datei in ___ falschen Ordner verschoben. (der Ordner)",["den"],"Wohin habe ich sie verschoben? → Akkusativ: in den falschen Ordner."],
+ ["tp","Die Datei ist in ___ falschen Ordner. (der Ordner)",["dem"],"Wo ist sie? → Dativ: in dem (im) falschen Ordner."],
+ ["tp","Nächstes Jahr ziehen wir in ___ größere Wohnung. (eine Wohnung)",["eine"],"Wohin ziehen wir? → Akkusativ: in eine größere Wohnung."],
+ ["tp","Zurzeit wohnen wir in ___ kleinen Wohnung. (eine Wohnung)",["einer"],"Wo wohnen wir? → Dativ: in einer kleinen Wohnung."],
+ ["tp","Im Sommer fliegt sie in ___ USA. (Plural: die USA)",["die"],"Wohin fliegt sie? → Akkusativ Plural: in die USA."],
+ ["tp","Seine Schwester lebt in ___ USA. (Plural: die USA)",["den"],"Wo lebt sie? → Dativ Plural: in den USA."],
+ ["tp","In ___ nahen Zukunft wird sich vieles ändern. (die Zukunft)",["der"],"Wann? → in + Dativ: in der nahen Zukunft."],
+ ["tp","In ___ nächsten Monaten suche ich eine Stelle. (Plural: die Monate)",["den"],"Wann? → in + Dativ Plural: in den nächsten Monaten."],
+ ["tp","An ___ Abend war ich sehr müde. (dieser Abend)",["diesem"],"Wann? → an + Dativ: an diesem Abend."],
+ ["fx","Ich habe die Schlüssel auf dem Tisch gelegt.","dem","den","legen: Wohin? → Akkusativ: auf den Tisch gelegt."],
+ ["fx","Auf die anderen Seite gibt es auch Nachteile.","die","der","Wo gibt es Nachteile? → Dativ: auf der anderen Seite."],
+ ["fx","Das Bild hängt schon lange an die Wand.","die","der","Wo hängt es? → Dativ: an der Wand."],
+ ["fx","Meine Eltern ziehen nächstes Jahr in der Stadt.","der","die","ziehen: Wohin? → Akkusativ: in die Stadt."],
+ ["fx","Ich arbeite gern in einen kleinen Team.","einen","einem","Wo arbeite ich? → Dativ: das Team → in einem kleinen Team."],
+ ["fx","Stell die Blumen bitte auf dem Balkon.","dem","den","stellen: Wohin? → Akkusativ: auf den Balkon."],
+ ["fx","Er sitzt jeden Abend vor den Computer.","den","dem","sitzen: Wo? → Dativ: vor dem Computer."],
+ ["fx","In die nahen Zukunft möchte ich mehr lesen.","die","der","Wann? → Dativ: in der nahen Zukunft."]
+ ]},
+{id:"praepfest",n:"Präpositionen mit festem Kasus: mit, für, nach",st:"aktiv",seen:"",ord:1,
+ mine:[],
+ rule:`<p>Hier gibt es keine Frage nach wo oder wohin. <b>Die Präposition entscheidet immer allein.</b></p><div class="cols">${box("var(--dat)","Immer Dativ","<b>aus, bei, mit, nach, seit, von, zu, gegenüber</b><br>mit <b>dem</b> Team, nach <b>der</b> Pause, seit ein<b>em</b> Jahr<br>kurz: beim, vom, zum, zur")}${box("var(--akk)","Immer Akkusativ","<b>durch, für, gegen, ohne, um</b><br>für <b>den</b> Kurs, ohne <b>die</b> Kollegin, um <b>den</b> Tisch<br>Merkwort: <b>FUDGO</b>")}</div>${tab("So ändert sich der Artikel",[[NOM,"der","die","das","die"],[AKK,"<mark>den</mark>","die","das","die"],[DAT,"<mark>dem</mark>","<mark>der</mark>","<mark>dem</mark>","<mark>den</mark> + -n"]])}${tip("Tipp: Im Akkusativ ändert sich nur der (→ den). die und das bleiben gleich. Im Dativ ändert sich alles.")}`,
+ it:[
+ NACH("mit",ID,"mit steht immer mit Dativ: mit dem Team."),
+ NACH("für",IA,"für steht immer mit Akkusativ: für den Kurs."),
+ NACH("seit",ID,"seit steht immer mit Dativ: seit einem Jahr."),
+ NACH("ohne",IA,"ohne steht immer mit Akkusativ: ohne den Newsletter."),
+ NACH("bei",ID,"bei steht immer mit Dativ: bei der Arbeit."),
+ NACH("durch",IA,"durch steht immer mit Akkusativ: durch den Park."),
+ M("Nach ___ Kurs gehe ich direkt nach Hause. (der Kurs)","dem","den","der","nach steht immer mit Dativ: nach dem Kurs."),
+ M("Das Geschenk ist für ___ Chef. (der Chef)","den","dem","der","für steht immer mit Akkusativ: für den Chef."),
+ M("Ich fahre mit ___ Fahrrad zur Arbeit. (das Fahrrad)","dem","das","den","mit steht immer mit Dativ: mit dem Fahrrad."),
+ M("Ohne ___ Newsletter erreichen wir weniger Kunden. (der Newsletter)","den","dem","der","ohne steht immer mit Akkusativ: ohne den Newsletter."),
+ M("Sie hat sich bei ___ Firma in Hamburg beworben. (eine Firma)","einer","eine","einem","bei steht immer mit Dativ: bei einer Firma."),
+ M("Wir spazieren durch ___ Park. (der Park)","den","dem","der","durch steht immer mit Akkusativ: durch den Park."),
+ M("Sie kommt gerade aus ___ Büro. (das Büro)","dem","das","den","aus steht immer mit Dativ: aus dem Büro."),
+ M("Ich habe nichts gegen ___ Vorschlag. (der Vorschlag)","den","dem","der","gegen steht immer mit Akkusativ: gegen den Vorschlag."),
+ M("Nach ___ Prüfung feiern wir. (die Prüfung)","der","die","den","nach steht immer mit Dativ: nach der Prüfung."),
+ M("Um ___ Tisch stehen sechs Stühle. (der Tisch)","den","dem","der","um steht immer mit Akkusativ: um den Tisch."),
+ M("Das ist eine Nachricht von ___ Vermieterin. (die Vermieterin)","der","die","dem","von steht immer mit Dativ: von der Vermieterin."),
+ M("Zu ___ Meeting kommen zehn Personen. (das Meeting)","dem","das","den","zu steht immer mit Dativ: zu dem (zum) Meeting."),
+ M("Gegenüber ___ Bahnhof gibt es ein Café. (der Bahnhof)","dem","den","der","gegenüber steht immer mit Dativ: gegenüber dem Bahnhof."),
+ ["tp","Seit ___ Umzug wohnt sie in Hamburg. (der Umzug)",["dem"],"seit steht immer mit Dativ: seit dem Umzug."],
+ ["tp","Für ___ Prüfung lerne ich jeden Tag. (die Prüfung)",["die"],"für steht immer mit Akkusativ: für die Prüfung."],
+ ["tp","Das Team arbeitet seit ___ Jahr mit KI. (ein Jahr)",["einem"],"seit steht immer mit Dativ: das Jahr → seit einem Jahr."],
+ ["tp","Ich war gestern mit ___ Freundin essen. (meine Freundin)",["meiner"],"mit steht immer mit Dativ: mit meiner Freundin."],
+ ["tp","Ohne ___ Hilfe hätte ich das nicht geschafft. (deine Hilfe)",["deine"],"ohne steht immer mit Akkusativ: ohne deine Hilfe."],
+ ["tp","Nach ___ Ferien beginnt der neue Kurs. (Plural: die Ferien)",["den"],"nach steht immer mit Dativ. Plural: nach den Ferien."],
+ ["tp","Sie telefoniert oft mit ___ Kunden. (Plural: ihre Kunden)",["ihren"],"mit steht immer mit Dativ. Plural: mit ihren Kunden."],
+ ["tp","Durch ___ Weiterbildung habe ich viel gelernt. (die Weiterbildung)",["die"],"durch steht immer mit Akkusativ: durch die Weiterbildung."],
+ ["tp","Er ist gegen ___ Baum gefahren. (ein Baum)",["einen"],"gegen steht immer mit Akkusativ: gegen einen Baum."],
+ ["tp","Aus ___ Grund habe ich gekündigt. (dieser Grund)",["diesem"],"aus steht immer mit Dativ: aus diesem Grund. Gut für den Aufsatz."],
+ ["tp","Bei ___ Wetter bleibe ich lieber zu Hause. (dieses Wetter)",["diesem"],"bei steht immer mit Dativ: bei diesem Wetter."],
+ ["tp","Zu ___ Geburtstag bekommt sie ein Fahrrad. (ihr Geburtstag)",["ihrem"],"zu steht immer mit Dativ: zu ihrem Geburtstag."],
+ ["fx","Mit die Kollegen verstehe ich mich gut.","die","den","mit steht immer mit Dativ. Plural: mit den Kollegen."],
+ ["fx","Im Januar beginne ich mit einen neuen Kurs.","einen","einem","mit steht immer mit Dativ: mit einem neuen Kurs."],
+ ["fx","Nach den Kurs gehe ich einkaufen.","den","dem","nach steht immer mit Dativ: nach dem Kurs."],
+ ["fx","Das Paket ist für meinem Nachbarn.","meinem","meinen","für steht immer mit Akkusativ: für meinen Nachbarn."],
+ ["fx","Seit der Umzug habe ich mehr Platz.","der","dem","seit steht immer mit Dativ: der Umzug → seit dem Umzug."],
+ ["fx","Ohne dem Auto komme ich nicht zur Arbeit.","dem","das","ohne steht immer mit Akkusativ: ohne das Auto."],
+ ["fx","Ich wohne zurzeit bei meine Schwester.","meine","meiner","bei steht immer mit Dativ: bei meiner Schwester."],
+ ["fx","Wir gehen jeden Sonntag durch dem Wald.","dem","den","durch steht immer mit Akkusativ: durch den Wald."],
+ ["fx","Mein Kollege kommt aus die Schweiz.","die","der","aus steht immer mit Dativ: aus der Schweiz."],
+ ["fx","Das ist ein gutes Argument gegen dem Plan.","dem","den","gegen steht immer mit Akkusativ: gegen den Plan."]
+ ]},
+{id:"verbpraep",n:"Verben mit Präpositionen: warten auf, teilnehmen an",st:"aktiv",seen:"",ord:1,
+ mine:[],
+ rule:`<p>Hier entscheidet <b>das Verb</b>: Es bestimmt die Präposition und den Kasus. Lern immer alle drei Teile zusammen.</p>${bar(["#warten","!auf","+ Akkusativ","Ich warte auf den Bus."])}${bar(["#teilnehmen","!an","+ Dativ","Ich nehme an dem Kurs teil."])}<div class="cols">${box("var(--akk)","auf, über, um, für + Akkusativ","<b>auf:</b> warten, sich freuen (Zukunft), achten, verzichten, sich verlassen, sich konzentrieren, sich beziehen<br><b>über:</b> sprechen, diskutieren, nachdenken, sich ärgern, sich freuen (schon da)<br><b>um:</b> sich kümmern, bitten, sich bewerben, es geht<br><b>für:</b> sich interessieren, sich entscheiden, danken")}${box("var(--dat)","von, mit, zu, aus, unter + Dativ","<b>von:</b> abhängen, träumen, handeln<br><b>mit:</b> aufhören, beginnen, sich beschäftigen<br><b>zu:</b> gehören, führen, beitragen<br><b>aus:</b> bestehen<br><b>unter:</b> leiden")}</div><div class="cols">${box("var(--akk)","an + Akkusativ","denken, sich erinnern, sich gewöhnen, glauben<br>Ich denke an <b>den</b> Urlaub.")}${box("var(--dat)","an + Dativ","teilnehmen, arbeiten, zweifeln, liegen<br>Ich arbeite an <b>dem</b> Projekt.")}</div>${tip("Wo oder wohin hilft hier nicht. Faustregel: auf und über stehen nach Verben fast immer mit Akkusativ. Ausnahmen: beruhen auf und bestehen auf + Dativ. Nur an musst du pro Verb lernen.")}`,
+ it:[
+ M("Ich warte ___ den Bus.","auf","für","an","warten auf + Akkusativ."),
+ M("Sie interessiert sich ___ moderne Kunst.","für","an","über","sich interessieren für + Akkusativ."),
+ M("Er nimmt ___ einem Deutschkurs teil.","an","in","bei","teilnehmen an + Dativ."),
+ M("Alles hängt ___ Wetter ab.","vom","am","beim","abhängen von + Dativ: vom (von dem) Wetter."),
+ M("Ich freue mich schon ___ das Wochenende. (es kommt noch)","auf","über","an","Zukunft: sich freuen auf + Akkusativ."),
+ M("Sie freut sich ___ das Geschenk. (sie hat es schon)","über","auf","an","Es ist schon da: sich freuen über + Akkusativ."),
+ M("Ich erinnere mich gut ___ meinen ersten Arbeitstag.","an","auf","über","sich erinnern an + Akkusativ."),
+ M("Er kümmert sich ___ seine Eltern.","um","für","über","sich kümmern um + Akkusativ."),
+ M("Viele Menschen leiden ___ Stress.","unter","über","durch","leiden unter + Dativ. Bei Krankheiten: leiden an."),
+ M("Sie hat sich ___ den neuen Job entschieden.","für","auf","zu","sich entscheiden für + Akkusativ."),
+ M("Der Roman handelt ___ einer jungen Ärztin.","von","über","um","handeln von + Dativ."),
+ M("Wir haben uns ___ einen Termin geeinigt.","auf","über","für","sich einigen auf + Akkusativ (das Ergebnis)."),
+ M("Sie denkt oft an ___ Urlaub. (der Urlaub)","den","dem","der","denken an + Akkusativ: an den Urlaub."),
+ M("Alle nehmen an ___ Meeting teil. (das Meeting)","dem","das","den","teilnehmen an + Dativ: an dem Meeting."),
+ M("Ich warte seit Tagen auf ___ Anruf. (ein Anruf)","einen","einem","ein","warten auf + Akkusativ: auf einen Anruf."),
+ M("Sie arbeitet an ___ neuen Konzept. (ein Konzept)","einem","ein","einen","arbeiten an + Dativ: an einem neuen Konzept."),
+ M("Wir diskutieren über ___ Vorschlag. (der Vorschlag)","den","dem","der","diskutieren über + Akkusativ: über den Vorschlag."),
+ M("Er leidet unter ___ Lärm. (der Lärm)","dem","den","der","leiden unter + Dativ: unter dem Lärm."),
+ M("Ich kann mich auf ___ Team verlassen. (mein Team)","mein","meinem","meinen","sich verlassen auf + Akkusativ: das Team → auf mein Team."),
+ M("Ich zweifle an ___ Erfolg des Projekts. (der Erfolg)","dem","den","der","zweifeln an + Dativ: an dem (am) Erfolg."),
+ M("Ich habe mich über ___ Fehler geärgert. (der Fehler)","den","dem","der","sich ärgern über + Akkusativ: über den Fehler."),
+ M("Der Erfolg beruht auf ___ guten Planung. (eine Planung)","einer","eine","einem","Ausnahme: beruhen auf + Dativ: auf einer guten Planung."),
+ ["tp","Achte bitte ___ die Kommas.",["auf"],"achten auf + Akkusativ."],
+ ["tp","Dieses Jahr verzichten wir ___ Geschenke.",["auf"],"verzichten auf + Akkusativ."],
+ ["tp","Sie hat mich ___ Hilfe gebeten.",["um"],"bitten um + Akkusativ: jemanden um etwas bitten."],
+ ["tp","Ich danke Ihnen ___ Ihre Unterstützung.",["für"],"danken für + Akkusativ: jemandem für etwas danken."],
+ ["tp","Viele Menschen träumen ___ einem eigenen Haus.",["von"],"träumen von + Dativ."],
+ ["tp","Unser Team besteht ___ fünf Personen.",["aus"],"bestehen aus + Dativ."],
+ ["tp","Die Zahlen beziehen sich ___ das letzte Jahr.",["auf"],"sich beziehen auf + Akkusativ. Gut für Texte und Vorträge."],
+ ["tp","Er hat endlich ___ dem Rauchen aufgehört.",["mit"],"aufhören mit + Dativ."],
+ ["tp","In dem Text geht es ___ die Zukunft der Arbeit.",["um"],"es geht um + Akkusativ. Gut für die Einleitung."],
+ ["tp","KI gehört ___ den wichtigsten Themen unserer Zeit.",["zu"],"gehören zu + Dativ (eins von mehreren)."],
+ ["tp","Viele Kollegen nehmen an ___ Kursen teil. (Plural: die Kurse)",["den"],"teilnehmen an + Dativ. Plural: an den Kursen."],
+ ["tp","Er hat sich an ___ neuen Rhythmus gewöhnt. (der Rhythmus)",["den"],"sich gewöhnen an + Akkusativ: an den neuen Rhythmus."],
+ ["tp","Sie konzentriert sich auf ___ Arbeit. (ihre Arbeit)",["ihre"],"sich konzentrieren auf + Akkusativ: auf ihre Arbeit."],
+ ["tp","Die Entscheidung hängt von ___ Kosten ab. (Plural: die Kosten)",["den"],"abhängen von + Dativ. Plural: von den Kosten."],
+ ["tp","Ich habe lange über ___ Vorschlag nachgedacht. (dein Vorschlag)",["deinen"],"nachdenken über + Akkusativ: über deinen Vorschlag."],
+ ["fx","Ich freue mich auf dem neuen Kurs.","dem","den","sich freuen auf + Akkusativ: auf den neuen Kurs."],
+ ["fx","Ich möchte an den Kurs teilnehmen.","den","dem","teilnehmen an + Dativ: an dem Kurs."],
+ ["fx","Das hängt von das Budget ab.","das","dem","abhängen von + Dativ: von dem Budget, kurz: vom Budget."],
+ ["fx","Wir warten noch für eine Antwort.","für","auf","warten auf + Akkusativ: auf eine Antwort."],
+ ["fx","Ich interessiere mich an diese Stelle.","an","für","sich interessieren für + Akkusativ: für diese Stelle."],
+ ["fx","Er kümmert sich für die Kinder.","für","um","sich kümmern um + Akkusativ: um die Kinder."],
+ ["fx","Sie hat sich schnell an der Stadt gewöhnt.","der","die","sich gewöhnen an + Akkusativ: an die Stadt."],
+ ["fx","Wir haben lange über dem Problem gesprochen.","dem","das","sprechen über + Akkusativ: über das Problem."],
+ M("Der Erfolg ist ___ gute Vorbereitung zurückzuführen.","auf","an","in","Wie in Sprachbausteine: zurückführen auf + Akkusativ."),
+ M("Viele Studierende sind ___ Nebenjobs angewiesen.","auf","an","für","Wie in Sprachbausteine: angewiesen sein auf + Akkusativ."),
+ M("Die Firma legt großen Wert ___ Teamarbeit.","auf","an","für","Wie in Sprachbausteine: Wert legen auf + Akkusativ."),
+ M("Weiterbildung trägt ___ beruflichen Erfolg bei.","zum","am","im","Wie in Sprachbausteine: beitragen zu + Dativ: zum Erfolg.")
+ ]});
+const VX=T.find(t=>t.id==="verben");VX.ord=1;VX.n="Verben mit Dativ oder Akkusativ: helfen, fragen";
+VX.it=[
+ VERB("helfen",WM,"helfen + Dativ: Ich helfe dir."),
+ VERB("fragen",WN,"fragen + Akkusativ: Ich frage dich."),
+ VERB("danken",WM,"danken + Dativ: Ich danke dir."),
+ VERB("anrufen",WN,"anrufen + Akkusativ: Ich rufe dich an."),
+ VERB("zuhören",WM,"zuhören + Dativ: Ich höre dir zu."),
+ VERB("unterstützen",WN,"unterstützen + Akkusativ: Ich unterstütze dich. Aber: Ich helfe dir."),
+ VERB("gratulieren",WM,"gratulieren + Dativ: Ich gratuliere dir."),
+ ...VX.it,
+ M("Ich gratuliere ___ Kollegin zum Geburtstag. (die Kollegin)","der","die","den","gratulieren + Dativ: der Kollegin."),
+ M("Der Lehrer lobt ___ Schülerin. (die Schülerin)","die","der","den","loben + Akkusativ: die Schülerin."),
+ M("Hör ___ bitte zu! (ich)","mir","mich","ich","zuhören + Dativ: Hör mir zu!"),
+ M("Können Sie ___ bitte kurz informieren? (ich)","mich","mir","ich","informieren + Akkusativ: Informieren Sie mich."),
+ M("Das neue Büro gefällt ___ Mitarbeitern gut. (Plural: die Mitarbeiter)","den","die","der","gefallen + Dativ. Plural: den Mitarbeitern."),
+ M("Plastik schadet ___ Umwelt. (die Umwelt)","der","die","den","schaden + Dativ: der Umwelt."),
+ M("Wir unterstützen ___ neuen Kollegen. (der Kollege)","den","dem","der","unterstützen + Akkusativ: den neuen Kollegen."),
+ M("Wir haben ___ Nachbarn zum Essen eingeladen. (Plural: die Nachbarn)","die","den","der","einladen + Akkusativ. Plural: die Nachbarn."),
+ ["tp","Ich danke ___ für die schnelle Antwort. (du)",["dir"],"danken + Dativ: Ich danke dir."],
+ ["tp","Ich treffe ___ heute um acht. (er)",["ihn"],"treffen + Akkusativ: Ich treffe ihn."],
+ ["tp","Hast du ___ schon gratuliert? (er)",["ihm"],"gratulieren + Dativ: Ich gratuliere ihm."],
+ ["tp","Meine Schwester ist krank. Ich besuche ___ morgen. (sie)",["sie"],"besuchen + Akkusativ: Ich besuche sie."],
+ ["tp","Meine Schwester ist krank. Ich helfe ___ im Haushalt. (sie)",["ihr"],"helfen + Dativ: Ich helfe ihr."],
+ ["tp","Er widerspricht ___ Chef nie. (sein Chef)",["seinem"],"widersprechen + Dativ: seinem Chef."],
+ ["tp","Der Hund folgt ___ Kind durch den Park. (das Kind)",["dem"],"folgen + Dativ: dem Kind."],
+ ["tp","Bitte erklären Sie ___ Kunden das Angebot. (Plural: die Kunden)",["den"],"Wem? Dativ Plural: den Kunden. Was? Akkusativ: das Angebot."],
+ ["fx","Ich danke Sie für Ihre Hilfe.","Sie","Ihnen","danken + Dativ: Ich danke Ihnen."],
+ ["fx","Kannst du mich bitte zuhören?","mich","mir","zuhören + Dativ: Hör mir zu."],
+ ["fx","Ich habe meinem Chef gefragt.","meinem","meinen","fragen + Akkusativ: Ich habe meinen Chef gefragt."],
+ ["fx","Der Kollege hat mich sofort geholfen.","mich","mir","helfen + Dativ: Er hat mir geholfen."],
+ ["fx","Ich möchte dir etwas fragen.","dir","dich","fragen + Akkusativ: Ich möchte dich etwas fragen."],
+ ["fx","Die blaue Jacke steht dich gut.","dich","dir","Etwas steht jemandem: stehen + Dativ: Sie steht dir gut."]
+];
+/* Die alte Sammelmappe bleibt für die Fehler vom Dezember, die keiner einzelnen Regel zugeordnet sind */
+T.push({id:"kasus",n:"Dativ oder Akkusativ, noch nicht nach Regel sortiert",st:"aktiv",seen:"",mine:[],rule:"",it:[],hub:["wechsel","verbpraep","praepfest","verben"]});
+/* Merkhilfen: eigener Kasten vor der Regel, Kurzform nach einem Fehler. k = Kurzform, h = Erklärung, tu = kleine Übung, b = Bild */
+const KATZE=`<svg viewBox="0 0 300 96" role="img" aria-label="Links springt eine Katze auf dem Weg in den Karton, rechts sitzt sie im Karton"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M88 52v34h46V52" stroke="currentColor"/><path d="M50 30q28-26 55 8m1-12v13l-13-1" stroke="var(--tA)"/><path d="M212 52v34h52V52" stroke="currentColor"/></g><g fill="var(--tA)"><ellipse cx="29" cy="62" rx="21" ry="12"/><circle cx="47" cy="48" r="11"/><path d="m38 42 1-13 8 8zm18 0-1-13-8 8zM12 60Q-2 48 8 34l5 3q-6 10 5 18zM17 68h6v16h-6zM35 68h6v16h-6z"/></g><g fill="var(--tD)"><circle cx="238" cy="42" r="15"/><path d="m225 35 1-18 11 11zm26 0-1-18-11 11zM217 82q0-28 21-28t21 28z"/></g></svg>`;
+const TIPP={
+wechsel:{k:"Katze und Karton: schon da = Dativ, auf dem Weg dorthin = Akkusativ.",b:KATZE,h:`Denk an eine <b>Katze und einen Karton</b>. Sie ist auf dem Weg hinein: <b class="tA">in den Karton</b> (Akkusativ). Sie ist schon <b>da</b>: <b class="tD">im Karton</b> (<b>Da</b>tiv).`,tu:"Schau dich um und sag zwei Sätze: Mein Handy liegt auf … Ich lege mein Handy auf …"},
+verbpraep:{k:"Lern drei Teile als einen Satz über dich: Ich warte auf den Bus.",h:"Lern nie nur das Verb. Lern <b>einen kurzen Satz, der für dich stimmt</b>: Ich warte auf <b>den</b> Anruf. Ich arbeite an <b>dem</b> Projekt. Der Artikel im Satz merkt sich den Kasus für dich. Nimm deshalb ein Nomen mit <b>der</b>, dort hörst du den Unterschied.",tu:"Such dir 3 Verben aus der Regel aus und sag zu jedem einen wahren Satz über deine Woche."},
+praepfest:{k:"Akkusativ = FUDGO (für, um, durch, gegen, ohne). Dativ = das Lied zum Donauwalzer.",h:`<b class="tA">FUDGO = Akkusativ:</b> <b>f</b>ür, <b>u</b>m, <b>d</b>urch, <b>g</b>egen, <b>o</b>hne.<br><b class="tD">Donauwalzer = Dativ:</b> Sing zum Anfang von „An der schönen blauen Donau“: aus, bei, mit, nach, seit, von, zu. Dazu noch gegenüber.<br><b>Zuerst die Präposition ansehen!</b> „zum Arzt“ antwortet auf wohin und ist trotzdem Dativ. „um den Tisch“ antwortet auf wo und ist trotzdem Akkusativ. Wo oder wohin fragst du nur bei den neun Wechselpräpositionen.`,tu:"Sag pro Präposition einen Mini-Satz auf: für den Chef, ohne den Hund, mit dem Bus, nach dem Kurs."},
+verben:{k:"Bekommt die Person etwas (Hilfe, Dank, Antwort)? Dann oft Dativ.",h:"Viele Dativ-Verben haben ein <b>Geschenk</b> im Verb: helfen = Hilfe geben, danken = Dank geben, antworten = eine Antwort geben, gratulieren = Glückwünsche geben. Die Person bekommt es, also <b>wem?</b> Das klappt nicht immer: <b>fragen, anrufen und unterstützen</b> haben Akkusativ. Lern diese drei extra.",tu:"Sag es schnell hintereinander: Ich frage dich. Ich helfe dir. Ich rufe dich an. Ich danke dir."},
+adjektive:{k:"dem, der (Dativ), des, den: Danach ist das Adjektiv immer -en.",h:"Ein Wort im Satz muss das Signal zeigen, <b>nie beide</b>. Stell dir einen Staffelstab vor: Hat der Artikel ihn (d<b>em</b>, ein<b>em</b>, ein<b>er</b>), ist das Adjektiv entspannt: <b>-en</b>. Hat der Artikel nichts (ein), trägt ihn das Adjektiv: ein gut<b>es</b> Team.",tu:"Lern einen Satz als Muster: mit einem guten Freund und einer guten Freundin in einem kleinen Café."},
+genus:{k:"Stell dir jedes Nomen in seiner Farbe vor: der blau, die rot, das grün.",h:`Lern das Nomen als <b>Bild in Farbe</b>: ein <b class="m">blauer</b> Vertrag, eine <b class="f">rote</b> Wohnung, ein <b class="n">grünes</b> Problem. Je verrückter das Bild, desto besser bleibt es. Für die-Wörter gibt es ein Reimwort: <b>Heit-ung-keit, schaft-tät-ion</b>.`,tu:"Nimm 3 neue Nomen von heute und stell dir jedes 5 Sekunden lang in seiner Farbe vor."},
+nebensatz:{k:"weil, dass, ob, wenn geben dem Verb einen Kick: Es fliegt ans Ende.",h:"Stell dir vor, <b>weil, dass, ob, wenn, obwohl</b> geben dem Verb einen Kick und es fliegt ans Ende. <b>denn</b> kickt nicht. Beim Sprechen: Mach vor dem letzten Wort eine kleine Pause, dann vergisst du das Verb nicht: …, weil ich heute keine Zeit … <b>habe</b>.",tu:"Sag 3 Gründe laut: Ich lerne Deutsch, weil …"},
+verbform:{k:"ge- gibt es meistens nur, wenn die Betonung ganz vorn liegt.",h:"Sag das Verb laut. Betonung ganz vorn: mit ge-: <b>KAU</b>fen, <b>ge</b>kauft; <b>AUF</b>bauen, auf<b>ge</b>baut. Betonung weiter hinten: ohne ge-: be<b>ZAH</b>len, bezahlt; telefo<b>NIE</b>ren, telefoniert.",tu:"Klopf bei der Betonung auf den Tisch: bestellen, abholen, erklären, studieren, einkaufen."},
+position2:{k:"ADUSO = Position 0. Nach allen anderen Wörtern kommt sofort das Verb.",h:"<b>ADUSO</b> = <b>a</b>ber, <b>d</b>enn, <b>u</b>nd, <b>s</b>ondern, <b>o</b>der. Nur diese fünf zählen nicht mit. Nach deshalb, dann und trotzdem kommt sofort das Verb. Zähl mit den Fingern: Daumen = Position 1, Zeigefinger = Verb.",tu:"Lern drei fertige Anfänge: Deshalb ist es … Dann habe ich … Trotzdem möchte ich …"},
+reflexiv:{k:"Ich wasche mich. Ich wasche mir die Hände.",h:"Merk dir nur dieses Paar: Ich wasche <b>mich</b>. Ich wasche <b>mir</b> <u>die Hände</u>. Kommt noch ein Objekt dazu, wird aus mich <b>mir</b> und aus dich <b>dir</b>. Bei sich, uns und euch ändert sich nichts.",tu:"Erzähl deinen Morgen: Ich dusche mich. Ich putze mir … Ich ziehe mir … an."},
+komma:{k:"Such zu + Infinitiv und geh zurück bis zum Anfang der Gruppe.",h:"Such zuerst <b>zu + Infinitiv</b>. Geh dann rückwärts bis zum Anfang der Gruppe. Dort steht das Komma, oft genau da, wo du beim Vorlesen eine Pause machst. Bei <b>um, ohne, statt</b> ist es einfach: Das Komma steht direkt davor.",tu:"Lies deinen letzten Text laut und klopf bei jedem Komma."},
+kongruenz:{k:"Ersetz das Subjekt durch er, sie, es oder sie (Plural).",h:"Ersetz das lange Subjekt durch ein kurzes Wort. Das Unternehmen aus Berlin = <b>es</b>, also bietet. Die Mitarbeiter im Team = <b>sie</b>, also bieten. Danach hörst du die richtige Form von selbst."},
+wortpaare:{k:"Wer etwas macht, bekommt -te: legte, stellte, steigerte, senkte.",h:"Die Verben, bei denen <b>jemand etwas macht</b>, sind regelmäßig: leg<b>te</b>, stell<b>te</b>, steiger<b>te</b>, senk<b>te</b>. Die Verben, bei denen es <b>einfach so ist oder passiert</b>, sind unregelmäßig: lag, stand, stieg, sank.",tu:"Sag das Paar: Ich stellte die Tasse hin. Die Tasse stand da."},
+genitiv:{k:"wegen des Wetters: ein Muster für alle.",h:"Lern ein Muster und tausch nur die Präposition: <b>wegen des Wetters, trotz des Wetters, während des Kurses</b>. Für die-Wörter: <b>wegen der Arbeit</b>.",tu:"Sag wegen, trotz und während je einmal mit: der Regen, die Prüfung."},
+"als-wenn":{k:"Das eine Mal: als. Jedes Mal: wenn.",h:"Merkspruch: <b>Das eine Mal: als. Jedes Mal: wenn.</b> Er gilt für die Vergangenheit. Passt „jedes Mal“ in den Satz, nimmst du wenn.",tu:"Sag je einen Satz: Als ich nach Deutschland kam, … Immer wenn ich Zug fahre, …"},
+irrverben:{k:"Sing die Vokale der Gruppe: ei, ie, ie. i, a, u.",h:"Lern keine Liste von A bis Z. Nimm <b>eine Klanggruppe</b> und sprich sie im Rhythmus: bleiben, blieb, geblieben. schreiben, schrieb, geschrieben. steigen, stieg, gestiegen. Der Klang zieht das nächste Verb mit.",tu:"Klatsch dazu: finden, fand, gefunden. singen, sang, gesungen. trinken, trank, getrunken."},
+konnektoren:{k:"Such zuerst das Verb: am Ende, sofort oder nach dem Subjekt?",h:"Entscheide nicht nach der Bedeutung. <b>Such zuerst das Verb</b> im Satz nach der Lücke. Ganz am Ende: weil, obwohl, sodass. Sofort danach: deshalb, trotzdem, dennoch. Nach dem Subjekt: ADUSO (aber, denn, und, sondern, oder), auch doch.",tu:"Merk dir das Trio: obwohl es regnet. Trotzdem gehe ich. Trotz des Regens."},
+modal:{k:"soll = die anderen sagen es. will = die Person will, dass du es glaubst.",h:"Er <b>soll</b> reich sein: Die anderen sagen es. Er <b>will</b> nichts gesehen haben: Er <b>will</b>, dass du ihm glaubst."}
+};
+T.forEach(t=>t.tipp=TIPP[t.id]);
+const KN={vf:"Schreib die Formen für er, sie oder es.",mc:"Wähl die richtige Lösung.",tp:"Schreib das fehlende Wort.",fx:"Ein Wort ist falsch. Tipp es an und korrigiere es.",or:"Bau den Satz: Tipp die Teile in der richtigen Reihenfolge an.",co:"Setz die Kommas: Tipp auf das Wort vor dem Komma. Manchmal braucht der Satz keins."};
+const N=10,IV=[1,3,7,16,30];
+const $=i=>document.getElementById(i),app=$("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"});
+const plus=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+const TM={},IT={};
+const addItem=(t,a)=>{const key=a[0]==="vf"?a[1]:a[0]==="or"?a[1].join(" "):a[1]+(a[0]==="mc"?a[2].join("|"):"");const id=t.id+"-"+hash(a[0]+key);if(!IT[id]){IT[id]={id,t:t.id,a,o:t.ids.length};t.ids.push(id)}};
+T.forEach(t=>{t.ids=[];TM[t.id]=t;t.it.forEach(a=>addItem(t,a))});
+
+/* Lernstand: progress/<thema> {items:{id:{n,ok,lv,due}},days:{datum:{n,e}}} */
+let P={},FOC=null,db=null,ready=false,dbMsg="",R=null,dirty=new Set(),mq=[],saving=false;
+const pr=t=>P[t]||(P[t]={items:{},days:{}});
+/* Echte Fehler außerhalb dieses Trainers trägt Claude ein: topics/<id>.real = {"JJJJ-MM-TT-quelle":{n:Fehler}}, Quelle schreiben|sprechen|buch|test|trainer. n:0 = geprüft, kein Fehler.
+   Rang = Kosten in der Prüfung (1–3) × Häufigkeit; freie Texte zählen am meisten, alte Fehler verlieren alle 14 Tage die Hälfte. */
+const COST={kasus:3,wechsel:3,praepfest:3,verbpraep:3,adjektive:3,genus:3,nebensatz:3,position2:3,verbform:3,kongruenz:3,konnektoren:3,verben:2,reflexiv:2,komma:2,wortpaare:2,genitiv:2,"als-wenn":2,irrverben:2,passiv:2,modal:1,trennbar:1};
+const SRC={schreiben:[1,"beim Schreiben"],sprechen:[1,"beim Sprechen"],test:[.7,"im Test"],buch:[.7,"im Buch"],trainer:[.5,"im Wortschatztrainer"]};
+const real=t=>Object.entries(t.real||{}).map(([k,v])=>({d:k.slice(0,10),k:k.slice(11),n:+(v&&v.n)||0})).filter(x=>SRC[x.k]&&/^\d{4}-\d\d-\d\d$/.test(x.d)).sort((a,b)=>a.d<b.d?-1:1);
+const ago=d=>Math.max(0,(Date.parse(today())-Date.parse(d))/864e5);
+/* Stand eines Themas: c = saubere Trainingstage seit dem letzten echten Fehler (max. 2), own = fehlerfreie eigene Texte, seit das Training sauber ist (max. 2), back = war sauber und kam zurück */
+function stand(t){const re=real(t),dy=pr(t.id).days,ev=[...re.filter(x=>x.n).map(x=>[x.d,1]),...Object.keys(dy).map(d=>[d,0])].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]);
+  let c=0,back=false,from="",seit="",er=[];const hit=d=>{if(c>=2)back=true;c=0;from=d;seit="";er=[]};
+  for(const [d,r] of ev){if(r){hit(d);continue}if(d===from)continue;const x=dy[d];
+    if(c>=2){for(let i=0;i<x.e;i++)er.push(d);er=er.filter(y=>(Date.parse(d)-Date.parse(y))/864e5<=14);if(er.length>1)hit(d)}
+    else if(x.e>1)c=0;else if(x.n>=8&&++c===2)seit=d}
+  if(c>=2)back=false;
+  return {c:Math.min(2,c),back,own:Math.min(2,re.filter(x=>!x.n&&seit&&x.d>=seit&&(x.k==="schreiben"||x.k==="sprechen")).length),often:new Set(re.filter(x=>x.n).map(x=>x.d+x.k)).size>1}}
+const days2=t=>stand(TM[t]).c;
+const state=t=>{const s=stand(t);if(s.c>=2)return s.own>=2?"gelöst":"im Test";if(s.back||s.often&&t.st!=="gelöst")return "aktiv";if(t.st!=="aktiv"&&real(t).some(x=>x.n))return "beobachten";return t.st};
+function score(t){const s=stand(t);if(s.c>=2)return 0;const h=d=>Math.pow(.5,ago(d)/14);
+  let f=real(t).reduce((a,x)=>a+Math.min(x.n,6)*SRC[x.k][0]*h(x.d),0);for(const [d,x] of Object.entries(pr(t.id).days))f+=.3*Math.min(x.e,6)*h(d);
+  return (COST[t.id]||2)*f*(1-.3*s.c)*(s.back?1.5:1)}
+const TT=T.filter(t=>!t.hub),HUB=TM.kasus.hub.map(i=>TM[i]);
+const ranked=()=>TT.filter(t=>["aktiv","beobachten"].includes(state(t))).map(t=>[score(t),state(t)==="aktiv"?0:1,t]).sort((a,b)=>a[1]-b[1]||b[0]-a[0]).map(x=>x[2]);
+const why=t=>{const m={};real(t).filter(x=>x.n&&ago(x.d)<=42).forEach(x=>m[x.k]=(m[x.k]||0)+x.n);const l=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,n])=>n+"-mal "+SRC[k][1]);
+  return l.length?l.slice(0,2).join(", ")+" · "+["","kostet wenig Punkte","kostet Punkte","kostet viele Punkte"][COST[t.id]||2]:""};
+const clean=t=>stand(t).c>=2;
+const pill=t=>{const s=state(t),x=stand(t);return x.back&&s==="aktiv"?'<span class="pill back">zurückgekommen</span>':s==="aktiv"&&x.often?'<span class="pill">kommt immer wieder</span>':`<span class="pill ${s==="gelöst"?"ok":s==="im Test"?"see":s==="spaeter"?"lt":"w2"}">${{spaeter:"kommt später","im Test":"in Beobachtung",aktiv:"im Training",beobachten:"kam selten vor"}[s]||s}</span>`};
+/* Weg eines Themas: 2 saubere Trainingstage, dann 2 eigene Texte ohne den Fehler */
+const track=t=>{const {c,own}=stand(t),b=(n,l,k)=>`<span class="tk ${k}"><span class="sg"><i class="${n>0?"on":""}"></i><i class="${n>1?"on":""}"></i></span>${l}: ${n}/2</span>`;return `<div class="track">${b(c,"Saubere Tage","a")}${b(own,"Eigene Texte","b")}</div>`};
+const due=t=>t.ids.filter(i=>{const x=pr(t.id).items[i];return x&&x.due<=today()}).length;
+/* Fokus: Claude setzt coach/focus {topics:[Reihenfolge], days:{datum:thema}, until, note}. Es wird immer nur EINE Regel geübt: die vom Tagesplan, sonst die erste, die noch nicht sauber ist. Ohne Fokus gilt die Rangliste. */
+const tagSauber=t=>{const x=pr(t.id).days[today()];return !!x&&x.n>=8&&x.e<=1};
+function focus(){const f=FOC,open=x=>TM[x]&&!TM[x].hub&&!clean(TM[x]);
+  if(f&&Array.isArray(f.topics)&&(!f.until||f.until>=today())){const l=[...new Set(f.topics.flatMap(x=>TM[x]?.hub||[x]))],o=l.filter(open),d=f.days&&f.days[today()];
+    if(o.length||open(d))return {...f,liste:l,id:open(d)&&!(tagSauber(TM[d])&&o.some(x=>!tagSauber(TM[x])))?d:o.find(x=>!tagSauber(TM[x]))||o[0]}}
+  const o=ranked();return {auto:1,liste:[],id:((o.find(t=>!tagSauber(t))||o[0]||TT[0])).id}}
+function pick(ids,n){const td=today();const s=i=>{const t0=TM[IT[i].t],x=pr(t0.id).items[i];return !x?2+(t0.id==="irrverben"||t0.ord?IT[i].o/1e4:0):x.due<=td?(x.lv?1:0):3+(Date.parse(x.due)-Date.parse(td))/864e5};
+  return shuf(ids).map(i=>[s(i),i]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
+/* Gemischt wird nur, was einzeln schon sauber ist */
+const mixT=()=>HUB.filter(clean),pool=tid=>tid==="mix"?mixT().flatMap(t=>t.ids):tid==="check"?TT.filter(clean).flatMap(t=>t.ids):TM[tid].ids;
+const mixPick=(l,n)=>{/* reihum aus jedem Thema */const q=shuf(l).map(t=>pick(t.ids,n)),o=[];for(let i=0;o.length<n&&i<n;i++)for(const x of q)if(x[i]&&o.length<n)o.push(x[i]);return shuf(o)};
+
+/* Aufgaben, die in ein neues Thema umgezogen sind, behalten ihr Ergebnis (alte Id „kasus-…“); das alte Dokument bleibt unverändert */
+function umzug(){const o=P.kasus?.items||{};for(const k in o){const h=k.slice(6),t=HUB.find(t=>IT[t.id+"-"+h]);if(!t)continue;const n=t.id+"-"+h,q=pr(t.id);if(!q.items[n]){q.items[n]={...o[k]};dirty.add(t.id)}}}
+async function flush(){if(!db||!ready||saving)return;saving=true;try{
+  while(dirty.size){const t=[...dirty][0];dirty.delete(t);try{await db.doc("progress/"+t).set({...pr(t),ts:Date.now()})}catch(e){dirty.add(t);throw e}}
+  while(mq.length){const m=mq[0];await db.doc("mistakes/"+m.date+"-"+m.ts+"-"+m.k).set(m);mq.shift()}
+  dbMsg=""}catch(e){dbMsg="Noch nicht gespeichert. Ich versuche es bei der nächsten Aufgabe wieder."}
+  saving=false;const s=$("dbs");if(s)s.textContent=dbMsg}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+
+/* Rangliste für Claude: coach/rang, nur wenn sie sich ändert */
+let rang="",TL=false;
+async function saveRang(){if(!db||!ready||!TL)return;const o=ranked().map(t=>({t:t.id,n:t.n,score:Math.round(score(t)*10)/10,clean:stand(t).c,back:stand(t).back,why:why(t)})),im=TT.filter(clean).map(t=>({t:t.id,own:stand(t).own}));
+  const j=JSON.stringify([today(),o,im]);if(j===rang)return;rang=j;try{await db.doc("coach/rang").set({date:today(),ts:Date.now(),order:o,sauber:im})}catch(e){rang=""}}
+/* ---------- Seiten ---------- */
+const wr=m=>(m[0]?`<span class="w">${esc(m[0])}</span> → `:"")+`<span class="r">${esc(m[1])}</span>`;
+function diff(m){const a=m[0].split(" "),b=m[1].split(" ");if(a.length!==b.length)return wr(m);return a.map((x,i)=>x===b[i]?esc(x):`<s>${esc(x)}</s> <b>${esc(b[i])}</b>`).join(" ")}
+const head=(t,l)=>`<header class="top"><div class="in"><h1>${t}</h1>${l?`<p class="lead">${l}</p>`:""}`;
+const tippBox=t=>t.tipp?`<aside class="mh"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 0-3.6 11.9V17h7.2v-2.1A6.5 6.5 0 0 0 12 3zM9 20h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Merkhilfe</h2>${t.tipp.b||""}<p>${t.tipp.h}</p>${t.tipp.tu?`<p class="tu"><b>Probier es jetzt:</b> ${t.tipp.tu}</p>`:""}</aside>`:"";
+const datum=d=>d.split("-").reverse().slice(0,2).join(".")+".";
+const bsp=t=>{const m=t.mine.find(x=>x[0])||t.mine[0];return m?`<span class="ex">${wr(m)}</span>`:""};
+const wegHTML=()=>`<ol class="weg"><li><b>Im Training</b><span>Du übst eine Regel allein. Ein sauberer Tag heißt: mindestens 8 Aufgaben, höchstens 1 Fehler. Du brauchst 2 saubere Tage.</span></li><li><b>In Beobachtung</b><span>Die Übungen sind sauber. Jetzt zeigt sich in deinen Texten und Monologen, ob die Regel sitzt.</span></li><li><b>Gelöst</b><span>2 eigene Texte oder Monologe ohne diesen Fehler. Erst dann zählt das Thema als gelernt.</span></li><li><b>Zurückgekommen</b><span>Der Fehler taucht wieder auf. Dann beginnt das Training für dieses Thema neu.</span></li></ol>`;
+function home(){
+  const f=focus(),t0=TM[f.id],ex=t0.mine.find(m=>m[0])||t0.mine[0],mx=mixT(),neu=!Object.keys(pr(t0.id).items).length,alt=why(TM.kasus);
+  const card=t=>{const d=due(t);return `<a class="t" href="#${t.id}"><h3>${esc(t.n)}</h3>${bsp(t)}${why(t)?`<div class="why">${why(t)}</div>`:""}<div class="st">${pill(t)}${d?`<span>${d} heute fällig</span>`:""}</div>${state(t)==="spaeter"?"":track(t)}</a>`};
+  const rest=TT.filter(t=>!HUB.includes(t)),by=x=>rest.filter(t=>state(t)===x),rk=ranked().filter(t=>rest.includes(t)),cl=TT.filter(clean);
+  const g=[["Weitere Themen","Nach Wichtigkeit: Oben steht, was oft vorkommt und in der Prüfung viele Punkte kostet.",rk.filter(t=>state(t)==="aktiv")],["In Beobachtung","Im Training sauber. Jetzt zählt, ob es auch in deinen Texten klappt.",by("im Test")],["Kam selten vor","Eine Runde ab und zu reicht.",rk.filter(t=>state(t)==="beobachten")],["Gelöst","Kommt der Fehler zurück, steht das Thema wieder oben.",by("gelöst")],["C1-Grammatik: kommt später","Themen für später.",by("spaeter")]];
+  app.innerHTML=head("Fehler-Fokus")+`
+  <div class="paper"><small>${f.auto?"Dein nächstes Thema":"Deine Regel für heute"}</small>
+  <h2 class="big">${esc(t0.n)}</h2>
+  ${ex?`<p class="note">${ex[0]?diff(ex):`<b>${esc(ex[1])}</b>`}</p>`:""}
+  <div class="row"><a class="btn y" href="#${t0.id}" id="go">${neu?"Regel ansehen und üben":"Weiter üben"}</a>${neu?"":`<button class="btn l" id="go1">Direkt starten: ${N} Aufgaben</button>`}</div>${track(t0)}</div></div></header>
+  <main><p class="status" id="dbs" role="status">${esc(dbMsg)}</p>
+  <section id="pfad"><h2>Dativ und Akkusativ: eine Regel nach der anderen</h2><p class="sub">Jede Runde trainiert nur eine Regel.${f.until?" Fokus bis "+esc(datum(f.until)):""}${alt?` Dazu kommen Kasusfehler, die noch keiner Regel zugeordnet sind (${alt.split(" · ")[0]}).`:""}</p>
+  <ol class="pfad">${HUB.map((t,i)=>`<li class="${t===t0?"now":clean(t)?"fin":""}"><a href="#${t.id}"><span class="nr">${clean(t)?"✓":i+1}</span><span class="tx"><b>${esc(t.n)}</b>${bsp(t)}<span class="st">${pill(t)}${due(t)?`<span>${due(t)} heute fällig</span>`:""}</span></span>${track(t)}</a></li>`).join("")}
+  <li class="${mx.length>1?"now":"zu"}"><div><span class="nr">${mx.length>1?HUB.length+1:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 9V6a4 4 0 0 1 8 0v3M4 9h12v8H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>'}</span><span class="tx"><b>Gemischt wie in der Prüfung</b><span class="ex">${mx.length>1?"Aus: "+mx.map(t=>esc(t.n.split(":")[0])).join(", "):`Öffnet, wenn 2 Regeln allein sauber sind. Jetzt: ${mx.length} von 2.`}</span></span>${mx.length>1?'<button class="btn y" id="mix">Gemischte Runde</button>':""}</div></li></ol></section>
+  <section><h2>Wann ist ein Thema gelernt?</h2>${wegHTML()}</section>
+  ${cl.length?`<section class="auf"><h2>Auffrischen</h2><p class="sub">Aus allem, was schon sauber ist, damit es sauber bleibt.</p><button class="btn p" id="chkr">Auffrischungsrunde starten</button></section>`:""}
+  ${g.filter(x=>x[2].length).map(x=>`<section><h2>${x[0]}</h2><p class="sub">${x[1]}</p><div class="list">${x[2].map(card).join("")}</div></section>`).join("")}
+  <p class="row"><a class="btn" href="${TR}">Deutsch jeden Tag</a><a class="btn" href="${WT}">Wortschatztrainer</a></p></main>`;
+  const on=(i,x)=>{const b=$(i);if(b)b.onclick=()=>start(x)};on("go1",t0.id);on("mix","mix");on("chkr","check");
+  if(location.hash==="#kasus")$("pfad").scrollIntoView()}
+const dran=t=>{const s=stand(t),st=state(t),x=pr(t.id).days[today()];return st==="gelöst"?"Gelöst. Kommt der Fehler in einem Text zurück, beginnt das Training neu.":st==="im Test"?`Das Training ist sauber. Jetzt zählt dein eigener Text: ${s.own} von 2 ohne diesen Fehler.`:tagSauber(t)?`Heute ist ein sauberer Tag.${s.c<2?" Mach morgen weiter: Es zählen 2 verschiedene Tage.":""}`:x&&x.e>1?`Heute ${x.n} Aufgaben, ${x.e} Fehler. Übe ruhig weiter. Morgen ist die nächste Chance auf einen sauberen Tag.`:`Nächster Schritt: ein sauberer Tag, also mindestens 8 Aufgaben mit höchstens 1 Fehler.${x?` Heute bisher: ${x.n} Aufgaben, ${x.e} Fehler.`:""}`};
+function topic(t){
+  app.innerHTML=head(esc(t.n),t.seen?esc(t.seen):"")+`<div class="row" style="margin-top:14px"><button class="btn y" id="go">Runde starten: ${Math.min(N,t.ids.length)} Aufgaben</button><a class="btn d" href="#start">Alle Themen</a></div></div></header>
+  <main><section class="stand"><div class="st">${pill(t)}${why(t)?`<span>${why(t)}</span>`:""}</div>${track(t)}<p>${dran(t)}</p>${state(t)==="im Test"?`<a class="btn p" href="${RM}">Eigenen Text schreiben</a>`:""}</section>
+  ${tippBox(t)}
+  <section><h2>Die Regel</h2><div class="rule">${t.rule}</div></section>
+  ${t.mine.length?`<section><h2>Deine Beispiele</h2><ul class="mine">${t.mine.map(m=>`<li>${wr(m)}${m[2]?`<small>${esc(m[2])}</small>`:""}</li>`).join("")}</ul></section>`:""}
+  <button class="btn p" id="go2">Jetzt üben</button></main>`;
+  $("go").onclick=$("go2").onclick=()=>start(t.id)}
+
+/* ---------- Runde ---------- */
+function start(tid){
+  if(!tid||!TM[tid]&&tid!=="mix"&&tid!=="check")tid=focus().id;
+  const q=tid==="mix"?mixPick(mixT(),N):tid==="check"?mixPick(TT.filter(clean),N):pick(pool(tid),N);if(!q.length)return;
+  R={tid,q,total:q.length,done:0,miss:{},first:{},cur:null};next()}
+function next(){if(!R.q.length)return end();R.cur=null;task(R.q[0]);scrollTo(0,0)}
+const norm=s=>String(s).trim().replace(/\s+/g," ").replace(/[.,!?;:]+$/,"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+/* Hinweis in Klammern am Ende der Aufgabe, z. B. (der Tisch): eigene Marke, Artikel in Farbe */
+const teil=s=>{const m=/^(.*?)\s\(([^()]*)\)$/.exec(s);return m?[m[1],m[2]]:[s,""]},hk=h=>/^Plural: /.test(h)?"pl":({der:"m",die:"f",das:"n"})[h.split(" ")[0]]&&h.includes(" ")?({der:"m",die:"f",das:"n"})[h.split(" ")[0]]:"";
+function zeigRegel(t){const d=document.createElement("dialog");d.innerHTML=`<div class="dh"><h2>${esc(t.n)}</h2><button class="btn" autofocus>Schließen</button></div>${tippBox(t)}<div class="rule">${t.rule}</div>`;document.body.append(d);d.querySelector("button").onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();d.showModal()}
+/* Lösungssatz: nur das entscheidende Wort markieren */
+function loesung(it,right){const a=it.a,m=x=>`<mark>${esc(x)}</mark>`;
+  if(a[0]==="tp"||a[0]==="mc"&&a[1].includes("___")){const s=teil(a[1])[0].split("___");return esc(s[0])+m(a[0]==="tp"?a[2][0]:a[2][a[3]])+esc(s[1])}
+  if(a[0]==="fx")return a[1].split(" ").map((x,i,l)=>i===l.findIndex(y=>y.replace(/[.,!?]/g,"")===a[2])?x.split(a[2]).map(esc).join(m(a[3])):esc(x)).join(" ");
+  return esc(right)}
+const IC={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m6.5 12.5 3.7 3.7 7.3-8"/></svg>',no:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="m8 8 8 8m0-8-8 8"/></svg>'};
+function task(id){
+  const it=IT[id],[k,...a]=it.a,t=TM[it.t];let ans=null;
+  const nf=Object.values(R.first),wdh=!!R.first[id];
+  app.innerHTML=`<header class="rb"><div class="in"><div class="rt"><b>${esc(R.tid==="mix"?"Gemischt":R.tid==="check"?"Auffrischen":t.n)}</b><span class="row"><button class="btn d" id="rg">Regel</button><button class="btn d" id="quit">Beenden</button></span></div>
+  <div class="segs" role="img" aria-label="${nf.length} von ${R.total} Aufgaben beantwortet">${Array.from({length:R.total},(_,i)=>`<i class="${nf[i]||""}"></i>`).join("")}</div><p>${wdh?"Noch einmal: Diese Aufgabe war vorhin falsch.":`Aufgabe ${nf.length+1} von ${R.total}`}</p></div></header>
+  <main class="task"><p class="kind">${KN[k]}</p><div id="body"></div><div class="row" id="act"><button class="btn p" id="chk" disabled>Prüfen</button><button class="btn" id="idk">Weiß ich nicht</button></div><div id="fb" aria-live="polite"></div></main>`;
+  $("rg").onclick=()=>zeigRegel(t);
+  const B=$("body"),C=$("chk");$("quit").onclick=()=>{R=null;route();scrollTo(0,0)};
+  const [satz,tippt]=teil(String(a[0])),hilfe=tippt?`<span class="hint ${hk(tippt)}">${esc(tippt)}</span>`:"";
+  const gap=s=>esc(s).replace("___",'<span class="gap">&nbsp;</span>');
+  let check=null;
+  const done=(ok,given,right)=>{if(ans)return;ans=1;B.querySelectorAll("button,input").forEach(b=>b.disabled=true);$("act").hidden=true;grade(it,ok,given,right,a)};
+  if(k==="mc"){const long=a[1].some(o=>o.length>18);const ord=shuf(a[1].map((_,i)=>i));C.hidden=true;
+    B.innerHTML=`<p class="q">${gap(satz)}${hilfe}</p><div class="opts ${long?"long":""}">${ord.map(i=>`<button data-i="${i}">${esc(a[1][i])}</button>`).join("")}</div>`;
+    const full=o=>satz.includes("___")?satz.replace("___",o):o;
+    const fin=i=>{B.querySelectorAll("[data-i]").forEach(b=>{if(+b.dataset.i===a[2])b.classList.add("good");else if(+b.dataset.i===i)b.classList.add("wrong")});done(i===a[2],i<0?"":a[1][i],full(a[1][a[2]]))};
+    B.onclick=e=>{const b=e.target.closest("[data-i]");if(b&&!ans)fin(+b.dataset.i)};check=()=>fin(-1)}
+  if(k==="tp"){B.innerHTML=`<p class="q">${esc(satz).replace("___",'<input id="inp" aria-label="Fehlendes Wort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">')}${hilfe}</p>`;const I=$("inp");
+    I.oninput=()=>C.disabled=!I.value.trim();I.focus({preventScroll:true});
+    check=()=>done(a[1].some(x=>norm(x)===norm(I.value)),I.value.trim(),satz.replace("___",a[1][0]))}
+  if(k==="vf"){B.innerHTML=`<p class="q"><b>${esc(a[0])}</b></p><div class="vf">${a[1].map((f,i)=>`<label>${f[0]}<input data-f="${i}" ${i?"":'id="inp"'} placeholder="${f[0]==="Perfekt"?"hat/ist …":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<a[1].length-1?"next":"done"}"></label>`).join("")}</div>`;const I=[...B.querySelectorAll("[data-f]")];
+    const val=x=>x.value.trim().replace(/^(er|sie|es)\s+/i,"");
+    B.oninput=()=>C.disabled=I.some(x=>!val(x));I[0].focus({preventScroll:true});
+    I.forEach((x,i)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();if(I[i+1])I[i+1].focus();else if(!C.disabled)check()}});
+    check=()=>{const g=a[1].map((f,i)=>f[1].split("|").some(x=>norm(x)===norm(val(I[i]))));I.forEach((x,i)=>x.classList.add(g[i]?"good":"wrong"));done(g.every(Boolean),I.some(val)?I.map(x=>val(x)||"–").join(" · "):"",a[1].map(f=>f[1].split("|")[0]).join(" · "))}}
+  if(k==="fx"){const tk=a[0].split(" "),wi=tk.findIndex(x=>x.replace(/[.,!?]/g,"")===a[1]);let s=-1;
+    B.innerHTML=`<div class="toks">${tk.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${esc(x)}</button>`).join("")}</div><div class="fixin" id="fi" hidden><label for="inp">Richtig ist:</label><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`;const I=$("inp");
+    B.onclick=e=>{const b=e.target.closest("[data-i]");if(!b||ans)return;s=+b.dataset.i;B.querySelectorAll("[data-i]").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",x===b)});$("fi").hidden=false;I.focus({preventScroll:true})};
+    I.oninput=()=>C.disabled=!I.value.trim();
+    check=()=>done(s===wi&&[a[2],...(a[4]||[])].some(x=>norm(x)===norm(I.value)),s<0?"":tk[s].replace(/[.,!?]/g,"")+" → "+I.value.trim(),tk.map((x,i)=>i===wi?x.replace(a[1],a[2]):x).join(" "))}
+  if(k==="or"){let p=shuf(a[0].map((_,i)=>i));if(p.every((x,i)=>x===i))p.push(p.shift());const l=[];
+    const dr=()=>{B.innerHTML=`<div class="toks line" aria-label="Dein Satz">${l.map(i=>`<button data-r="${i}">${esc(a[0][i])}</button>`).join("")||'<span class="kind">Dein Satz</span>'}</div><div class="toks">${p.filter(i=>!l.includes(i)).map(i=>`<button data-i="${i}">${esc(a[0][i])}</button>`).join("")}</div>`;C.disabled=l.length<p.length};dr();
+    B.onclick=e=>{const b=e.target.closest("button");if(!b||ans)return;if(b.dataset.i)l.push(+b.dataset.i);else l.splice(l.indexOf(+b.dataset.r),1);dr()};
+    const str=o=>o.map(i=>a[0][i]).join(" ");
+    check=()=>done([a[0].map((_,i)=>i),...(a[2]||[])].some(o=>str(o)===str(l)),str(l),str(a[0].map((_,i)=>i)))}
+  if(k==="co"){const tk=a[0].split(" "),want=tk.map(x=>x.endsWith(",")),on=tk.map(()=>false);C.disabled=false;$("idk").hidden=true;
+    const dr=()=>{B.innerHTML=`<div class="toks">${tk.map((x,i)=>i===tk.length-1?`<button disabled>${esc(x)}</button>`:`<button data-i="${i}" aria-pressed="${on[i]}">${esc(x.replace(",",""))}${on[i]?"<em>,</em>":""}</button>`).join("")}</div>`};dr();
+    B.onclick=e=>{const b=e.target.closest("[data-i]");if(!b||ans)return;const i=+b.dataset.i;on[i]=!on[i];dr();B.querySelector(`[data-i="${i}"]`).focus({preventScroll:true})};
+    check=()=>done(want.every((w,i)=>w===on[i]),tk.map((x,i)=>x.replace(",","")+(on[i]?",":"")).join(" "),a[0])}
+  C.onclick=()=>check();$("idk").onclick=()=>check();
+  B.onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="inp"&&!C.disabled){e.preventDefault();e.stopPropagation();check()}};
+}
+function grade(it,ok,given,right,a){
+  const why=it.a[0]==="fx"?a[3]:it.a[0]==="or"||it.a[0]==="co"?a[1]:it.a[0]==="mc"?a[3]:a[2];/* tp und vf: a[2] */
+  const p=pr(it.t),d=today(),fresh=!R.first[it.id];
+  if(fresh){R.first[it.id]=ok?"ok":"no";const x=p.items[it.id]||{n:0,ok:0,lv:0,due:d};const isDue=!p.items[it.id]||x.due<=d;x.n++;
+    if(ok){x.ok++;if(isDue){x.due=plus(d,IV[Math.min(x.lv,IV.length-1)]);x.lv++}}else{x.lv=0;x.due=plus(d,1)}p.items[it.id]=x;
+    const y=p.days[d]||(p.days[d]={n:0,e:0});y.n++;if(!ok)y.e++;dirty.add(it.t);
+    if(!ok)mq.push({date:d,ts:Date.now(),k:Math.floor(Math.random()*1e6),topic:it.t,type:it.a[0],item:it.a[0]==="or"?right:String(a[0]),given:given||"(weiß nicht)",correct:right,why,v:1});
+    flush()}
+  if(ok){R.q.shift();R.done++}else{R.miss[it.id]={given,right};R.q.shift();R.q.splice(Math.min(3,R.q.length),0,it.id)}
+  R.cur="fb";
+  $("fb").innerHTML=`<div class="fb ${ok?"":"no"}"><p class="h">${ok?IC.ok:IC.no}<span>${ok?"Richtig!":"Noch nicht richtig"}</span></p>${ok?"":`<p class="lz"><small>Deine Antwort</small><span class="w">${esc((it.a[0]==="fx"?given.replace(" → "," geändert in "):given)||"Weiß ich nicht")}</span></p>`}<p class="lz"><small>${ok?"Der Satz":"So ist es richtig"}</small><span class="ls">${loesung(it,right)}</span></p><p class="lz"><small>Warum?</small><span>${esc(why)}</span></p>${!ok&&TM[it.t].tipp?`<p class="mk"><b>Merkhilfe:</b> ${esc(TM[it.t].tipp.k)}</p>`:""}<p class="status" id="dbs">${esc(dbMsg)}</p><div class="row"><button class="btn y" id="nx">Weiter</button>${ok?"":`<button class="btn" id="r2">Regel ansehen</button>`}</div></div>`;
+  if($("r2"))$("r2").onclick=()=>zeigRegel(TM[it.t]);
+  $("nx").onclick=next;$("nx").focus({preventScroll:true});$("fb").scrollIntoView({block:"nearest"})}
+function end(){
+  const m=Object.entries(R.miss),good=R.total-m.length,lg={ts:R.t0||Date.now(),min:Math.max(1,Math.min(90,Math.round((R.ms||0)/6e4)))},tid=R.tid,ts=[...new Set(Object.keys(R.first).map(i=>IT[i].t))];R=null;saveRang();const nx=focus().id;
+  app.innerHTML=head("Runde geschafft",m.length?"Die falschen Aufgaben kommen morgen wieder.":"Alles beim ersten Mal richtig. Stark!")+`<div class="paper"><div class="score">${good} von ${good+m.length}</div><p>beim ersten Mal richtig</p><div class="row" style="margin-top:14px"><button class="btn y" id="ag">Noch eine Runde</button><a class="btn l" href="#start" id="hm">Alle Themen</a></div><div id="log" style="margin-top:14px"><a class="btn l" href="${TR}#log-ff-${lg.ts}-${lg.min}-grammatik">In Deutsch jeden Tag eintragen: ${lg.min} Min.</a></div></div></div></header>
+  <main><p class="status" id="dbs" role="status">${esc(dbMsg)}</p>${m.length?`<section><h2>Schau dir das noch einmal an</h2><ul class="mine">${m.map(([i,x])=>`<li>${x.given?`<span class="w">${esc(x.given)}</span> → `:""}<span class="r">${esc(x.right)}</span><small>${esc(TM[IT[i].t].n)}</small></li>`).join("")}</ul></section>`:""}
+  <section><h2>Dein Stand</h2><div class="list">${ts.map(x=>TM[x]).map(t=>`<a class="t" href="#${t.id}"><h3>${esc(t.n)}</h3><div class="st">${pill(t)}</div>${track(t)}<p class="why">${dran(t)}</p></a>`).join("")}</div>${TM[tid]&&tagSauber(TM[tid])&&nx&&nx!==tid?`<p class="row"><a class="btn p" href="#${nx}">Nächste Regel: ${esc(TM[nx].n)}</a></p>`:""}</section></main>`;
+  $("ag").onclick=()=>start(tid);$("hm").onclick=e=>{if(location.hash==="#start"||!location.hash){e.preventDefault();home()}};scrollTo(0,0);logZeit(lg,good+m.length,good)}
+/* Aktive Zeit der Runde: Pausen über 90 Sekunden zählen nicht */
+let last=0;const beat=()=>{if(!R)return;const n=Date.now();R.t0=R.t0||n;if(last&&n-last<9e4&&last>=R.t0)R.ms=(R.ms||0)+n-last;last=n};
+for(const e of ["pointerdown","keydown","input"])addEventListener(e,beat,true);
+/* Runde in „Deutsch jeden Tag“ eintragen (eingebetteter Teil), sonst bleibt der Link */
+async function logZeit(lg,n,good){const box=$("log");let e=null;try{e=await window.claude?.use?.("embed")}catch(x){}
+  if(!e||typeof e.render!=="function"||!document.contains(box))return;
+  try{await e.render(box,{server:"Artifacts",tool:"render_artifact",input:{slug:TR+"#embedlog",input:{log:{id:"ff-"+lg.ts,date:today(),minutes:lg.min,acts:["grammatik"],fin:true,note:"Fehler-Fokus: "+good+" von "+n+" Aufgaben richtig"}}},editable:true})}catch(x){}}
+function route(){if(R)return;const t=TM[location.hash.slice(1)];t&&!t.hub?topic(t):home()}
+addEventListener("hashchange",()=>{R=null;route();scrollTo(0,0)});
+const idle=()=>!R&&!$("ag");
+
+function boot(d){if(d&&d.R&&d.R.q&&d.R.q.every(i=>IT[i])){R=d.R;if(!R.q.length)end();else next()}else route()}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({R}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+
+/* Eingang aus „Redemittel im Einsatz“: bettet #eingang ein und schickt {texte:[{id,date,src:"schreiben"|"sprechen",e:{<thema>:[[falsch,richtig]]},ok:[<thema>]}]}; Antwort {ok:[ids]}.
+   real["<datum>-<quelle>"] = {n, ids:{<text>:n}}: derselbe Text zählt nie doppelt, eine neue Prüfung ersetzt die alte. */
+const VP=/\b(teil(?:nehm|nahm|genommen)|nehm\w* .*teil|wart|freu|interessier|erinner|gewöhn|gewoehn|kümmer|kuemmer|abh[äa]e?ng|häng\w* .*\bab\b|achte|verzicht|verlass|konzentrier|bezieh|einig|bewerb|bewirb|beworben|entscheid|entschied|diskutier|nachdenk|nachgedacht|ärger|aerger|zweifel|zweifl|träum|traeum|leide|besteh|gehör|gehoer|beschäftig|beschaeftig|bitte|gebeten)/i;
+const regel=p=>{const s=" "+String(p[1]).toLowerCase()+" ";const w=s.match(/ (an|am|ans|auf|aufs|in|im|ins|über|ueber|unter|vor|hinter|neben|zwischen) /),f=s.match(/ (aus|bei|beim|mit|nach|seit|von|vom|zu|zum|zur|gegenüber|gegenueber|durch|für|fuer|gegen|ohne|um) /);
+  return (w||f)&&VP.test(s)?"verbpraep":f&&(!w||f.index<w.index)?"praepfest":w?"wechsel":"verben"};
+async function eintragen(x){
+  if(Array.isArray(x.e?.kasus)){const e={...x.e},k=e.kasus;delete e.kasus;k.filter(p=>Array.isArray(p)&&p[1]).forEach(p=>{const r=regel(p);e[r]=[...(e[r]||[]),p]});x={...x,e}}
+  if((x.ok||[]).includes("kasus"))x={...x,ok:[...new Set([...x.ok,"wechsel","praepfest"])].filter(t=>t!=="kasus"&&!(x.e?.[t]||[]).length)};
+  const key=x.date+"-"+x.src,out=[];
+  for(const t of T){const raw=JSON.parse(JSON.stringify(t.raw||{})),r=raw.real||(raw.real={}),c=r[key],old=c&&c.ids&&c.ids[x.id],E=(Array.isArray(x.e?.[t.id])?x.e[t.id]:[]).filter(p=>Array.isArray(p)&&p[1]).slice(0,10),n=x.nur?(x.nur[t.id]||0):E.length;
+    if(!n&&old===undefined&&!(x.ok||[]).includes(t.id))continue;
+    if(!n&&old===undefined&&c)continue;/* an dem Tag gibt es schon einen Eintrag: „ohne Fehler“ ändert nichts */
+    const q=c||{n:0};q.n=Math.max(0,(+q.n||0)-(old||0)+n);q.ids={...(q.ids||{}),[x.id]:n};r[key]=q;
+    if(!n&&old&&!q.n&&!(x.ok||[]).includes(t.id))delete r[key];
+    if(!x.nur&&(n||old)){const base=Array.isArray(raw.mine)?raw.mine:(t.mine||[]).map(m=>({w:m[0]||"",r:m[1]||"",src:m[2]||""}));const s=(x.src==="schreiben"?"Dein Text":"Gesprochen")+" am "+x.date.slice(8)+"."+x.date.slice(5,7)+".";
+      raw.mine=[...E.map(p=>({w:String(p[0]||"").slice(0,120),r:String(p[1]).slice(0,120),src:s,x:x.id})),...base.filter(m=>m.x!==x.id)].slice(0,14)}
+    await db.doc("topics/"+t.id).set(raw);t.raw=raw;if(n)out.push([t.n,n])}
+  return out}
+/* Ohne Einbettung (Handy): Link #ein-<Zeitstempel>-<s|p>-genus1-nebensatz0. Zählt sofort, Beispiele ergänzt später die Einbettung oder Claude. */
+async function einLink(){const m=/^#ein-(\d{13})-([sp])((?:-[a-z0-9]+)*)$/.exec(location.hash);if(!m)return;
+  const x={id:"t"+m[1],date:new Date(+m[1]).toLocaleDateString("sv-SE",{timeZone:"Europe/Berlin"}),src:m[2]==="p"?"sprechen":"schreiben",nur:{},ok:[]};if(x.date>today())return;
+  for(const p of m[3].split("-").filter(Boolean)){const q=/^([a-z]+\d*?)(\d{1,2})$/.exec(p),t=q&&T.find(t=>t.id.replace(/-/g,"")===q[1]);if(!t)continue;const n=Math.min(10,+q[2]);if(n)x.nur[t.id]=n;else x.ok.push(t.id)}
+  const b=$("einmsg");$("eingang").hidden=false;for(let k=0;k<60&&!TL;k++)await new Promise(r=>setTimeout(r,250));
+  try{if(!TL)throw 0;const l=await eintragen(x);b.textContent=l.length?"✓ Aus deinem Text eingetragen: "+l.map(([n,c])=>n+" ("+c+" Fehler)").join(", ")+".":"✓ Text angekommen: kein neuer Grammatikfehler.";saveRang();if(idle())route()}
+  catch(e){b.textContent="Eintragen hat nicht geklappt. Claude überträgt die Fehler später."}}
+async function eingang(){let e=null;try{e=await window.claude?.use?.("embed")}catch(x){}
+  if(!e||typeof e.input!=="function")return;const m=$("einmsg");let run=Promise.resolve();
+  const go=async i=>{const L=(Array.isArray(i?.texte)?i.texte:[]).filter(x=>x&&/^t\d{10,14}$/.test(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&["schreiben","sprechen"].includes(x.src)).slice(0,20);if(!L.length)return;
+    $("eingang").hidden=false;for(let k=0;k<60&&!TL;k++)await new Promise(r=>setTimeout(r,250));
+    const ok=[],sum={};try{if(!TL)throw 0;for(const x of L){for(const [n,c] of await eintragen(x))sum[n]=(sum[n]||0)+c;ok.push(x.id)}
+      const l=Object.entries(sum);m.textContent=l.length?"✓ Eingetragen: "+l.map(([n,c])=>n+" ("+c+(c===1?" Fehler)":" Fehler)")).join(", ")+".":"✓ Eingetragen: kein Grammatikfehler in diesem Text.";saveRang()}
+    catch(x){m.textContent="Eintragen hat nicht geklappt. Claude überträgt die Fehler in der nächsten Sitzung."}
+    try{ok.length&&e.emit&&e.emit({ok})}catch(x){}try{e.fit&&e.fit(true)}catch(x){}};
+  const q=i=>{run=run.then(()=>go(i))};q(e.input());if(typeof e.onInput==="function")e.onInput(q)}
+
+(async()=>{
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db){dbMsg="Dein Lernstand wird gerade nicht gespeichert. Bitte erlaube dem Browser, Daten zu speichern.";if($("dbs"))$("dbs").textContent=dbMsg;return}
+  const re=()=>{if(idle())route()};
+  let tries=0;
+  const load=async()=>{try{const s=await db.collection("progress").get();if(s.metadata?.fromCache)throw 0;
+      s.docs.forEach(x=>{if(!TM[x.id])return;const v=JSON.parse(JSON.stringify(x.data()));const l=P[x.id];const o={items:v.items||{},days:v.days||{}};
+        /* schon vor dem Laden geübt: beides behalten */
+        if(l&&dirty.has(x.id)){Object.assign(o.items,l.items);for(const k in l.days){const a=o.days[k]||{n:0,e:0};o.days[k]={n:a.n+l.days[k].n,e:a.e+l.days[k].e}}}
+        P[x.id]=o});umzug();
+      ready=true;dbMsg="";flush();re();saveRang()}
+    catch(e){if(++tries<6)setTimeout(load,tries*3000);else{dbMsg="Dein Lernstand konnte nicht geladen werden. Lade die Seite bitte neu.";if($("dbs"))$("dbs").textContent=dbMsg}}};
+  load();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ready&&!dirty.size&&!saving&&idle())load()});
+  db.doc("coach/focus").onSnapshot(s=>{FOC=s.exists?s.data():null;re()},()=>{});
+  /* Von Claude ergänzt: topics/<id> {st,mine:[{w,r,src}],seen} und items/<id> {t, a:"JSON der Aufgabe"} */
+  db.collection("topics").onSnapshot(s=>{s.docs.forEach(d=>{const t=TM[d.id],v=d.data();if(!t)return;t.raw=v;if(v.st)t.st=v.st;if(v.real&&typeof v.real==="object")t.real=v.real;if(v.seen)t.seen=v.seen;if(Array.isArray(v.mine))t.mine=v.mine.map(m=>[m.w||"",m.r||"",m.src||""])});TL=true;re();saveRang()},()=>{});
+  eingang();einLink();addEventListener("hashchange",einLink);
+  db.collection("items").onSnapshot(s=>{s.docs.forEach(d=>{const v=d.data();try{const a=JSON.parse(v.a);if(TM[v.t]&&!TM[v.t].hub&&KN[a[0]])addItem(TM[v.t],a)}catch(e){}})},()=>{});
+})();
+}
+</script>
+</body>
+</html>

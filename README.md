@@ -1,21 +1,81 @@
-# Wortschatztrainer
+# German C1 toolkit
 
-A German vocabulary trainer that teaches the most widespread words first. It's a single-file web app (HTML, CSS and JavaScript in `index.html`), built with Claude and aimed at learners heading for C1.
+Four small web apps that work together as one study routine for learners heading for telc / Goethe C1. Built with Claude in plain HTML, CSS and JavaScript, with no build step and no server code.
 
-## Features
+## How they fit together
 
-- **Frequency-first learning**: new words are introduced in order of how common they are, with progress shown by frequency band
-- **Spaced repetition**: daily reviews of due words, with articles colour-coded (der / die / das)
-- **Exercises**: gap-fill and checking exercises, writing your own sentences, worksheets
-- **Topics**: practise all words or filter by topic
-- **Exam training**: practice for telc / Goethe C1
-- **Pronunciation audio**: built-in audio with a choice of voices
-- **Your own words**: save new words and sentences, and back up or restore your progress
+```mermaid
+flowchart TD
+    D["🗓️ <b>Deutsch jeden Tag</b><br/>What do I do today?"]
+    W["📚 <b>Wortschatztrainer</b><br/>Learn words and chunks"]
+    F["🎯 <b>Fehler-Fokus</b><br/>Fix grammar mistakes"]
+    R["💬 <b>Redemittel im Einsatz</b><br/>Use phrases in writing and speech"]
 
-Progress is stored in the browser (`localStorage`), so it stays on the device you use.
+    D -->|1. remember| W
+    D -->|2. correct| F
+    D -->|3. apply| R
+    F -.->|time practised| D
+    R -.->|time practised| D
+    R -.->|"mistakes (with AI check)"| F
+    W -.->|"time practised (Claude version)"| D
+```
+
+Solid arrows are the daily path. Dotted arrows are results flowing back.
+
+| Tool | Job | What's special |
+|---|---|---|
+| [Wortschatztrainer](index.html) | Vocabulary | Spaced repetition (FSRS), built-in German audio |
+| [Deutsch jeden Tag](tagesplan/index.html) | Daily routine | 15, 60 or 90 minute sessions, streak and calendar |
+| [Fehler-Fokus](fehler-fokus/index.html) | Grammar | One rule at a time, with a clear "learned" test |
+| [Redemittel im Einsatz](redemittel/index.html) | Active phrases | Short writing and speaking tasks |
+
+## Wortschatztrainer
+
+![Wortschatztrainer](docs/wortschatztrainer.png)
+
+- **Spaced repetition with a memory model (FSRS-4.5):** each word gets its own review interval, so it returns around the time you would forget it
+- **Active recall:** gap-fills and building the chunk yourself, not just recognising it
+- **Chunks, not single words:** nouns with article and plural, verbs with preposition and case
+- **Audio:** built-in Standard German (Hochdeutsch) audio with the Thorsten voice for words, phrases and sentences, or a good system voice if your device has one
+- **Frequency first:** common words come before rare ones
+- **Exam practice** for telc C1, plus your own words and sentences
+- **One-tap daily session** and a bottom tab bar (Heute, Wörter, Üben)
+
+## Deutsch jeden Tag
+
+![Deutsch jeden Tag](docs/tagesplan.png)
+
+- One "today" card in three sizes, so a busy day still counts
+- Links straight to the other three tools
+- Streak, weekly minutes, calendar heatmap and a countdown to the exam
+- This public version starts with an example 150-day plan from your first visit
+
+## Fehler-Fokus
+
+![Fehler-Fokus](docs/fehler-fokus.png)
+
+- 20 grammar topics with short rules, memory aids and exercises
+- Each round trains one rule; wrong answers come back the next day
+- A topic counts as solved only after 2 clean practice days **and** 2 of your own texts without that mistake
+
+## Redemittel im Einsatz
+
+![Redemittel im Einsatz](docs/redemittel.png)
+
+- Exam phrases grouped by function: opinion, argument, comparison, conclusion and more
+- You use them in your own sentences on exam-style topics
+- A searchable phrase reference
 
 ## Running it
 
-Open `index.html` in a browser. No build step or server needed.
+```
+python3 -m http.server
+```
 
-Note: the app was first published as a Claude artifact. Part of the audio was loaded from the artifact host in separate files that aren't in this repo, so some words may play without sound when the app runs outside Claude. Everything else works offline.
+Then open <http://localhost:8000>. A local server is needed to load the sentence audio from `audio/`.
+
+Progress is saved in your browser (`localStorage`), so it stays on the device you use.
+
+## Public version vs. Claude version
+
+The apps started as Claude artifacts. In this public copy, AI text correction, voice dictation and sync across devices are not available, and the Wortschatztrainer does not send its practice time to the daily plan. Personal study data has been removed.
