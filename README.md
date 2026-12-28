@@ -1,6 +1,8 @@
 # German C1 toolkit
 
-Four small web apps that work together as one study routine for learners heading for telc / Goethe C1. Built with Claude in plain HTML, CSS and JavaScript, with no build step and no server code.
+Built with Claude. I defined what each tool should do, tested it and iterated on it.
+
+Four small web apps that work together as one study routine for learners heading for telc / Goethe C1. Written in plain HTML, CSS and JavaScript, with no build step and no server code.
 
 ## How they fit together
 
