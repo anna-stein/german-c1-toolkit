@@ -7,22 +7,29 @@ Four small web apps that work together as one study routine for learners heading
 ## How they fit together
 
 ```mermaid
-flowchart TD
+flowchart TB
     D["🗓️ <b>Deutsch jeden Tag</b><br/>What do I do today?"]
     W["📚 <b>Wortschatztrainer</b><br/>Learn words and chunks"]
     F["🎯 <b>Fehler-Fokus</b><br/>Fix grammar mistakes"]
     R["💬 <b>Redemittel im Einsatz</b><br/>Use phrases in writing and speech"]
+    C["🤖 <b>Claude as tutor (optional)</b><br/>Reviews mistakes, plans the next days"]
 
     D -->|1. remember| W
     D -->|2. correct| F
     D -->|3. apply| R
-    F -.->|time practised| D
-    R -.->|time practised| D
-    R -.->|"mistakes (with AI check)"| F
-    W -.->|"time practised (Claude version)"| D
+    R -.->|my mistakes| F
+    W -.-> C
+    F -.->|results| C
+    R -.-> C
+    C ==>|next plan| D
+
+    classDef tool fill:#e8f0fe,stroke:#4a6fa5,color:#1a1a1a
+    classDef tutor fill:#fdf0d5,stroke:#c08a2e,color:#1a1a1a
+    class D,W,F,R tool
+    class C tutor
 ```
 
-Solid arrows are the daily path. Dotted arrows are results flowing back.
+Solid arrows show my daily routine, dotted arrows show what the tools pass on. Practice time is logged in Deutsch jeden Tag. The tutor loop and AI text check are part of my Claude version; the four tools also work without them.
 
 | Tool | Job | What's special |
 |---|---|---|
